@@ -1,0 +1,42 @@
+package ir.aria.core.domain.speech
+
+import ir.aria.core.domain.audio.AudioFrame
+import kotlinx.coroutines.flow.Flow
+
+enum class RecognitionMode {
+    /** Constrained grammar: commands, app names, contacts, learned words. */
+    COMMAND,
+    /** Free dictation, e.g. message text. */
+    DICTATION,
+}
+
+/** Vocabulary injected into constrained recognition (grows with the learning engine). */
+data class Vocabulary(val phrases: Set<String>)
+
+data class RecognitionHypothesis(val text: String, val confidence: Float)
+
+sealed interface RecognitionEvent {
+    data class Partial(val text: String) : RecognitionEvent
+    data class Final(val alternatives: List<RecognitionHypothesis>) : RecognitionEvent
+    data class Error(val reason: String) : RecognitionEvent
+}
+
+interface SpeechRecognizer {
+    val engineName: String
+    fun recognize(
+        frames: Flow<AudioFrame>,
+        mode: RecognitionMode,
+        vocabulary: Vocabulary,
+    ): Flow<RecognitionEvent>
+}
+
+data class SpeechOptions(
+    val rate: Float = 1f,
+    val volume: Float = 1f,
+)
+
+interface SpeechSynthesizer {
+    val engineName: String
+    suspend fun speak(text: String, options: SpeechOptions = SpeechOptions())
+    fun stop()
+}

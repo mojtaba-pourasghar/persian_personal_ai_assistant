@@ -1,0 +1,335 @@
+package ir.aria.app.feature.onboarding
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccessibilityNew
+import androidx.compose.material.icons.outlined.BatteryChargingFull
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Contacts
+import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.Sms
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ir.aria.app.util.fa
+import ir.aria.core.designsystem.component.AriaCard
+import ir.aria.core.designsystem.component.PrimaryButton
+import ir.aria.core.designsystem.component.VoiceOrb
+import ir.aria.core.designsystem.theme.AriaTheme
+import ir.aria.core.domain.assistant.AssistantState
+import ir.aria.core.platform.AriaPermission
+import ir.aria.core.platform.CapabilityStatus
+import ir.aria.core.platform.GrantState
+
+private const val STEP_COUNT = 5
+private const val STEP_DEVICE_CHECK = 3
+
+@Composable
+fun OnboardingScreen(
+    onFinished: () -> Unit,
+    startAtDeviceCheck: Boolean = false,
+    vm: OnboardingViewModel = hiltViewModel(),
+) {
+    var step by rememberSaveable { mutableIntStateOf(if (startAtDeviceCheck) STEP_DEVICE_CHECK else 0) }
+    val next: () -> Unit = {
+        when {
+            startAtDeviceCheck -> onFinished()
+            step < STEP_COUNT - 1 -> step++
+            else -> vm.finish(onFinished)
+        }
+    }
+    Column(
+        Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp),
+    ) {
+        if (!startAtDeviceCheck) StepIndicator(step)
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            when (step) {
+                0 -> WelcomeStep()
+                1 -> PrivacyStep()
+                2 -> PermissionsStep(vm)
+                3 -> DeviceCheckStep(vm)
+                else -> BatteryStep(vm)
+            }
+        }
+        PrimaryButton(
+            text = when {
+                startAtDeviceCheck -> "بازگشت"
+                step == 0 -> "شروع"
+                step == STEP_COUNT - 1 -> "ورود به آریا"
+                else -> "ادامه"
+            },
+            onClick = next,
+        )
+        if (!startAtDeviceCheck && step in 1 until STEP_COUNT - 1) {
+            TextButton(onClick = { step-- }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("قبلی") }
+        }
+    }
+}
+
+@Composable
+private fun StepIndicator(step: Int) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.Center) {
+        repeat(STEP_COUNT) { i ->
+            Box(
+                Modifier
+                    .padding(horizontal = 3.dp)
+                    .size(width = if (i == step) 24.dp else 8.dp, height = 8.dp)
+                    .clip(CircleShape)
+                    .background(if (i <= step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
+            )
+        }
+    }
+}
+
+@Composable
+private fun WelcomeStep() {
+    Column(
+        Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        VoiceOrb(AssistantState.Idle, Modifier.size(240.dp))
+        Spacer(Modifier.height(24.dp))
+        Text("سلام، من آریا هستم", style = MaterialTheme.typography.headlineLarge)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "دستیار صوتی شخصی تو — کاملاً آفلاین و خصوصی",
+            style = MaterialTheme.typography.bodyLarge,
+            color = AriaTheme.colors.textSecondary,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun PrivacyStep() {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+    ) {
+        Text("حریم خصوصی تو، اولویت ماست", style = MaterialTheme.typography.headlineMedium)
+        PromiseCard(Icons.Outlined.CloudOff, "بدون اینترنت", "آریا مجوز دسترسی به اینترنت ندارد. همه پردازش‌ها روی گوشی انجام می‌شود.")
+        PromiseCard(Icons.Outlined.Dns, "بدون سرور", "هیچ صدا یا متنی به سرور یا سرویس هوش مصنوعی ابری ارسال نمی‌شود.")
+        PromiseCard(Icons.Outlined.PhoneAndroid, "اطلاعات فقط روی گوشی تو", "پایگاه داده با کلید محافظت‌شده در Android Keystore رمزگذاری شده و از پشتیبان‌گیری ابری مستثنی است.")
+    }
+}
+
+@Composable
+private fun PromiseCard(icon: ImageVector, title: String, body: String) {
+    AriaCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center,
+            ) { Icon(icon, null, tint = MaterialTheme.colorScheme.primary) }
+            Spacer(Modifier.width(14.dp))
+            Column {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(body, style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)
+            }
+        }
+    }
+}
+
+private fun AriaPermission.icon(): ImageVector = when (this) {
+    AriaPermission.MICROPHONE -> Icons.Outlined.Mic
+    AriaPermission.NOTIFICATIONS -> Icons.Outlined.Notifications
+    AriaPermission.CONTACTS -> Icons.Outlined.Contacts
+    AriaPermission.BATTERY -> Icons.Outlined.BatteryChargingFull
+    AriaPermission.ACCESSIBILITY -> Icons.Outlined.AccessibilityNew
+    AriaPermission.NOTIFICATION_LISTENER -> Icons.Outlined.Sms
+}
+
+@SuppressLint("BatteryLife")
+@Composable
+private fun PermissionsStep(vm: OnboardingViewModel) {
+    val grants by vm.grants.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    LifecycleResumeEffect(Unit) {
+        vm.refreshGrants()
+        onPauseOrDispose { }
+    }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.refreshGrants() }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("مجوزهای مورد نیاز", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "برای تجربه کامل آریا، مجوزهای زیر را فعال کنید. همه داده‌ها فقط روی دستگاه شما باقی می‌ماند.",
+            style = MaterialTheme.typography.bodyMedium, color = AriaTheme.colors.textSecondary,
+        )
+        AriaPermission.entries.forEach { p ->
+            val state = grants[p] ?: GrantState.DENIED
+            AriaCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(p.icon(), null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(p.title, style = MaterialTheme.typography.titleSmall)
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                if (p.required) "ضروری" else "اختیاری",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (p.required) MaterialTheme.colorScheme.primary else AriaTheme.colors.textSecondary,
+                            )
+                        }
+                        Text(p.reason, style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)
+                    }
+                    when (state) {
+                        GrantState.GRANTED, GrantState.NOT_NEEDED -> Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Outlined.CheckCircle, null, tint = AriaTheme.colors.success)
+                            Spacer(Modifier.width(4.dp))
+                            Text("اعطا شده", style = MaterialTheme.typography.labelMedium, color = AriaTheme.colors.success)
+                        }
+                        GrantState.NOT_AVAILABLE_YET -> Text(
+                            "فاز ۶", style = MaterialTheme.typography.labelMedium, color = AriaTheme.colors.textSecondary,
+                        )
+                        GrantState.DENIED -> FilledTonalButton(onClick = {
+                            val runtime = vm.runtimePermission(p)
+                            if (runtime != null) {
+                                launcher.launch(runtime)
+                            } else if (p == AriaPermission.BATTERY) {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}")),
+                                )
+                            }
+                        }) { Text("اعطا کن") }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceCheckStep(vm: OnboardingViewModel) {
+    val report by vm.report.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.runDeviceCheck() }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("بررسی قابلیت‌های دستگاه", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "این نتایج همین الان روی گوشی شما اندازه‌گیری شد.",
+            style = MaterialTheme.typography.bodyMedium, color = AriaTheme.colors.textSecondary,
+        )
+        val r = report
+        if (r == null) {
+            Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        } else {
+            r.capabilities.forEach { cap ->
+                val (icon, color) = when (cap.status) {
+                    CapabilityStatus.SUPPORTED -> Icons.Outlined.CheckCircle to AriaTheme.colors.success
+                    CapabilityStatus.USING_BUILT_IN -> Icons.Outlined.Info to AriaTheme.colors.accent
+                    CapabilityStatus.NOT_SUPPORTED -> Icons.Outlined.WarningAmber to AriaTheme.colors.warning
+                    CapabilityStatus.UNKNOWN -> Icons.Outlined.HelpOutline to AriaTheme.colors.textSecondary
+                }
+                AriaCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, null, tint = color)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(cap.title, style = MaterialTheme.typography.titleSmall)
+                            Text(cap.detail, style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Text(cap.status.label, style = MaterialTheme.typography.labelSmall, color = color)
+                    }
+                }
+            }
+            AriaCard {
+                Text("مشخصات دستگاه", style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(4.dp))
+                val info = "${r.manufacturer} ${r.model}\nاندروید ${r.androidVersion} (API ${r.sdkInt.fa()})\n" +
+                    "حافظه: ${r.totalRamMb.fa()} مگابایت\nمعماری: ${r.abis.joinToString("، ")}"
+                Text(info, style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)
+            }
+        }
+    }
+}
+
+@SuppressLint("BatteryLife")
+@Composable
+private fun BatteryStep(vm: OnboardingViewModel) {
+    val context = LocalContext.current
+    val guide = remember { vm.batteryGuide }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("راهنمای باتری", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "برخی سازندگان گوشی برنامه‌های پس‌زمینه را می‌بندند. برای پایداری گوش‌به‌زنگی، این مراحل را انجام دهید.",
+            style = MaterialTheme.typography.bodyMedium, color = AriaTheme.colors.textSecondary,
+        )
+        AssistChip(onClick = {}, label = { Text("دستگاه شما: ${guide.brand}") })
+        guide.steps.forEachIndexed { i, s ->
+            AriaCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        Modifier.size(32.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
+                        contentAlignment = Alignment.Center,
+                    ) { Text((i + 1).fa(), color = MaterialTheme.colorScheme.onPrimary) }
+                    Spacer(Modifier.width(12.dp))
+                    Text(s, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        FilledTonalButton(
+            onClick = {
+                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
+                runCatching { context.startActivity(intent) }
+                    .onFailure { context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Icon(Icons.Outlined.BatteryChargingFull, null)
+            Spacer(Modifier.width(8.dp))
+            Text("باز کردن تنظیمات باتری")
+        }
+    }
+}
