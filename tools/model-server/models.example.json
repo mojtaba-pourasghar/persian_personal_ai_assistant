@@ -1,0 +1,55 @@
+{
+  "models": [
+    {
+      "id": "stt-fa",
+      "kind": "stt",
+      "name": "تشخیص گفتار فارسی (Vosk)",
+      "version": "1",
+      "file": "vosk-model-small-fa.zip",
+      "format": "zip",
+      "required": true,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "speaker",
+      "kind": "speaker",
+      "name": "تشخیص هویت گوینده",
+      "version": "1",
+      "file": "speaker-embedding.onnx",
+      "format": "file",
+      "required": true,
+      "license": "Apache-2.0",
+      "options": { "melBins": "80" }
+    },
+    {
+      "id": "vad",
+      "kind": "vad",
+      "name": "Silero VAD",
+      "version": "5",
+      "file": "silero_vad.onnx",
+      "format": "file",
+      "required": false,
+      "license": "MIT"
+    },
+    {
+      "id": "tts-fa-female",
+      "kind": "tts",
+      "name": "صدای زن آریا",
+      "version": "1",
+      "file": "aria-fa-female.zip",
+      "format": "zip",
+      "required": false,
+      "license": "CC0 data / own model"
+    },
+    {
+      "id": "lexicon-fa",
+      "kind": "lexicon",
+      "name": "واژه‌نامه تلفظ فارسی",
+      "version": "1",
+      "file": "fa-lexicon.tsv.gz",
+      "format": "gz",
+      "required": false,
+      "license": "own"
+    }
+  ]
+}

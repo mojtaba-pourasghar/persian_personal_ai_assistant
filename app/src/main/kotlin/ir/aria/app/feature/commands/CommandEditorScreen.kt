@@ -156,12 +156,14 @@ fun CommandEditorScreen(onBack: () -> Unit, vm: CommandEditorViewModel = hiltVie
                     Text("افزودن مرحله")
                 }
                 Spacer(Modifier.height(12.dp))
-                OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
+                val testing by vm.testing.collectAsStateWithLifecycle()
+                val testResult by vm.testResult.collectAsStateWithLifecycle()
+                OutlinedButton(onClick = vm::testRun, enabled = s.steps.isNotEmpty() && !testing, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Outlined.PlayArrow, null)
                     Spacer(Modifier.width(8.dp))
-                    Text("اجرای آزمایشی")
+                    Text(if (testing) "در حال اجرا…" else "اجرای آزمایشی")
                 }
-                NotAvailableYetNotice("اجرای عملیات در گوشی", 6, Modifier.padding(top = 8.dp))
+                testResult?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp)) }
                 s.error?.let {
                     Text(it, color = AriaTheme.colors.danger, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                 }

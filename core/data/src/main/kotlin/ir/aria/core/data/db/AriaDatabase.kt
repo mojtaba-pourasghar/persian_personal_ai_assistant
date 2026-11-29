@@ -1,5 +1,6 @@
 package ir.aria.core.data.db
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import ir.aria.core.data.dao.*
@@ -24,9 +25,13 @@ import ir.aria.core.data.entity.*
         ExecutionHistoryEntity::class,
         ExecutionStepEntity::class,
         SecuritySettingEntity::class,
+        WakeModelEntity::class,
+        InstalledModelEntity::class,
+        EvaluationEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class AriaDatabase : RoomDatabase() {
     abstract fun userProfileDao(): UserProfileDao
@@ -37,6 +42,7 @@ abstract class AriaDatabase : RoomDatabase() {
     abstract fun executionDao(): ExecutionDao
     abstract fun skillPermissionDao(): SkillPermissionDao
     abstract fun securitySettingDao(): SecuritySettingDao
+    abstract fun engineDao(): EngineDao
 
     companion object {
         const val NAME = "aria.db"

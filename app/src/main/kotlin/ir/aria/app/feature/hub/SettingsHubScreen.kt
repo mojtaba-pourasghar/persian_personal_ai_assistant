@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.CloudDownload
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Hearing
 import androidx.compose.material.icons.outlined.Memory
@@ -36,6 +37,7 @@ private data class HubItem(val icon: ImageVector, val title: String, val subtitl
 
 private val items = listOf(
     HubItem(Icons.Outlined.Tune, "تنظیمات دستیار", "گوش‌به‌زنگی، صدا، پردازش صوت", Routes.SETTINGS),
+    HubItem(Icons.Outlined.CloudDownload, "مدل‌های آفلاین", "دریافت یک‌باره از سرور، نصب، به‌روزرسانی", Routes.MODELS),
     HubItem(Icons.Outlined.RecordVoiceOver, "ثبت صدا", "ساخت پروفایل صوتی صاحب گوشی", Routes.VOICE_SETUP),
     HubItem(Icons.Outlined.Hearing, "آموزش صدا", "عبارت بیدارباش و تست تشخیص هویت", Routes.VOICE_TRAINING),
     HubItem(Icons.Outlined.Apps, "مهارت‌ها و دسترسی برنامه‌ها", "عملیات مجاز در هر برنامه", Routes.SKILLS),
@@ -67,7 +69,7 @@ fun SettingsHubScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
             item {
                 Spacer(Modifier.width(1.dp))
                 Text(
-                    "نسخه ۰.۱ — فاز ۱ (هسته برنامه)",
+                    "نسخه ۰.۲ — آزمایشی",
                     style = MaterialTheme.typography.bodySmall,
                     color = AriaTheme.colors.textSecondary,
                     modifier = Modifier.padding(vertical = 16.dp),

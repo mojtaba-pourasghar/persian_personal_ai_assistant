@@ -197,6 +197,8 @@ data class ExecutionStepEntity(
     val action: String,
     val status: String,
     val message: String?,
+    @androidx.room.ColumnInfo(defaultValue = "NULL") val target: String? = null,
+    @androidx.room.ColumnInfo(defaultValue = "NULL") val value: String? = null,
 )
 
 enum class ExecutionStatus(val label: String) {
@@ -212,4 +214,45 @@ enum class ExecutionStatus(val label: String) {
 data class SecuritySettingEntity(
     @PrimaryKey val key: String,
     val value: String,
+)
+
+/* ----------------------------- Phase 2+ (schema v2) ----------------------------- */
+
+/** Personal wake-word model (MFCC templates + calibration), serialized by WakeWordMatcher. */
+@Entity(tableName = "wake_models")
+data class WakeModelEntity(
+    @PrimaryKey val id: Int = 1,
+    val phrase: String,
+    val data: ByteArray,
+    val sampleCount: Int,
+    val createdAt: Long,
+)
+
+/** A model downloaded from the model server (files live in app-private storage). */
+@Entity(tableName = "installed_models")
+data class InstalledModelEntity(
+    @PrimaryKey val id: String,
+    val kind: String,
+    val version: String,
+    val path: String,
+    val sha256: String,
+    val sizeBytes: Long,
+    val options: String,
+    val installedAt: Long,
+)
+
+/** Result of a real on-device evaluation run (FAR/FRR, wake word detection). */
+@Entity(tableName = "evaluations")
+data class EvaluationEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    /** "speaker" or "wake". */
+    val kind: String,
+    val genuineTrials: Int,
+    val impostorTrials: Int,
+    val threshold: Float,
+    val far: Double,
+    val frr: Double,
+    val eer: Double,
+    val eerThreshold: Float,
+    val createdAt: Long,
 )

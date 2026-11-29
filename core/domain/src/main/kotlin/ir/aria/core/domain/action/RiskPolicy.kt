@@ -2,11 +2,29 @@ package ir.aria.core.domain.action
 
 import javax.inject.Inject
 
+/**
+ * One executable step. [target] is the primary object (app package, contact id, URL…),
+ * [value] the payload (message text, query, level…) and [params] any extra slot.
+ */
 data class PlannedStep(
     val action: ActionType,
     val target: String? = null,
     val value: String? = null,
-)
+    val params: Map<String, String> = emptyMap(),
+) {
+    /** Human readable target for confirmations and UI (e.g. contact display name). */
+    val targetLabel: String? get() = params[P_TARGET_LABEL] ?: target
+
+    companion object {
+        const val P_TARGET_LABEL = "targetLabel"
+        const val P_APP = "app"
+        const val P_APP_LABEL = "appLabel"
+        const val P_ENGINE = "engine"
+        const val P_WHEN = "when"
+        const val P_COUNT = "count"
+        const val P_KIND = "kind"
+    }
+}
 
 /**
  * Single source of truth for "what confirmation does this need?". Rules (non-negotiable):
@@ -29,7 +47,8 @@ class RiskPolicy @Inject constructor() {
             RiskLevel.FORBIDDEN -> Confirmation.NEVER
         }
 
-    fun isAllowed(risk: RiskLevel, given: Set<Confirmation>): Boolean = when (requiredConfirmation(risk)) {
+    fun isAllowed(risk: RiskLevel, given: Set<Confirmation>, mediumNeedsSpokenConfirm: Boolean = true): Boolean =
+        when (requiredConfirmation(risk, mediumNeedsSpokenConfirm)) {
         Confirmation.VOICE -> Confirmation.VOICE in given
         Confirmation.VOICE_AND_SPOKEN ->
             Confirmation.VOICE in given && Confirmation.VOICE_AND_SPOKEN in given

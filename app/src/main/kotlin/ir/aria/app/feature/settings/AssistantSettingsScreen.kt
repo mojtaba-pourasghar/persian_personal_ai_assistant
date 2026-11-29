@@ -52,6 +52,8 @@ import kotlin.math.roundToInt
 @Composable
 fun AssistantSettingsScreen(onBack: () -> Unit, vm: AssistantSettingsViewModel = hiltViewModel()) {
     val s by vm.settings.collectAsStateWithLifecycle()
+    val missing by vm.missingEngines.collectAsStateWithLifecycle()
+    val ttsName by vm.ttsName.collectAsStateWithLifecycle()
     Scaffold(topBar = { AriaTopBar("تنظیمات دستیار", "تجربه آریا را مطابق نیاز خود تنظیم کنید.", onBack = onBack) }) { pad ->
         val settings = s ?: return@Scaffold
         Column(
@@ -60,8 +62,8 @@ fun AssistantSettingsScreen(onBack: () -> Unit, vm: AssistantSettingsViewModel =
         ) {
             SectionHeader("گوش‌به‌زنگی", Icons.Outlined.Hearing)
             AriaCard {
-                if (vm.missingEngines.isNotEmpty()) {
-                    NotAvailableYetNotice("سرویس گوش‌به‌زنگی", 2)
+                if (missing.isNotEmpty()) {
+                    Text("پیش‌نیازهای باقی‌مانده: " + missing.joinToString("، "), style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.warning)
                 }
                 SwitchRow(
                     "گوش‌به‌زنگی همیشه فعال",
@@ -92,7 +94,8 @@ fun AssistantSettingsScreen(onBack: () -> Unit, vm: AssistantSettingsViewModel =
                 LabeledSlider("سرعت گفتار", settings.ttsRate, 0.5f..2f) { v -> vm.update { it.copy(ttsRate = v) } }
                 LabeledSlider("بلندی صدا", settings.ttsVolume, 0f..1f) { v -> vm.update { it.copy(ttsVolume = v) } }
                 SwitchRow("پاسخ‌های کوتاه", settings.shortReplies, { v -> vm.update { it.copy(shortReplies = v) } })
-                NotAvailableYetNotice("موتور صحبت فارسی (TTS)", 7)
+                Text("موتور صدا: " + (ttsName ?: "صدای فارسی آفلاین در دسترس نیست — مدل صدای آریا را از بخش مدل‌ها دریافت کنید."), style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)
+                androidx.compose.material3.OutlinedButton(onClick = vm::playSample, enabled = ttsName != null) { Text("پخش نمونه") }
             }
 
             SectionHeader("پردازش صوت", Icons.Outlined.GraphicEq)

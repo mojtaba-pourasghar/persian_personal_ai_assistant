@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
@@ -150,6 +151,7 @@ fun LearningCenterScreen(onBack: () -> Unit, vm: LearningViewModel = hiltViewMod
                         date = p.createdAt,
                         onEdit = { dialog = EditDialog.Pron(p.id, p.word, p.pronunciation) },
                         onDelete = { vm.deletePronunciation(p.id) },
+                        onPlay = if (vm.canSpeak) ({ vm.play(p.word) }) else null,
                     )
                 }
                 else -> if (ui.suggestions.isEmpty()) {
@@ -159,7 +161,7 @@ fun LearningCenterScreen(onBack: () -> Unit, vm: LearningViewModel = hiltViewMod
                         Text(s.title, style = MaterialTheme.typography.titleSmall)
                         Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
                             TextButton(onClick = { vm.resolveSuggestion(s.id, false) }) { Text("نه") }
-                            TextButton(onClick = { vm.resolveSuggestion(s.id, true) }) { Text("بساز") }
+                            TextButton(onClick = { vm.acceptSuggestion(s.id) }) { Text("بساز") }
                         }
                     }
                 }
@@ -212,9 +214,12 @@ private fun Stat(icon: ImageVector, count: Int, label: String, modifier: Modifie
 }
 
 @Composable
-private fun LearnedRow(title: String, subtitle: String, date: Long, onEdit: (() -> Unit)?, onDelete: () -> Unit) {
+private fun LearnedRow(title: String, subtitle: String, date: Long, onEdit: (() -> Unit)?, onDelete: () -> Unit, onPlay: (() -> Unit)? = null) {
     AriaCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            if (onPlay != null) {
+                IconButton(onClick = onPlay) { Icon(androidx.compose.material.icons.Icons.Outlined.PlayCircle, "پخش", tint = MaterialTheme.colorScheme.primary) }
+            }
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)

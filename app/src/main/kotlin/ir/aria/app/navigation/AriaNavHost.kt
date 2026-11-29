@@ -36,6 +36,7 @@ object Routes {
     const val SECURITY = "security"
     const val STATS = "stats"
     const val DEVICE_CHECK = "device_check"
+    const val MODELS = "models"
 
     fun commandEditor(id: Long? = null) = if (id == null) "command_editor" else "command_editor?id=$id"
 }
@@ -61,7 +62,8 @@ fun AriaNavHost(startWithOnboarding: Boolean, nav: NavHostController = rememberN
             )
         }
         composable(Routes.HUB) { SettingsHubScreen(onBack = back, onNavigate = { nav.navigate(it) }) }
-        composable(Routes.VOICE_SETUP) { VoiceSetupScreen(onBack = back) }
+        composable(Routes.VOICE_SETUP) { VoiceSetupScreen(onBack = back, onOpenModels = { nav.navigate(Routes.MODELS) }) }
+        composable(Routes.MODELS) { ir.aria.app.feature.models.ModelsScreen(onBack = back) }
         composable(Routes.VOICE_TRAINING) { VoiceTrainingScreen(onBack = back) }
         composable(Routes.SETTINGS) { AssistantSettingsScreen(onBack = back) }
         composable(Routes.LEARNING) { LearningCenterScreen(onBack = back) }

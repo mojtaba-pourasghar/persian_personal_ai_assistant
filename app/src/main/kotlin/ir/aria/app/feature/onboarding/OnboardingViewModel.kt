@@ -32,7 +32,8 @@ class OnboardingViewModel @Inject constructor(
 
     val batteryGuide: BatteryGuide = BatteryGuides.forThisDevice()
 
-    fun runtimePermission(p: AriaPermission) = permissions.runtimePermission(p)
+    fun runtimePermissions(p: AriaPermission) = permissions.runtimePermissions(p)
+    fun settingsIntent(p: AriaPermission) = permissions.settingsIntent(p)
 
     fun refreshGrants() { _grants.value = permissions.all() }
 

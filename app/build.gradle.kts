@@ -14,8 +14,8 @@ android {
         applicationId = "ir.aria.assistant"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-phase1"
+        versionCode = 2
+        versionName = "0.2.0"
         // Native engines (phase 2+) ship for these ABIs only.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
@@ -25,6 +25,15 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    // One APK per CPU type (much smaller) plus a universal APK for convenience.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
         }
     }
     compileOptions {
@@ -44,6 +53,11 @@ dependencies {
     implementation(project(":core:platform"))
     implementation(project(":core:designsystem"))
     implementation(project(":assistant"))
+    implementation(project(":nlp"))
+    implementation(project(":core:audio"))
+    implementation(project(":tts"))
+    implementation(project(":engines"))
+    implementation(project(":controller"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

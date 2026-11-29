@@ -48,6 +48,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val wakeSensitivity = floatPreferencesKey("wake_sensitivity")
         val speakerThreshold = floatPreferencesKey("speaker_threshold")
         val mediumSpoken = booleanPreferencesKey("medium_spoken_confirm")
+        val modelServer = stringPreferencesKey("model_server_url")
     }
 
     override val settings: Flow<AssistantSettings> = context.settingsStore.data.map { it.toSettings() }
@@ -73,6 +74,7 @@ class DataStoreSettingsRepository @Inject constructor(
             prefs[K.wakeSensitivity] = s.wakeSensitivity
             prefs[K.speakerThreshold] = s.speakerThreshold
             prefs[K.mediumSpoken] = s.mediumRiskNeedsSpokenConfirm
+            prefs[K.modelServer] = s.modelServerUrl
         }
     }
 
@@ -103,6 +105,7 @@ class DataStoreSettingsRepository @Inject constructor(
             wakeSensitivity = this[K.wakeSensitivity] ?: d.wakeSensitivity,
             speakerThreshold = this[K.speakerThreshold] ?: d.speakerThreshold,
             mediumRiskNeedsSpokenConfirm = this[K.mediumSpoken] ?: d.mediumRiskNeedsSpokenConfirm,
+            modelServerUrl = this[K.modelServer] ?: d.modelServerUrl,
         )
     }
 

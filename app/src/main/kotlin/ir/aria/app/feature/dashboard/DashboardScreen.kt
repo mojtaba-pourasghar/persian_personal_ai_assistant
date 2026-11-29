@@ -63,6 +63,7 @@ fun DashboardScreen(
     vm: DashboardViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
+    val level by vm.audioLevel.collectAsStateWithLifecycle()
     var showMissing by rememberSaveable { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         vm.refresh()
@@ -84,16 +85,17 @@ fun DashboardScreen(
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val listening = ui.state !is AssistantState.Disabled
+            val listening = ui.serviceRunning && ui.state !is AssistantState.Disabled
             StatusChip(
                 text = if (listening) "گوش‌به‌زنگ فعال" else "گوش‌به‌زنگی غیرفعال",
                 dotColor = if (listening) AriaTheme.colors.success else AriaTheme.colors.textSecondary,
+                modifier = Modifier.clickable { vm.setListening(!ui.serviceRunning) },
             )
             StatusChip(text = "آفلاین", icon = Icons.Outlined.CloudOff)
         }
 
         // Orb + real state
-        VoiceOrb(ui.state, Modifier.size(260.dp).padding(top = 8.dp))
+        VoiceOrb(ui.state, Modifier.size(260.dp).padding(top = 8.dp), audioLevel = level)
         Text(ui.state.label, style = MaterialTheme.typography.headlineSmall)
         val detail = when (val s = ui.state) {
             is AssistantState.Disabled -> s.reason.message
@@ -130,7 +132,7 @@ fun DashboardScreen(
         ) {
             QuickAction(Icons.AutoMirrored.Outlined.List, "فرمان‌های من", onOpenCommands)
             QuickAction(Icons.Outlined.School, "مرکز یادگیری", onOpenLearning)
-            MicButton(onClick = { showMissing = true })
+            MicButton(onClick = { if (!vm.talk()) showMissing = true })
             QuickAction(Icons.Outlined.History, "تاریخچه", onOpenHistory)
         }
         Spacer(Modifier.height(16.dp))
@@ -142,14 +144,14 @@ fun DashboardScreen(
         AlertDialog(
             onDismissRequest = { showMissing = false },
             confirmButton = { TextButton(onClick = { showMissing = false }) { Text("متوجه شدم") } },
-            title = { Text("موتور صوتی هنوز آماده نیست") },
+            title = { Text("آریا هنوز کامل آماده نیست") },
             text = {
                 val missing = ui.missingEngines
                 Text(
                     if (missing.isEmpty()) {
                         "همه موتورها نصب شده‌اند."
                     } else {
-                        "برای شنیدن فرمان، این موتورها باید نصب شوند (فازهای ۲ تا ۷ توسعه):\n• " + missing.joinToString("\n• ")
+                        "برای گوش‌به‌زنگی کامل این موارد لازم است (از تنظیمات ← مدل‌ها و ثبت صدا):\n• " + missing.joinToString("\n• ")
                     },
                 )
             },

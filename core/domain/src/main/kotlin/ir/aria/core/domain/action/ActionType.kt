@@ -37,6 +37,7 @@ enum class ActionType(
     GO_BACK("برگشت به صفحه قبل", ActionCategory.APPS, RiskLevel.LOW),
     GO_HOME("رفتن به صفحه اصلی", ActionCategory.APPS, RiskLevel.LOW),
     OPEN_CALENDAR("باز کردن تقویم", ActionCategory.APPS, RiskLevel.LOW),
+    OPEN_CHAT("باز کردن گفتگو", ActionCategory.MESSAGES, RiskLevel.LOW, ActionParam.CONTACT),
 
     OPEN_URL("باز کردن آدرس", ActionCategory.WEB, RiskLevel.LOW, ActionParam.URL),
     WEB_SEARCH("جستجو در وب", ActionCategory.WEB, RiskLevel.LOW, ActionParam.QUERY),
@@ -47,6 +48,9 @@ enum class ActionType(
     READ_MESSAGES("خواندن پیام‌ها", ActionCategory.READ, RiskLevel.MEDIUM, ActionParam.CONTACT),
     READ_REMINDERS("خواندن یادآوری‌ها", ActionCategory.READ, RiskLevel.MEDIUM),
     SPEAK_TEXT("گفتن متن", ActionCategory.READ, RiskLevel.LOW, ActionParam.TEXT),
+    TELL_TIME("گفتن ساعت", ActionCategory.READ, RiskLevel.LOW),
+    TELL_DATE("گفتن تاریخ", ActionCategory.READ, RiskLevel.LOW),
+    TELL_BATTERY("گفتن میزان شارژ", ActionCategory.READ, RiskLevel.LOW),
 
     SEND_MESSAGE("ارسال پیام", ActionCategory.MESSAGES, RiskLevel.HIGH, ActionParam.CONTACT),
     DIAL_CONTACT("شماره‌گیری مخاطب", ActionCategory.MESSAGES, RiskLevel.MEDIUM, ActionParam.CONTACT),

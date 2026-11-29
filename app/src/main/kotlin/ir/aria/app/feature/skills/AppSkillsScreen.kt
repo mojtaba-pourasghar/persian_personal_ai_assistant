@@ -17,6 +17,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,8 +50,11 @@ import javax.inject.Inject
 class AppSkillsViewModel @Inject constructor(
     apps: InstalledAppsProvider,
     private val repo: SkillPermissionRepository,
+    private val systemPermissions: ir.aria.core.platform.PermissionStatusProvider,
 ) : ViewModel() {
     val skills: List<InstalledSkill> = apps.skills()
+    fun state(p: ir.aria.core.platform.AriaPermission) = systemPermissions.state(p)
+    fun settingsIntent(p: ir.aria.core.platform.AriaPermission) = systemPermissions.settingsIntent(p)
 
     /** key "skillId/ACTION" -> allowed. Default: LOW actions allowed, others need explicit opt-in. */
     val permissions: StateFlow<Map<String, Boolean>> = repo.all
@@ -65,6 +69,9 @@ class AppSkillsViewModel @Inject constructor(
 @Composable
 fun AppSkillsScreen(onBack: () -> Unit, vm: AppSkillsViewModel = hiltViewModel()) {
     val perms by vm.permissions.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var tick by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) { tick++; onPauseOrDispose { } }
     Scaffold(topBar = { AriaTopBar("مهارت‌ها و دسترسی برنامه‌ها", onBack = onBack) }) { pad ->
         LazyColumn(
             Modifier.fillMaxSize().padding(pad).padding(horizontal = 16.dp),
@@ -73,9 +80,19 @@ fun AppSkillsScreen(onBack: () -> Unit, vm: AppSkillsViewModel = hiltViewModel()
             item {
                 AriaCard {
                     Text("وضعیت دسترسی سیستمی", style = MaterialTheme.typography.titleSmall)
-                    Text("سرویس دسترسی‌پذیری: هنوز در برنامه تعریف نشده", style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)
-                    Text("خواندن اعلان‌ها: هنوز در برنامه تعریف نشده", style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary)
-                    NotAvailableYetNotice("کنترل برنامه‌ها (Accessibility و Notification Listener)", 6, Modifier.padding(top = 8.dp))
+                    tick.let { }
+                    listOf(ir.aria.core.platform.AriaPermission.ACCESSIBILITY, ir.aria.core.platform.AriaPermission.NOTIFICATION_LISTENER).forEach { p ->
+                        val on = vm.state(p) == ir.aria.core.platform.GrantState.GRANTED
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
+                            Text("${p.title}: ${if (on) "فعال" else "غیرفعال"}", modifier = Modifier.weight(1f),
+                                color = if (on) AriaTheme.colors.success else AriaTheme.colors.warning)
+                            if (!on) androidx.compose.material3.TextButton(onClick = { vm.settingsIntent(p)?.let { runCatching { context.startActivity(it) } } }) { Text("فعال‌سازی") }
+                        }
+                    }
+                    Text(
+                        "بدون دسترسی‌پذیری، آریا برنامه‌ها را باز می‌کند اما نمی‌تواند نتیجه را بررسی کند یا داخل برنامه‌ها دکمه بزند.",
+                        style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.textSecondary,
+                    )
                 }
             }
             items(vm.skills, key = { it.descriptor.id }) { s ->
@@ -99,7 +116,7 @@ fun AppSkillsScreen(onBack: () -> Unit, vm: AppSkillsViewModel = hiltViewModel()
                         Column {
                             d.actions.forEach { a ->
                                 val key = "${d.id}/${a.name}"
-                                val allowed = perms[key] ?: (a.defaultRisk == RiskLevel.LOW)
+                                val allowed = perms[key] ?: ir.aria.controller.RoomPermissionChecker.defaultAllowed(a)
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Box(Modifier.weight(1f)) {
                                         SwitchRow(a.label, allowed, { vm.set(d.id, a.name, it) })

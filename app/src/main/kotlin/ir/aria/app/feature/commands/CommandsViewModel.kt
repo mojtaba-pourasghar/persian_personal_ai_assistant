@@ -72,7 +72,26 @@ class CommandEditorViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val repo: CommandRepository,
     private val policy: RiskPolicy,
+    private val executor: ir.aria.assistant.ExecutionManager,
+    private val planner: ir.aria.assistant.TaskPlanner,
+    private val settings: ir.aria.core.domain.settings.SettingsRepository,
+    private val knowledge: ir.aria.controller.AndroidKnowledgeProvider,
 ) : ViewModel() {
+    val testResult = MutableStateFlow<String?>(null)
+    val testing = MutableStateFlow(false)
+
+    /** «اجرای آزمایشی»: runs the steps for real, with the same confirmations as by voice. */
+    fun testRun() {
+        val s = _state.value
+        if (s.steps.isEmpty()) return
+        viewModelScope.launch {
+            testing.value = true
+            val plan = ir.aria.assistant.Plan(s.name.ifBlank { "اجرای آزمایشی" }, "اجرای آزمایشی", planner.optimize(s.steps.map { ir.aria.assistant.PlanStep(it.step, it.continueOnFailure) }))
+            val report = executor.execute(plan, voiceVerified = true, mediumNeedsSpokenConfirm = false)
+            testResult.value = ir.aria.assistant.ResponseComposer.compose(report, short = false)
+            testing.value = false
+        }
+    }
     private val commandId: Long = savedState["id"] ?: 0L
     private val _state = MutableStateFlow(EditorState(id = commandId, loaded = commandId == 0L))
     val state: StateFlow<EditorState> = _state.asStateFlow()
@@ -126,7 +145,7 @@ class CommandEditorViewModel @Inject constructor(
             )
             _state.update {
                 when (result) {
-                    is SaveCommandResult.Saved -> it.copy(id = result.id, saved = true, error = null)
+                    is SaveCommandResult.Saved -> it.copy(id = result.id, saved = true, error = null).also { knowledge.invalidate() }
                     is SaveCommandResult.Invalid -> it.copy(error = result.message)
                 }
             }

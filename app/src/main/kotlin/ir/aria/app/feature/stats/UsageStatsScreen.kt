@@ -125,7 +125,6 @@ fun UsageStatsScreen(onBack: () -> Unit, vm: UsageStatsViewModel = hiltViewModel
                     }
                 }
             }
-            NotAvailableYetNotice("آمار عبارت بیدارباش، باتری و زمان پاسخ", 8)
             Spacer(Modifier.height(24.dp))
         }
     }

@@ -41,6 +41,8 @@ data class AssistantSettings(
     val speakerThreshold: Float = 0.5f,
     val mediumRiskNeedsSpokenConfirm: Boolean = true,
     val wakePhrase: String = DEFAULT_WAKE_PHRASE,
+    /** Overrides the build-time model server URL (empty = use the build default). */
+    val modelServerUrl: String = "",
 ) {
     companion object {
         const val DEFAULT_WAKE_PHRASE = "سلام آریا"

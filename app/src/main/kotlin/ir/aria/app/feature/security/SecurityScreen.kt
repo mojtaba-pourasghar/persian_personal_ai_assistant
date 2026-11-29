@@ -113,7 +113,7 @@ fun SecurityScreen(onBack: () -> Unit, vm: SecurityViewModel = hiltViewModel()) 
             AriaCard {
                 Text(
                     profile?.let { "پروفایل ثبت‌شده: ${it.sampleCount.fa()} نمونه — ${it.updatedAt.toJalaliDate()}" }
-                        ?: "هنوز پروفایل صوتی ثبت نشده است (ثبت صدا در فاز ۳ فعال می‌شود).",
+                        ?: "هنوز پروفایل صوتی ثبت نشده است. از تنظیمات ← ثبت صدا اقدام کنید.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Spacer(Modifier.height(8.dp))

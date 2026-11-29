@@ -1,0 +1,43 @@
+package ir.aria.controller
+
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
+import ir.aria.controller.skills.AppSkill
+import ir.aria.controller.skills.BrowserSkill
+import ir.aria.controller.skills.CalendarSkill
+import ir.aria.controller.skills.DialerSkill
+import ir.aria.controller.skills.FilesSkill
+import ir.aria.controller.skills.MessagingSkill
+import ir.aria.controller.skills.SettingsSkill
+import ir.aria.controller.skills.SystemConsent
+import ir.aria.controller.skills.SystemInfoSkill
+import ir.aria.core.domain.action.ActionType
+import ir.aria.core.domain.action.Skill
+import ir.aria.core.domain.action.SkillRegistry
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class AndroidSkillRegistry @Inject constructor(
+    @ApplicationContext context: Context,
+    consent: SystemConsent,
+) : SkillRegistry {
+    private val apps = AppSkill(context)
+    private val skills: List<Skill> = listOf(
+        MessagingSkill(context, apps),
+        apps,
+        BrowserSkill(context, apps),
+        SettingsSkill(context),
+        SystemInfoSkill(context),
+        CalendarSkill(context),
+        DialerSkill(context),
+        FilesSkill(context, consent),
+    )
+
+    override fun all(): List<Skill> = skills
+
+    /** App-specific skill first (e.g. messaging for Telegram), otherwise the generic one. */
+    override fun find(action: ActionType, targetPackage: String?): Skill? =
+        skills.firstOrNull { action in it.supportedActions && targetPackage != null && targetPackage in it.packageNames }
+            ?: skills.firstOrNull { action in it.supportedActions }
+}

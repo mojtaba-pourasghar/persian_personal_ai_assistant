@@ -13,8 +13,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Orchestrator and single owner of [AssistantState]. All engine callbacks are funnelled through
- * [dispatch] so the state the UI shows is always the real one.
+ * Single owner of [AssistantState]. All engine callbacks are funnelled through [dispatch] so
+ * the state the UI shows is always the real one.
  */
 @Singleton
 class AssistantManager @Inject constructor(
@@ -23,20 +23,26 @@ class AssistantManager @Inject constructor(
     private val _state = MutableStateFlow<AssistantState>(AssistantState.Disabled(DisabledReason.ENGINES_NOT_INSTALLED))
     val state: StateFlow<AssistantState> = _state.asStateFlow()
 
+    /** Live microphone level 0..1 (drives the orb while listening). */
+    val audioLevel = MutableStateFlow(0f)
+
     val engines: EngineSet get() = engineProvider.engines()
 
     fun dispatch(event: AssistantEvent) {
         _state.update { AssistantStateMachine.reduce(it, event) }
     }
 
-    /** Re-evaluates whether listening can run given settings, permissions and installed engines. */
-    fun refresh(settings: AssistantSettings, micGranted: Boolean) {
+    fun refresh(settings: AssistantSettings, micGranted: Boolean, serviceRunning: Boolean) {
         val reason = when {
             !engines.canListen -> DisabledReason.ENGINES_NOT_INSTALLED
             !micGranted -> DisabledReason.MISSING_MIC_PERMISSION
-            !settings.listeningEnabled -> DisabledReason.USER_DISABLED
+            !settings.listeningEnabled || !serviceRunning -> DisabledReason.USER_DISABLED
             else -> null
         }
-        if (reason != null) dispatch(AssistantEvent.Disable(reason)) else dispatch(AssistantEvent.EnginesReady)
+        if (reason != null) {
+            if (_state.value is AssistantState.Disabled || _state.value == AssistantState.Idle) dispatch(AssistantEvent.Disable(reason))
+        } else if (_state.value is AssistantState.Disabled) {
+            dispatch(AssistantEvent.EnginesReady)
+        }
     }
 }

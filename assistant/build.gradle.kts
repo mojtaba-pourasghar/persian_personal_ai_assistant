@@ -13,6 +13,8 @@ kotlin {
 
 dependencies {
     api(project(":core:domain"))
+    api(project(":nlp"))
+    api(project(":core:audio"))
     implementation(libs.javax.inject)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

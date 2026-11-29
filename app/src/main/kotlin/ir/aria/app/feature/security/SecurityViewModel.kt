@@ -33,6 +33,7 @@ class SecurityViewModel @Inject constructor(
     private val conversation: ConversationRepository,
     private val wiper: DataWiper,
     private val auth: DeviceAuthGate,
+    private val engines: ir.aria.engines.EngineRegistry,
 ) : ViewModel() {
 
     val settings: StateFlow<AssistantSettings?> = settingsRepo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -61,12 +62,16 @@ class SecurityViewModel @Inject constructor(
     fun deleteVoiceProfile(activity: FragmentActivity) = viewModelScope.launch {
         if (authorize(activity, "حذف پروفایل صوتی")) {
             voice.delete()
+            engines.reload()
             _message.value = "پروفایل صوتی حذف شد."
         }
     }
 
     fun wipeEverything(activity: FragmentActivity, onWiped: () -> Unit) = viewModelScope.launch {
         if (authorize(activity, "حذف کامل همه اطلاعات شخصی")) {
+            ir.aria.app.service.AssistantService.stop(activity)
+            ir.aria.app.service.BootReceiver.remember(activity, false)
+            ir.aria.controller.service.NotificationStore.clear()
             wiper.wipeEverything()
             onWiped()
         }

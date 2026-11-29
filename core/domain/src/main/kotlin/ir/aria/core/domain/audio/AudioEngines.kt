@@ -26,12 +26,17 @@ interface VoiceActivityDetector {
     fun reset()
 }
 
-data class WakeScore(val score: Float, val detected: Boolean)
+data class WakeScore(val score: Float, val detected: Boolean, val distance: Double = Double.NaN)
 
+/**
+ * Segment-based wake word detection: the cheap VAD/segmenter runs continuously and only a
+ * finished speech segment is passed here, so the detector costs nothing during silence.
+ */
 interface WakeWordDetector {
     val phrase: String
-    fun process(frame: AudioFrame): WakeScore
-    fun reset()
+    /** False until the owner has recorded the wake phrase (personal few-shot model). */
+    val isReady: Boolean
+    fun detect(segment: AudioClip): WakeScore
 }
 
 data class EnrollmentReport(
@@ -49,7 +54,10 @@ sealed interface VerificationResult {
 }
 
 interface SpeakerVerifier {
+    val hasProfile: Boolean
     suspend fun enroll(samples: List<AudioClip>): EnrollmentReport
     suspend fun verify(audio: AudioClip): VerificationResult
+    /** Raw similarity against the owner profile (used by the FAR/FRR evaluation tool). */
+    suspend fun score(audio: AudioClip): Float?
     suspend fun deleteProfile()
 }

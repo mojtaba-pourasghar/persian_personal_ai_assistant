@@ -30,8 +30,32 @@ data class LearningUi(
 @HiltViewModel
 class LearningViewModel @Inject constructor(
     private val repo: LearningRepository,
-    commands: CommandRepository,
+    private val commands: CommandRepository,
+    private val learningDao: ir.aria.core.data.dao.LearningDao,
+    private val engines: ir.aria.engines.EngineRegistry,
+    private val knowledge: ir.aria.controller.AndroidKnowledgeProvider,
 ) : ViewModel() {
+    val canSpeak: Boolean get() = engines.engines().tts != null
+
+    /** Speaks a name the way the TTS will pronounce it (after the user's dictionary). */
+    fun play(text: String) = viewModelScope.launch { engines.engines().tts?.speak(text) }
+
+    /** «بساز»: turn a behaviour suggestion into a real voice command (user names it later). */
+    fun acceptSuggestion(id: Long) = viewModelScope.launch {
+        val s = learningDao.suggestion(id) ?: return@launch
+        val steps = ir.aria.assistant.StepCodec.decode(s.payload)
+        if (steps.isNotEmpty()) {
+            val name = "میانبر ${steps.first().action.label}"
+            commands.save(
+                ir.aria.core.domain.command.VoiceCommand(
+                    name = name, description = "پیشنهادشده از روی تکرار", triggers = listOf(name),
+                    steps = steps.map { ir.aria.core.domain.command.WorkflowStep(it) },
+                ),
+            )
+            knowledge.invalidate()
+        }
+        repo.resolveSuggestion(id, true)
+    }
 
     val ui: StateFlow<LearningUi> = combine(
         repo.words, repo.preferences, repo.corrections, repo.pronunciations,

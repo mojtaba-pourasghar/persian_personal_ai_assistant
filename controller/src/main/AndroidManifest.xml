@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Lets Aria act inside other apps (open chats, press Send, go back) and verify results. -->
+        <service
+            android:name=".service.AriaAccessibilityService"
+            android:exported="false"
+            android:label="@string/aria_accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/aria_accessibility" />
+        </service>
+
+        <!-- Reads incoming message notifications (kept in memory only) and replies via RemoteInput. -->
+        <service
+            android:name=".service.AriaNotificationListener"
+            android:exported="false"
+            android:label="@string/aria_notification_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

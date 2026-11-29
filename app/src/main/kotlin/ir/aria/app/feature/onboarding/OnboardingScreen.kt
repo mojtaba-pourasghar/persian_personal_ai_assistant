@@ -25,6 +25,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessibilityNew
 import androidx.compose.material.icons.outlined.BatteryChargingFull
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Contacts
@@ -70,8 +72,8 @@ import ir.aria.core.platform.AriaPermission
 import ir.aria.core.platform.CapabilityStatus
 import ir.aria.core.platform.GrantState
 
-private const val STEP_COUNT = 5
-private const val STEP_DEVICE_CHECK = 3
+private const val STEP_COUNT = 6
+private const val STEP_DEVICE_CHECK = 4
 
 @Composable
 fun OnboardingScreen(
@@ -96,7 +98,12 @@ fun OnboardingScreen(
                 0 -> WelcomeStep()
                 1 -> PrivacyStep()
                 2 -> PermissionsStep(vm)
-                3 -> DeviceCheckStep(vm)
+                3 -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                    Text("دریافت مدل‌های آفلاین", style = MaterialTheme.typography.headlineMedium)
+                    Spacer(Modifier.height(8.dp))
+                    ir.aria.app.feature.models.ModelsPanel(hiltViewModel())
+                }
+                4 -> DeviceCheckStep(vm)
                 else -> BatteryStep(vm)
             }
         }
@@ -157,7 +164,7 @@ private fun PrivacyStep() {
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
     ) {
         Text("حریم خصوصی تو، اولویت ماست", style = MaterialTheme.typography.headlineMedium)
-        PromiseCard(Icons.Outlined.CloudOff, "بدون اینترنت", "آریا مجوز دسترسی به اینترنت ندارد. همه پردازش‌ها روی گوشی انجام می‌شود.")
+        PromiseCard(Icons.Outlined.CloudOff, "بدون اینترنت", "اینترنت فقط یک بار برای دریافت مدل‌ها از سرور شما استفاده می‌شود. بعد از آن همه پردازش‌ها روی گوشی و بدون اینترنت انجام می‌شود.")
         PromiseCard(Icons.Outlined.Dns, "بدون سرور", "هیچ صدا یا متنی به سرور یا سرویس هوش مصنوعی ابری ارسال نمی‌شود.")
         PromiseCard(Icons.Outlined.PhoneAndroid, "اطلاعات فقط روی گوشی تو", "پایگاه داده با کلید محافظت‌شده در Android Keystore رمزگذاری شده و از پشتیبان‌گیری ابری مستثنی است.")
     }
@@ -187,6 +194,8 @@ private fun AriaPermission.icon(): ImageVector = when (this) {
     AriaPermission.BATTERY -> Icons.Outlined.BatteryChargingFull
     AriaPermission.ACCESSIBILITY -> Icons.Outlined.AccessibilityNew
     AriaPermission.NOTIFICATION_LISTENER -> Icons.Outlined.Sms
+    AriaPermission.CALENDAR -> Icons.Outlined.CalendarMonth
+    AriaPermission.MEDIA -> Icons.Outlined.PhotoLibrary
 }
 
 @SuppressLint("BatteryLife")
@@ -198,13 +207,18 @@ private fun PermissionsStep(vm: OnboardingViewModel) {
         vm.refreshGrants()
         onPauseOrDispose { }
     }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.refreshGrants() }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { vm.refreshGrants() }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("مجوزهای مورد نیاز", style = MaterialTheme.typography.headlineMedium)
         Text(
             "برای تجربه کامل آریا، مجوزهای زیر را فعال کنید. همه داده‌ها فقط روی دستگاه شما باقی می‌ماند.",
             style = MaterialTheme.typography.bodyMedium, color = AriaTheme.colors.textSecondary,
+        )
+        Text(
+            "نکته: در اندروید ۱۳ به بعد، برای برنامه‌ای که از خارج Play نصب شده، اگر گزینه دسترسی‌پذیری یا خواندن اعلان‌ها غیرفعال بود: " +
+                "تنظیمات ← برنامه‌ها ← آریا ← منوی ⋮ ← «اجازه تنظیمات محدود» را بزنید.",
+            style = MaterialTheme.typography.bodySmall, color = AriaTheme.colors.warning,
         )
         AriaPermission.entries.forEach { p ->
             val state = grants[p] ?: GrantState.DENIED
@@ -230,18 +244,11 @@ private fun PermissionsStep(vm: OnboardingViewModel) {
                             Spacer(Modifier.width(4.dp))
                             Text("اعطا شده", style = MaterialTheme.typography.labelMedium, color = AriaTheme.colors.success)
                         }
-                        GrantState.NOT_AVAILABLE_YET -> Text(
-                            "فاز ۶", style = MaterialTheme.typography.labelMedium, color = AriaTheme.colors.textSecondary,
-                        )
+                        GrantState.NOT_AVAILABLE_YET -> Unit
                         GrantState.DENIED -> FilledTonalButton(onClick = {
-                            val runtime = vm.runtimePermission(p)
-                            if (runtime != null) {
-                                launcher.launch(runtime)
-                            } else if (p == AriaPermission.BATTERY) {
-                                context.startActivity(
-                                    Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}")),
-                                )
-                            }
+                            val runtime = vm.runtimePermissions(p)
+                            if (runtime.isNotEmpty()) launcher.launch(runtime.toTypedArray())
+                            else vm.settingsIntent(p)?.let { runCatching { context.startActivity(it) } }
                         }) { Text("اعطا کن") }
                     }
                 }

@@ -36,6 +36,7 @@ object DataModule {
     @Provides fun executionDao(db: AriaDatabase) = db.executionDao()
     @Provides fun skillPermissionDao(db: AriaDatabase) = db.skillPermissionDao()
     @Provides fun securitySettingDao(db: AriaDatabase) = db.securitySettingDao()
+    @Provides fun engineDao(db: AriaDatabase) = db.engineDao()
 }
 
 @Module

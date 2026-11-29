@@ -27,6 +27,9 @@ interface VoiceProfileDao {
     @Query("SELECT * FROM voice_profile ORDER BY updatedAt DESC LIMIT 1")
     fun observeOwner(): Flow<VoiceProfileEntity?>
 
+    @Query("SELECT * FROM voice_profile ORDER BY updatedAt DESC LIMIT 1")
+    suspend fun owner(): VoiceProfileEntity?
+
     @Insert
     suspend fun insert(profile: VoiceProfileEntity): Long
 
@@ -73,6 +76,12 @@ interface CommandDao {
 
     @Query("DELETE FROM command_triggers WHERE commandId = :commandId")
     suspend fun deleteTriggers(commandId: Long)
+
+    @Query("SELECT * FROM command_triggers")
+    suspend fun allTriggers(): List<CommandTriggerEntity>
+
+    @Query("UPDATE commands SET usageCount = usageCount + 1 WHERE id = :id")
+    suspend fun incrementUsage(id: Long)
 
     @Query("SELECT * FROM command_triggers WHERE matchKey = :matchKey LIMIT 1")
     suspend fun findTrigger(matchKey: String): CommandTriggerEntity?
@@ -158,6 +167,33 @@ interface LearningDao {
     @Query("UPDATE learning_suggestions SET status = :status WHERE id = :id")
     suspend fun setSuggestionStatus(id: Long, status: String)
 
+    @Query("SELECT * FROM corrections WHERE entityType = :type AND heard = :heard AND correctValue = :correct LIMIT 1")
+    suspend fun findCorrection(type: String, heard: String, correct: String): CorrectionEntity?
+
+    @Query("SELECT * FROM corrections")
+    suspend fun corrections(): List<CorrectionEntity>
+
+    @Query("SELECT * FROM learned_words")
+    suspend fun words(): List<LearnedWordEntity>
+
+    @Query("SELECT * FROM user_preferences")
+    suspend fun preferences(): List<UserPreferenceEntity>
+
+    @Query("SELECT * FROM intent_aliases")
+    suspend fun aliases(): List<IntentAliasEntity>
+
+    @Query("SELECT * FROM pronunciations")
+    suspend fun pronunciationList(): List<PronunciationEntity>
+
+    @Insert
+    suspend fun insertSuggestion(s: LearningSuggestionEntity): Long
+
+    @Query("SELECT payload FROM learning_suggestions")
+    suspend fun suggestionPayloads(): List<String>
+
+    @Query("SELECT * FROM learning_suggestions WHERE id = :id")
+    suspend fun suggestion(id: Long): LearningSuggestionEntity?
+
     @Query("DELETE FROM learned_words")
     suspend fun clearWords()
 
@@ -215,6 +251,13 @@ interface ExecutionDao {
     @Query("SELECT * FROM execution_history ORDER BY startedAt DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<ExecutionWithSteps>>
 
+    @Transaction
+    @Query("SELECT * FROM execution_history WHERE startedAt >= :since ORDER BY startedAt")
+    suspend fun since(since: Long): List<ExecutionWithSteps>
+
+    @Insert
+    suspend fun insertStepsList(steps: List<ExecutionStepEntity>)
+
     @Query("SELECT * FROM execution_history WHERE startedAt >= :since ORDER BY startedAt")
     fun observeSince(since: Long): Flow<List<ExecutionHistoryEntity>>
 
@@ -233,6 +276,9 @@ interface SkillPermissionDao {
     @Query("SELECT * FROM skill_permissions")
     fun observeAll(): Flow<List<SkillPermissionEntity>>
 
+    @Query("SELECT * FROM skill_permissions WHERE skillId = :skillId AND action = :action")
+    suspend fun get(skillId: String, action: String): SkillPermissionEntity?
+
     @Upsert
     suspend fun upsert(p: SkillPermissionEntity)
 }
@@ -247,4 +293,37 @@ interface SecuritySettingDao {
 
     @Delete
     suspend fun delete(s: SecuritySettingEntity)
+}
+
+@Dao
+interface EngineDao {
+    @Query("SELECT * FROM wake_models WHERE id = 1")
+    fun observeWakeModel(): Flow<WakeModelEntity?>
+
+    @Query("SELECT * FROM wake_models WHERE id = 1")
+    suspend fun wakeModel(): WakeModelEntity?
+
+    @Upsert
+    suspend fun saveWakeModel(m: WakeModelEntity)
+
+    @Query("DELETE FROM wake_models")
+    suspend fun deleteWakeModel()
+
+    @Query("SELECT * FROM installed_models")
+    fun observeInstalled(): Flow<List<InstalledModelEntity>>
+
+    @Query("SELECT * FROM installed_models")
+    suspend fun installed(): List<InstalledModelEntity>
+
+    @Upsert
+    suspend fun saveInstalled(m: InstalledModelEntity)
+
+    @Query("DELETE FROM installed_models WHERE id = :id")
+    suspend fun deleteInstalled(id: String)
+
+    @Insert
+    suspend fun insertEvaluation(e: EvaluationEntity): Long
+
+    @Query("SELECT * FROM evaluations WHERE kind = :kind ORDER BY createdAt DESC LIMIT 1")
+    fun observeLatestEvaluation(kind: String): Flow<EvaluationEntity?>
 }

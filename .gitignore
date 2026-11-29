@@ -11,3 +11,7 @@ build/
 *.aab
 *.keystore
 *.jks
+
+# signing keys for model manifests
+*.pem
+aria-keys/
