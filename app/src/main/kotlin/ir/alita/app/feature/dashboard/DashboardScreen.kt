@@ -60,6 +60,7 @@ fun DashboardScreen(
     onOpenCommands: () -> Unit,
     onOpenLearning: () -> Unit,
     onOpenHistory: () -> Unit,
+    onOpenModels: () -> Unit,
     vm: DashboardViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
@@ -143,7 +144,10 @@ fun DashboardScreen(
     if (showMissing) {
         AlertDialog(
             onDismissRequest = { showMissing = false },
-            confirmButton = { TextButton(onClick = { showMissing = false }) { Text("متوجه شدم") } },
+            confirmButton = {
+                TextButton(onClick = { showMissing = false; onOpenModels() }) { Text("رفتن به مدل‌ها") }
+            },
+            dismissButton = { TextButton(onClick = { showMissing = false }) { Text("بعداً") } },
             title = { Text("آلیتا هنوز کامل آماده نیست") },
             text = {
                 val missing = ui.missingEngines
@@ -151,7 +155,7 @@ fun DashboardScreen(
                     if (missing.isEmpty()) {
                         "همه موتورها نصب شده‌اند."
                     } else {
-                        "برای گوش‌به‌زنگی کامل این موارد لازم است (از تنظیمات ← مدل‌ها و ثبت صدا):\n• " + missing.joinToString("\n• ")
+                        "مدل‌ها یک بار از سروری که در «مدل‌های آفلاین» وارد می‌کنید دریافت می‌شوند و بعد از آن همه‌چیز بدون اینترنت کار می‌کند.\n\nموارد باقی‌مانده:\n• " + missing.joinToString("\n• ")
                     },
                 )
             },

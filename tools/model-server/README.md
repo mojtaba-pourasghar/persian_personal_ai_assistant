@@ -19,17 +19,23 @@ https://models.example.com/alita/
 - فقط HTTPS پذیرفته می‌شود.
 - نسخه release بدون کلید عمومی، فهرست امضانشده را نمی‌پذیرد. نسخه debug برای آزمایش اجازه می‌دهد و هشدار نمایش می‌دهد.
 
-## مدل‌ها و منابع پیشنهادی
+## مدل‌های پایه (آماده و آزمایش‌شده)
 
-مجوز هر مدل را پیش از استفاده تجاری خودتان تأیید کنید.
+این سه مدل را با یک دستور می‌توانید دریافت کنید. هر فایل با SHA-256 مشخص بررسی می‌شود، پس دقیقاً همان نسخه‌ای است که با آلیتا آزمایش شده:
 
-| شناسه | نوع | منبع | ورودی/خروجی موردانتظار |
-|---|---|---|---|
-| `stt-fa` | stt | مدل فارسی Vosk از alphacephei.com/vosk/models (نسخه small برای موبایل) | پوشه مدل Kaldi (zip) |
-| `speaker` | speaker | یک مدل embedding گوینده با خروجی ONNX (مثلاً WeSpeaker ResNet34 یا 3D-Speaker CAM++) | ورودی `[1, T, 80]` fbank کالدی، خروجی `[1, D]` |
-| `vad` | vad | Silero VAD (MIT) نسخه ۴ یا ۵ | `silero_vad.onnx` |
-| `tts-fa-female` | tts | خروجی [`tools/tts-training`](../tts-training/README.md) | `model.onnx` + `model.onnx.json` |
-| `lexicon-fa` | lexicon | واژه‌نامه تلفظ شما | `واژه<TAB>واج‌ها` |
+```bash
+tools/model-server/fetch_models.sh ~/alita-models ~/alita-keys/alita-models-signing-key.pem
+```
+
+اگر کلید امضا را ندادید، فقط فایل‌ها دریافت می‌شوند. پوشه ساخته‌شده شامل `manifest.json` و `manifest.json.sig` هم هست و کافی است روی سرور HTTPS بارگذاری شود.
+
+| شناسه | حجم | منبع | مجوز | یادداشت |
+|---|---|---|---|---|
+| `stt-fa` | ۵۱ مگابایت | [Vosk small-fa-0.42](https://alphacephei.com/vosk/models) | Apache-2.0 | نسخه موبایل. خطای واژه حدود ۲۳٫۴٪ روی Common Voice و ۱۴٫۰٪ روی Fleurs (آمار سازنده). نسخه `small-fa-0.5` دقت کمتری دارد. نسخه `fa-0.5` حدود ۱٫۱ گیگابایت است و برای گوشی مناسب نیست |
+| `speaker` | ۲۵ مگابایت | [WeSpeaker ResNet34](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34) | Apache-2.0 | ورودی `[B, T, 80]` (نام `feats`)، خروجی `[B, 256]`. مدل روی VoxCeleb آموزش دیده؛ برای انتشار تجاری، شرایط آن داده را هم خودتان بررسی کنید |
+| `vad` | ۲ مگابایت | [Silero VAD 6.3](https://github.com/snakers4/silero-vad) | MIT | اختیاری؛ بدون آن، VAD انرژی داخلی استفاده می‌شود |
+| `tts-fa-female` | — | آموزش با [`tools/tts-training`](../tts-training/README.md) | CC-0 (داده) | هنوز آماده نیست؛ نیاز به GPU دارد |
+| `lexicon-fa` | — | واژه‌نامه تلفظ شما | — | اختیاری |
 
 - اگر نام ورودی مدل گوینده با اولین ورودی مدل فرق دارد، آن را در `options.input` تعیین کنید.
 - پس از نصب، کیفیت تشخیص هویت را در «آموزش صدا ← ارزیابی FAR/FRR» روی گوشی واقعی اندازه بگیرید و آستانه را تنظیم کنید.

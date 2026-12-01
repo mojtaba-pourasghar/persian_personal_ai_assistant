@@ -22,6 +22,8 @@ class SileroVad(model: File) : VoiceActivityDetector, AutoCloseable {
     private var h = FloatArray(2 * 1 * 64)
     private var c = FloatArray(2 * 1 * 64)
     private val window = FloatArray(512)
+    /** Silero v5+ expects the last 64 samples of the previous window in front of the new one. */
+    private val context = FloatArray(64)
     private var filled = 0
     private var speech = false
     private var hangover = 0
@@ -41,7 +43,12 @@ class SileroVad(model: File) : VoiceActivityDetector, AutoCloseable {
     }
 
     private fun infer(): Float {
-        val input = OnnxTensor.createTensor(env, FloatBuffer.wrap(window), longArrayOf(1, 512))
+        val data = if (v5) FloatArray(context.size + window.size).also {
+            System.arraycopy(context, 0, it, 0, context.size)
+            System.arraycopy(window, 0, it, context.size, window.size)
+        } else window
+        System.arraycopy(window, window.size - context.size, context, 0, context.size)
+        val input = OnnxTensor.createTensor(env, FloatBuffer.wrap(data), longArrayOf(1, data.size.toLong()))
         val sr = OnnxTensor.createTensor(env, LongBuffer.wrap(longArrayOf(16000)), longArrayOf(1))
         val inputs = if (v5) {
             mapOf("input" to input, "sr" to OnnxTensor.createTensor(env, LongBuffer.wrap(longArrayOf(16000)), longArrayOf()),
@@ -72,7 +79,7 @@ class SileroVad(model: File) : VoiceActivityDetector, AutoCloseable {
     private fun flatten(v: Any): FloatArray = (v as Array<Array<FloatArray>>).flatMap { a -> a.flatMap { it.asList() } }.toFloatArray()
 
     override fun reset() {
-        state.fill(0f); h.fill(0f); c.fill(0f); filled = 0; speech = false; hangover = 0
+        state.fill(0f); h.fill(0f); c.fill(0f); context.fill(0f); filled = 0; speech = false; hangover = 0
     }
 
     override fun close() = session.close()
