@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Aria"
+rootProject.name = "Alita"
 
 include(":app")
 include(":core:common")

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "ir.aria.controller"
+    namespace = "ir.alita.controller"
     compileSdk = 35
     defaultConfig { minSdk = 26 }
     compileOptions {

@@ -6,12 +6,12 @@ plugins {
 }
 
 android {
-    namespace = "ir.aria.engines"
+    namespace = "ir.alita.engines"
     compileSdk = 35
     defaultConfig {
         minSdk = 26
-        val server = (project.findProperty("aria.modelServerUrl") as String?) ?: ""
-        val key = (project.findProperty("aria.modelPublicKey") as String?) ?: ""
+        val server = (project.findProperty("alita.modelServerUrl") as String?) ?: ""
+        val key = (project.findProperty("alita.modelPublicKey") as String?) ?: ""
         buildConfigField("String", "MODEL_SERVER_URL", "\"$server\"")
         buildConfigField("String", "MODEL_PUBLIC_KEY", "\"$key\"")
     }

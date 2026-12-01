@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "ir.aria.core.designsystem"
+    namespace = "ir.alita.core.designsystem"
     compileSdk = 35
     defaultConfig { minSdk = 26 }
     compileOptions {

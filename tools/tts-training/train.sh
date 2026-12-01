@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Trains Aria's female Persian voice (Piper/VITS) on ManaTTS with Aria's own G2P.
+# Trains Alita's female Persian voice (Piper/VITS) on ManaTTS with Alita's own G2P.
 # Usage: ./train.sh <work_dir>   (see README.md for prerequisites)
 set -euo pipefail
 WORK=${1:?work dir}
 REPO_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 
-# 1) Aria G2P: text → phonemes (identical to the on-device front-end)
+# 1) Alita G2P: text → phonemes (identical to the on-device front-end)
 (cd "$REPO_ROOT" && ./gradlew -q :tools:g2p-cli:installDist)
 "$REPO_ROOT/tools/g2p-cli/build/install/g2p-cli/bin/g2p-cli" \
   "$WORK/dataset/metadata.csv" "$WORK/dataset/metadata_phonemes.csv" ${LEXICON:-}

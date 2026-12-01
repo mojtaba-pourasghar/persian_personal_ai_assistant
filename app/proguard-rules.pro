@@ -10,4 +10,4 @@
 -keepclassmembers class * extends com.sun.jna.** { public *; }
 -dontwarn java.awt.**
 # Accessibility / notification services are referenced from the manifest
--keep class ir.aria.controller.service.** { *; }
+-keep class ir.alita.controller.service.** { *; }

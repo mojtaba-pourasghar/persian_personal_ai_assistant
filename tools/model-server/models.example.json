@@ -34,9 +34,9 @@
     {
       "id": "tts-fa-female",
       "kind": "tts",
-      "name": "صدای زن آریا",
+      "name": "صدای زن آلیتا",
       "version": "1",
-      "file": "aria-fa-female.zip",
+      "file": "alita-fa-female.zip",
       "format": "zip",
       "required": false,
       "license": "CC0 data / own model"

@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "ir.aria.app"
+    namespace = "ir.alita.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "ir.aria.assistant"
+        applicationId = "ir.alita.assistant"
         minSdk = 26
         targetSdk = 35
         versionCode = 2

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="aria_accessibility_label">آریا — اجرای فرمان‌ها</string>
-    <string name="aria_accessibility_description">آریا با این دسترسی فقط هنگام اجرای فرمانی که خودتان صوتی داده‌اید، داخل برنامه‌ها عمل می‌کند (مثلاً باز کردن چت، زدن دکمه ارسال، برگشت) و نتیجه را بررسی می‌کند. محتوای صفحه ذخیره یا ارسال نمی‌شود.</string>
-    <string name="aria_notification_label">آریا — خواندن پیام‌ها</string>
+    <string name="alita_accessibility_label">آلیتا — اجرای فرمان‌ها</string>
+    <string name="alita_accessibility_description">آلیتا با این دسترسی فقط هنگام اجرای فرمانی که خودتان صوتی داده‌اید، داخل برنامه‌ها عمل می‌کند (مثلاً باز کردن چت، زدن دکمه ارسال، برگشت) و نتیجه را بررسی می‌کند. محتوای صفحه ذخیره یا ارسال نمی‌شود.</string>
+    <string name="alita_notification_label">آلیتا — خواندن پیام‌ها</string>
 </resources>

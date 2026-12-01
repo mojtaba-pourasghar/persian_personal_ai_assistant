@@ -14,4 +14,4 @@ build/
 
 # signing keys for model manifests
 *.pem
-aria-keys/
+alita-keys/

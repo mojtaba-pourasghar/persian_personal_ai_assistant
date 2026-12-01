@@ -1,15 +1,15 @@
-# سرور مدل‌های آریا
+# سرور مدل‌های آلیتا
 
-آریا مدل‌ها را **یک بار** و از سرور **شما** دریافت می‌کند و بعد از آن کاملاً آفلاین کار می‌کند. هر میزبان استاتیک HTTPS کافی است (Nginx، MinIO/S3، CDN).
+آلیتا مدل‌ها را **یک بار** و از سرور **شما** دریافت می‌کند و بعد از آن کاملاً آفلاین کار می‌کند. هر میزبان استاتیک HTTPS کافی است (Nginx، MinIO/S3، CDN).
 
 ```text
-https://models.example.com/aria/
+https://models.example.com/alita/
 ├── manifest.json          فهرست مدل‌ها (نسخه، sha256، حجم)
 ├── manifest.json.sig      امضای ECDSA P-256 فهرست
 ├── vosk-model-small-fa.zip
 ├── speaker-embedding.onnx
 ├── silero_vad.onnx
-├── aria-fa-female.zip     (model.onnx + model.onnx.json)
+├── alita-fa-female.zip     (model.onnx + model.onnx.json)
 └── fa-lexicon.tsv.gz      (اختیاری)
 ```
 
@@ -43,32 +43,32 @@ pip install cryptography
 ```
 
 ```bash
-python tools/model-server/aria_models.py keygen ~/aria-keys
+python tools/model-server/alita_models.py keygen ~/alita-keys
 ```
 
-۲) خط `aria.modelPublicKey=...` که چاپ می‌شود، به‌همراه آدرس سرور، در `~/.gradle/gradle.properties` (یا `gradle.properties` پروژه) قرار می‌گیرد:
+۲) خط `alita.modelPublicKey=...` که چاپ می‌شود، به‌همراه آدرس سرور، در `~/.gradle/gradle.properties` (یا `gradle.properties` پروژه) قرار می‌گیرد:
 
 ```properties
-aria.modelServerUrl=https://models.example.com/aria
-aria.modelPublicKey=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...
+alita.modelServerUrl=https://models.example.com/alita
+alita.modelPublicKey=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...
 ```
 
 ۳) فایل‌های مدل را در یک پوشه بگذارید، `models.example.json` را کپی و ویرایش کنید، سپس:
 
 ```bash
-python tools/model-server/aria_models.py build models.json ~/aria-models ~/aria-keys/aria-models-signing-key.pem
+python tools/model-server/alita_models.py build models.json ~/alita-models ~/alita-keys/alita-models-signing-key.pem
 ```
 
 ۴) بررسی، مثل کاری که گوشی انجام می‌دهد:
 
 ```bash
-python tools/model-server/aria_models.py verify ~/aria-models "<public-key-base64>"
+python tools/model-server/alita_models.py verify ~/alita-models "<public-key-base64>"
 ```
 
 ۵) محتوای پوشه را روی سرور HTTPS بارگذاری کنید. برای نصب بدون اینترنت، یک بسته بسازید و در گوشی از «مدل‌ها ← نصب از فایل» انتخابش کنید:
 
 ```bash
-python tools/model-server/aria_models.py package ~/aria-models aria-models.zip
+python tools/model-server/alita_models.py package ~/alita-models alita-models.zip
 ```
 
 آدرس سرور در خود برنامه هم قابل تغییر است (تنظیمات ← مدل‌های آفلاین).

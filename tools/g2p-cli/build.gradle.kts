@@ -13,7 +13,7 @@ kotlin {
 }
 
 application {
-    mainClass.set("ir.aria.tools.G2pCliKt")
+    mainClass.set("ir.alita.tools.G2pCliKt")
 }
 
 dependencies {

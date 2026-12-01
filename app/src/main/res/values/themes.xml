@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Aria" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/aria_background</item>
+    <style name="Theme.Alita" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/alita_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.Aria.Translucent" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Alita.Translucent" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
