@@ -59,7 +59,8 @@ fun AlitaNavHost(startWithOnboarding: Boolean, nav: NavHostController = remember
                 onOpenCommands = { nav.navigate(Routes.COMMANDS) },
                 onOpenLearning = { nav.navigate(Routes.LEARNING) },
                 onOpenHistory = { nav.navigate(Routes.HISTORY) },
-                onOpenModels = { nav.navigate(Routes.MODELS) },
+                onOpenVoiceSetup = { nav.navigate(Routes.VOICE_SETUP) },
+                onOpenVoiceTraining = { nav.navigate(Routes.VOICE_TRAINING) },
             )
         }
         composable(Routes.HUB) { SettingsHubScreen(onBack = back, onNavigate = { nav.navigate(it) }) }

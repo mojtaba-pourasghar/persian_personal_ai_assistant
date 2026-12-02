@@ -72,8 +72,8 @@ import ir.alita.core.platform.AlitaPermission
 import ir.alita.core.platform.CapabilityStatus
 import ir.alita.core.platform.GrantState
 
-private const val STEP_COUNT = 6
-private const val STEP_DEVICE_CHECK = 4
+private const val STEP_COUNT = 5
+private const val STEP_DEVICE_CHECK = 3
 
 @Composable
 fun OnboardingScreen(
@@ -95,15 +95,10 @@ fun OnboardingScreen(
         if (!startAtDeviceCheck) StepIndicator(step)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (step) {
-                0 -> WelcomeStep()
+                0 -> WelcomeStep(onSpeak = vm::speakWelcome)
                 1 -> PrivacyStep()
                 2 -> PermissionsStep(vm)
-                3 -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                    Text("دریافت مدل‌های آفلاین", style = MaterialTheme.typography.headlineMedium)
-                    Spacer(Modifier.height(8.dp))
-                    ir.alita.app.feature.models.ModelsPanel(hiltViewModel())
-                }
-                4 -> DeviceCheckStep(vm)
+                3 -> DeviceCheckStep(vm)
                 else -> BatteryStep(vm)
             }
         }
@@ -138,7 +133,8 @@ private fun StepIndicator(step: Int) {
 }
 
 @Composable
-private fun WelcomeStep() {
+private fun WelcomeStep(onSpeak: () -> Unit) {
+    LaunchedEffect(Unit) { onSpeak() }
     Column(
         Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,

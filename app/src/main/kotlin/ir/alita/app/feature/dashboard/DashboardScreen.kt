@@ -20,13 +20,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.List
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +46,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import ir.alita.app.util.fa
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.alita.core.designsystem.component.PrivacyFooter
@@ -60,12 +62,12 @@ fun DashboardScreen(
     onOpenCommands: () -> Unit,
     onOpenLearning: () -> Unit,
     onOpenHistory: () -> Unit,
-    onOpenModels: () -> Unit,
+    onOpenVoiceSetup: () -> Unit,
+    onOpenVoiceTraining: () -> Unit,
     vm: DashboardViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     val level by vm.audioLevel.collectAsStateWithLifecycle()
-    var showMissing by rememberSaveable { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         vm.refresh()
         onPauseOrDispose { }
@@ -111,6 +113,17 @@ fun DashboardScreen(
         }
         Spacer(Modifier.height(16.dp))
 
+        if (ui.setup.any { !it.done }) {
+            SetupCard(ui.setup, onAction = { a ->
+                when (a) {
+                    SetupAction.VOICE_SETUP -> onOpenVoiceSetup()
+                    SetupAction.VOICE_TRAINING -> onOpenVoiceTraining()
+                    SetupAction.RETRY -> vm.retrySetup()
+                }
+            })
+            Spacer(Modifier.height(12.dp))
+        }
+
         // Transcript (from the real conversation history)
         if (ui.lastUser == null && ui.lastAssistant == null) {
             Text(
@@ -133,33 +146,12 @@ fun DashboardScreen(
         ) {
             QuickAction(Icons.AutoMirrored.Outlined.List, "فرمان‌های من", onOpenCommands)
             QuickAction(Icons.Outlined.School, "مرکز یادگیری", onOpenLearning)
-            MicButton(onClick = { if (!vm.talk()) showMissing = true })
+            MicButton(onClick = { if (!vm.talk()) vm.sayNotReady() })
             QuickAction(Icons.Outlined.History, "تاریخچه", onOpenHistory)
         }
         Spacer(Modifier.height(16.dp))
         PrivacyFooter()
         Spacer(Modifier.height(16.dp))
-    }
-
-    if (showMissing) {
-        AlertDialog(
-            onDismissRequest = { showMissing = false },
-            confirmButton = {
-                TextButton(onClick = { showMissing = false; onOpenModels() }) { Text("رفتن به مدل‌ها") }
-            },
-            dismissButton = { TextButton(onClick = { showMissing = false }) { Text("بعداً") } },
-            title = { Text("آلیتا هنوز کامل آماده نیست") },
-            text = {
-                val missing = ui.missingEngines
-                Text(
-                    if (missing.isEmpty()) {
-                        "همه موتورها نصب شده‌اند."
-                    } else {
-                        "مدل‌ها یک بار از سروری که در «مدل‌های آفلاین» وارد می‌کنید دریافت می‌شوند و بعد از آن همه‌چیز بدون اینترنت کار می‌کند.\n\nموارد باقی‌مانده:\n• " + missing.joinToString("\n• ")
-                    },
-                )
-            },
-        )
     }
 }
 
@@ -225,3 +217,38 @@ private fun MicButton(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) { Icon(Icons.Outlined.Mic, contentDescription = "صحبت کن", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(36.dp)) }
 }
+
+@Composable
+private fun SetupCard(steps: List<SetupStep>, onAction: (SetupAction) -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, SetupBorder(), MaterialTheme.shapes.medium).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text("مراحل آماده‌سازی", style = MaterialTheme.typography.titleMedium)
+        steps.forEach { st ->
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        if (st.done) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked, null,
+                        tint = if (st.done) AlitaTheme.colors.success else AlitaTheme.colors.textSecondary,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(st.title, style = MaterialTheme.typography.titleSmall)
+                        Text(st.detail, style = MaterialTheme.typography.bodySmall, color = AlitaTheme.colors.textSecondary)
+                    }
+                    st.action?.let { act -> TextButton(onClick = { onAction(act) }) { Text(st.actionLabel) } }
+                }
+                st.progress?.let { f ->
+                    androidx.compose.material3.LinearProgressIndicator(progress = { f }, modifier = Modifier.fillMaxWidth())
+                    Text("${(f * 100).toInt().fa()}٪", style = MaterialTheme.typography.labelSmall, color = AlitaTheme.colors.textSecondary)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SetupBorder() = AlitaTheme.colors.cardBorder

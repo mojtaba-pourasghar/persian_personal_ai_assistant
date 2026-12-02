@@ -81,6 +81,7 @@ private fun WakeTab(vm: VoiceViewModel) {
     val s by vm.wakeState.collectAsStateWithLifecycle()
     val level by vm.level.collectAsStateWithLifecycle()
     val sens by vm.sensitivity.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (vm.hasProfile && !vm.wakeReady) vm.promptWake() }
     AlitaCard {
         Text("«سلام آلیتا»", style = MaterialTheme.typography.headlineSmall)
         Text(

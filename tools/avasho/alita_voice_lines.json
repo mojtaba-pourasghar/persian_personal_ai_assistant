@@ -402,7 +402,88 @@
       "group": "alita.phrase"
     },
     {
-      "id": "alita.app.044",
+      "id": "alita.phrase.044",
+      "text": "سلام! من آلیتا هستم، دستیار صوتی شما.",
+      "spoken": "سَلام! مَن آلیتا هَستَم، دَستیارِ صَوتیِ شُما.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_c56067341cfc.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.045",
+      "text": "الان خودم را آماده می‌کنم. چند دقیقه طول می‌کشد.",
+      "spoken": "اَلان خودَم را آماده می‌کُنَم. چَند دَقیقه طول می‌کِشَد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0477c8ddb473.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.046",
+      "text": "برای بار اول به اینترنت نیاز دارم.",
+      "spoken": "بَرایِ بارِ اَوَّل به اینترنِت نیاز دارَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_cccc19158e1f.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.047",
+      "text": "دریافت اطلاعات کامل نشد. دوباره تلاش می‌کنم.",
+      "spoken": "دِریافتِ اِطِّلاعات کامِل نَشُد. دوباره تَلاش می‌کُنَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_eb8dc62d49b4.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.048",
+      "text": "آماده‌سازی تمام شد.",
+      "spoken": "آماده‌سازی تَمام شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_98b4ebac9048.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.049",
+      "text": "حالا صدای تو را یاد می‌گیرم. چند جمله بخوان.",
+      "spoken": "حالا صِدایِ تو را یاد می‌گیرَم. چَند جُمله بِخوان.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1445f07812ff.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.050",
+      "text": "حالا عبارت «سلام آلیتا» را چند بار بگو.",
+      "spoken": "حالا عِبارَتِ «سَلامِ آلیتا» را چَند بار بِگو.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_222c81e88405.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.051",
+      "text": "همه‌چیز آماده است. بگو سلام آلیتا.",
+      "spoken": "همه‌چیز آماده اَست. بِگو سَلامِ آلیتا.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_72bf94fbfce7.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.052",
+      "text": "هنوز آماده نیستم. چند لحظه صبر کن.",
+      "spoken": "هَنوز آماده نیستَم. چَند لَحظه صَبر کُن.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_647dad4c8002.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.app.053",
       "text": "تلگرام باز شد.",
       "spoken": "تلگرام باز شُد.",
       "event": "assistant.reply",
@@ -411,7 +492,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.045",
+      "id": "alita.app.054",
       "text": "از تلگرام خارج شدم.",
       "spoken": "اَز تلگرام خارِج شُدَم.",
       "event": "assistant.reply",
@@ -420,7 +501,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.046",
+      "id": "alita.app.055",
       "text": "تلگرام روی این گوشی نصب نیست.",
       "spoken": "تلگرام روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -429,7 +510,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.047",
+      "id": "alita.app.056",
       "text": "واتس‌اپ باز شد.",
       "spoken": "واتس‌اپ باز شُد.",
       "event": "assistant.reply",
@@ -438,7 +519,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.048",
+      "id": "alita.app.057",
       "text": "از واتس‌اپ خارج شدم.",
       "spoken": "اَز واتس‌اپ خارِج شُدَم.",
       "event": "assistant.reply",
@@ -447,7 +528,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.049",
+      "id": "alita.app.058",
       "text": "واتس‌اپ روی این گوشی نصب نیست.",
       "spoken": "واتس‌اپ روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -456,7 +537,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.050",
+      "id": "alita.app.059",
       "text": "اینستاگرام باز شد.",
       "spoken": "اینستاگرام باز شُد.",
       "event": "assistant.reply",
@@ -465,7 +546,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.051",
+      "id": "alita.app.060",
       "text": "از اینستاگرام خارج شدم.",
       "spoken": "اَز اینستاگرام خارِج شُدَم.",
       "event": "assistant.reply",
@@ -474,7 +555,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.052",
+      "id": "alita.app.061",
       "text": "اینستاگرام روی این گوشی نصب نیست.",
       "spoken": "اینستاگرام روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -483,7 +564,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.053",
+      "id": "alita.app.062",
       "text": "کروم باز شد.",
       "spoken": "کروم باز شُد.",
       "event": "assistant.reply",
@@ -492,7 +573,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.054",
+      "id": "alita.app.063",
       "text": "از کروم خارج شدم.",
       "spoken": "اَز کروم خارِج شُدَم.",
       "event": "assistant.reply",
@@ -501,7 +582,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.055",
+      "id": "alita.app.064",
       "text": "کروم روی این گوشی نصب نیست.",
       "spoken": "کروم روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -510,7 +591,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.056",
+      "id": "alita.app.065",
       "text": "فایرفاکس باز شد.",
       "spoken": "فایرفاکس باز شُد.",
       "event": "assistant.reply",
@@ -519,7 +600,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.057",
+      "id": "alita.app.066",
       "text": "از فایرفاکس خارج شدم.",
       "spoken": "اَز فایرفاکس خارِج شُدَم.",
       "event": "assistant.reply",
@@ -528,7 +609,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.058",
+      "id": "alita.app.067",
       "text": "فایرفاکس روی این گوشی نصب نیست.",
       "spoken": "فایرفاکس روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -537,7 +618,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.059",
+      "id": "alita.app.068",
       "text": "یوتیوب باز شد.",
       "spoken": "یوتیوب باز شُد.",
       "event": "assistant.reply",
@@ -546,7 +627,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.060",
+      "id": "alita.app.069",
       "text": "از یوتیوب خارج شدم.",
       "spoken": "اَز یوتیوب خارِج شُدَم.",
       "event": "assistant.reply",
@@ -555,7 +636,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.061",
+      "id": "alita.app.070",
       "text": "یوتیوب روی این گوشی نصب نیست.",
       "spoken": "یوتیوب روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -564,7 +645,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.062",
+      "id": "alita.app.071",
       "text": "جیمیل باز شد.",
       "spoken": "جیمیل باز شُد.",
       "event": "assistant.reply",
@@ -573,7 +654,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.063",
+      "id": "alita.app.072",
       "text": "از جیمیل خارج شدم.",
       "spoken": "اَز جیمیل خارِج شُدَم.",
       "event": "assistant.reply",
@@ -582,7 +663,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.064",
+      "id": "alita.app.073",
       "text": "جیمیل روی این گوشی نصب نیست.",
       "spoken": "جیمیل روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -591,7 +672,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.065",
+      "id": "alita.app.074",
       "text": "نقشه باز شد.",
       "spoken": "نقشه باز شُد.",
       "event": "assistant.reply",
@@ -600,7 +681,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.066",
+      "id": "alita.app.075",
       "text": "از نقشه خارج شدم.",
       "spoken": "اَز نقشه خارِج شُدَم.",
       "event": "assistant.reply",
@@ -609,7 +690,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.067",
+      "id": "alita.app.076",
       "text": "نقشه روی این گوشی نصب نیست.",
       "spoken": "نقشه روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -618,7 +699,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.068",
+      "id": "alita.app.077",
       "text": "دوربین باز شد.",
       "spoken": "دوربین باز شُد.",
       "event": "assistant.reply",
@@ -627,7 +708,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.069",
+      "id": "alita.app.078",
       "text": "از دوربین خارج شدم.",
       "spoken": "اَز دوربین خارِج شُدَم.",
       "event": "assistant.reply",
@@ -636,7 +717,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.070",
+      "id": "alita.app.079",
       "text": "دوربین روی این گوشی نصب نیست.",
       "spoken": "دوربین روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -645,7 +726,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.071",
+      "id": "alita.app.080",
       "text": "گالری باز شد.",
       "spoken": "گالری باز شُد.",
       "event": "assistant.reply",
@@ -654,7 +735,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.072",
+      "id": "alita.app.081",
       "text": "از گالری خارج شدم.",
       "spoken": "اَز گالری خارِج شُدَم.",
       "event": "assistant.reply",
@@ -663,7 +744,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.073",
+      "id": "alita.app.082",
       "text": "گالری روی این گوشی نصب نیست.",
       "spoken": "گالری روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -672,7 +753,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.074",
+      "id": "alita.app.083",
       "text": "تنظیمات باز شد.",
       "spoken": "تنظیمات باز شُد.",
       "event": "assistant.reply",
@@ -681,7 +762,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.075",
+      "id": "alita.app.084",
       "text": "از تنظیمات خارج شدم.",
       "spoken": "اَز تنظیمات خارِج شُدَم.",
       "event": "assistant.reply",
@@ -690,7 +771,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.076",
+      "id": "alita.app.085",
       "text": "تنظیمات روی این گوشی نصب نیست.",
       "spoken": "تنظیمات روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -699,7 +780,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.077",
+      "id": "alita.app.086",
       "text": "ماشین‌حساب باز شد.",
       "spoken": "ماشین‌حساب باز شُد.",
       "event": "assistant.reply",
@@ -708,7 +789,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.078",
+      "id": "alita.app.087",
       "text": "از ماشین‌حساب خارج شدم.",
       "spoken": "اَز ماشین‌حساب خارِج شُدَم.",
       "event": "assistant.reply",
@@ -717,7 +798,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.079",
+      "id": "alita.app.088",
       "text": "ماشین‌حساب روی این گوشی نصب نیست.",
       "spoken": "ماشین‌حساب روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -726,7 +807,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.080",
+      "id": "alita.app.089",
       "text": "ساعت باز شد.",
       "spoken": "ساعت باز شُد.",
       "event": "assistant.reply",
@@ -735,7 +816,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.081",
+      "id": "alita.app.090",
       "text": "از ساعت خارج شدم.",
       "spoken": "اَز ساعت خارِج شُدَم.",
       "event": "assistant.reply",
@@ -744,7 +825,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.082",
+      "id": "alita.app.091",
       "text": "ساعت روی این گوشی نصب نیست.",
       "spoken": "ساعت روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -753,7 +834,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.084",
+      "id": "alita.app.093",
       "text": "از تقویم خارج شدم.",
       "spoken": "اَز تقویم خارِج شُدَم.",
       "event": "assistant.reply",
@@ -762,7 +843,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.085",
+      "id": "alita.app.094",
       "text": "تقویم روی این گوشی نصب نیست.",
       "spoken": "تقویم روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -771,7 +852,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.086",
+      "id": "alita.app.095",
       "text": "مخاطبین باز شد.",
       "spoken": "مخاطبین باز شُد.",
       "event": "assistant.reply",
@@ -780,7 +861,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.087",
+      "id": "alita.app.096",
       "text": "از مخاطبین خارج شدم.",
       "spoken": "اَز مخاطبین خارِج شُدَم.",
       "event": "assistant.reply",
@@ -789,7 +870,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.088",
+      "id": "alita.app.097",
       "text": "مخاطبین روی این گوشی نصب نیست.",
       "spoken": "مخاطبین روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -798,7 +879,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.089",
+      "id": "alita.app.098",
       "text": "تلفن باز شد.",
       "spoken": "تلفن باز شُد.",
       "event": "assistant.reply",
@@ -807,7 +888,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.090",
+      "id": "alita.app.099",
       "text": "از تلفن خارج شدم.",
       "spoken": "اَز تلفن خارِج شُدَم.",
       "event": "assistant.reply",
@@ -816,7 +897,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.091",
+      "id": "alita.app.100",
       "text": "تلفن روی این گوشی نصب نیست.",
       "spoken": "تلفن روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -825,7 +906,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.092",
+      "id": "alita.app.101",
       "text": "پیامک باز شد.",
       "spoken": "پیامک باز شُد.",
       "event": "assistant.reply",
@@ -834,7 +915,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.093",
+      "id": "alita.app.102",
       "text": "از پیامک خارج شدم.",
       "spoken": "اَز پیامک خارِج شُدَم.",
       "event": "assistant.reply",
@@ -843,7 +924,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.094",
+      "id": "alita.app.103",
       "text": "پیامک روی این گوشی نصب نیست.",
       "spoken": "پیامک روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -852,7 +933,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.095",
+      "id": "alita.app.104",
       "text": "فایل‌ها باز شد.",
       "spoken": "فایل‌ها باز شُد.",
       "event": "assistant.reply",
@@ -861,7 +942,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.096",
+      "id": "alita.app.105",
       "text": "از فایل‌ها خارج شدم.",
       "spoken": "اَز فایل‌ها خارِج شُدَم.",
       "event": "assistant.reply",
@@ -870,7 +951,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.097",
+      "id": "alita.app.106",
       "text": "فایل‌ها روی این گوشی نصب نیست.",
       "spoken": "فایل‌ها روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -879,7 +960,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.098",
+      "id": "alita.app.107",
       "text": "ایتا باز شد.",
       "spoken": "ایتا باز شُد.",
       "event": "assistant.reply",
@@ -888,7 +969,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.099",
+      "id": "alita.app.108",
       "text": "از ایتا خارج شدم.",
       "spoken": "اَز ایتا خارِج شُدَم.",
       "event": "assistant.reply",
@@ -897,7 +978,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.100",
+      "id": "alita.app.109",
       "text": "ایتا روی این گوشی نصب نیست.",
       "spoken": "ایتا روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -906,7 +987,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.101",
+      "id": "alita.app.110",
       "text": "بله باز شد.",
       "spoken": "بله باز شُد.",
       "event": "assistant.reply",
@@ -915,7 +996,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.102",
+      "id": "alita.app.111",
       "text": "از بله خارج شدم.",
       "spoken": "اَز بله خارِج شُدَم.",
       "event": "assistant.reply",
@@ -924,7 +1005,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.103",
+      "id": "alita.app.112",
       "text": "بله روی این گوشی نصب نیست.",
       "spoken": "بله روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -933,7 +1014,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.104",
+      "id": "alita.app.113",
       "text": "روبیکا باز شد.",
       "spoken": "روبیکا باز شُد.",
       "event": "assistant.reply",
@@ -942,7 +1023,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.105",
+      "id": "alita.app.114",
       "text": "از روبیکا خارج شدم.",
       "spoken": "اَز روبیکا خارِج شُدَم.",
       "event": "assistant.reply",
@@ -951,7 +1032,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.106",
+      "id": "alita.app.115",
       "text": "روبیکا روی این گوشی نصب نیست.",
       "spoken": "روبیکا روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -960,7 +1041,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.107",
+      "id": "alita.app.116",
       "text": "دیجی‌کالا باز شد.",
       "spoken": "دیجی‌کالا باز شُد.",
       "event": "assistant.reply",
@@ -969,7 +1050,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.108",
+      "id": "alita.app.117",
       "text": "از دیجی‌کالا خارج شدم.",
       "spoken": "اَز دیجی‌کالا خارِج شُدَم.",
       "event": "assistant.reply",
@@ -978,7 +1059,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.109",
+      "id": "alita.app.118",
       "text": "دیجی‌کالا روی این گوشی نصب نیست.",
       "spoken": "دیجی‌کالا روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -987,7 +1068,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.110",
+      "id": "alita.app.119",
       "text": "اسنپ باز شد.",
       "spoken": "اسنپ باز شُد.",
       "event": "assistant.reply",
@@ -996,7 +1077,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.111",
+      "id": "alita.app.120",
       "text": "از اسنپ خارج شدم.",
       "spoken": "اَز اسنپ خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1005,7 +1086,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.112",
+      "id": "alita.app.121",
       "text": "اسنپ روی این گوشی نصب نیست.",
       "spoken": "اسنپ روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1014,7 +1095,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.113",
+      "id": "alita.app.122",
       "text": "تپسی باز شد.",
       "spoken": "تپسی باز شُد.",
       "event": "assistant.reply",
@@ -1023,7 +1104,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.114",
+      "id": "alita.app.123",
       "text": "از تپسی خارج شدم.",
       "spoken": "اَز تپسی خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1032,7 +1113,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.115",
+      "id": "alita.app.124",
       "text": "تپسی روی این گوشی نصب نیست.",
       "spoken": "تپسی روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1041,7 +1122,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.116",
+      "id": "alita.app.125",
       "text": "دیوار باز شد.",
       "spoken": "دیوار باز شُد.",
       "event": "assistant.reply",
@@ -1050,7 +1131,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.117",
+      "id": "alita.app.126",
       "text": "از دیوار خارج شدم.",
       "spoken": "اَز دیوار خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1059,7 +1140,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.118",
+      "id": "alita.app.127",
       "text": "دیوار روی این گوشی نصب نیست.",
       "spoken": "دیوار روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1068,7 +1149,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.119",
+      "id": "alita.app.128",
       "text": "بازار باز شد.",
       "spoken": "بازار باز شُد.",
       "event": "assistant.reply",
@@ -1077,7 +1158,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.120",
+      "id": "alita.app.129",
       "text": "از بازار خارج شدم.",
       "spoken": "اَز بازار خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1086,7 +1167,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.121",
+      "id": "alita.app.130",
       "text": "بازار روی این گوشی نصب نیست.",
       "spoken": "بازار روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1095,7 +1176,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.122",
+      "id": "alita.app.131",
       "text": "مایکت باز شد.",
       "spoken": "مایکت باز شُد.",
       "event": "assistant.reply",
@@ -1104,7 +1185,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.123",
+      "id": "alita.app.132",
       "text": "از مایکت خارج شدم.",
       "spoken": "اَز مایکت خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1113,7 +1194,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.124",
+      "id": "alita.app.133",
       "text": "مایکت روی این گوشی نصب نیست.",
       "spoken": "مایکت روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1122,7 +1203,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.125",
+      "id": "alita.app.134",
       "text": "اسپاتیفای باز شد.",
       "spoken": "اسپاتیفای باز شُد.",
       "event": "assistant.reply",
@@ -1131,7 +1212,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.126",
+      "id": "alita.app.135",
       "text": "از اسپاتیفای خارج شدم.",
       "spoken": "اَز اسپاتیفای خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1140,7 +1221,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.127",
+      "id": "alita.app.136",
       "text": "اسپاتیفای روی این گوشی نصب نیست.",
       "spoken": "اسپاتیفای روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1149,7 +1230,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.128",
+      "id": "alita.app.137",
       "text": "ضبط صدا باز شد.",
       "spoken": "ضبط صدا باز شُد.",
       "event": "assistant.reply",
@@ -1158,7 +1239,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.129",
+      "id": "alita.app.138",
       "text": "از ضبط صدا خارج شدم.",
       "spoken": "اَز ضبط صدا خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1167,7 +1248,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.130",
+      "id": "alita.app.139",
       "text": "ضبط صدا روی این گوشی نصب نیست.",
       "spoken": "ضبط صدا روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1176,7 +1257,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.131",
+      "id": "alita.app.140",
       "text": "یادداشت باز شد.",
       "spoken": "یادداشت باز شُد.",
       "event": "assistant.reply",
@@ -1185,7 +1266,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.132",
+      "id": "alita.app.141",
       "text": "از یادداشت خارج شدم.",
       "spoken": "اَز یادداشت خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1194,7 +1275,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.133",
+      "id": "alita.app.142",
       "text": "یادداشت روی این گوشی نصب نیست.",
       "spoken": "یادداشت روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1203,7 +1284,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.134",
+      "id": "alita.app.143",
       "text": "موزیک باز شد.",
       "spoken": "موزیک باز شُد.",
       "event": "assistant.reply",
@@ -1212,7 +1293,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.135",
+      "id": "alita.app.144",
       "text": "از موزیک خارج شدم.",
       "spoken": "اَز موزیک خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1221,7 +1302,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.136",
+      "id": "alita.app.145",
       "text": "موزیک روی این گوشی نصب نیست.",
       "spoken": "موزیک روی این گوشی نَصب نیست.",
       "event": "assistant.reply",
@@ -1230,7 +1311,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.137",
+      "id": "alita.app.146",
       "text": "مرورگر باز شد.",
       "spoken": "مرورگر باز شُد.",
       "event": "assistant.reply",
@@ -1239,7 +1320,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.138",
+      "id": "alita.app.147",
       "text": "از مرورگر خارج شدم.",
       "spoken": "اَز مرورگر خارِج شُدَم.",
       "event": "assistant.reply",
@@ -1248,7 +1329,7 @@
       "group": "alita.app"
     },
     {
-      "id": "alita.app.139",
+      "id": "alita.app.148",
       "text": "مرورگر روی این گوشی نصب نیست.",
       "spoken": "مرورگر روی این گوشی نَصب نیست.",
       "event": "assistant.reply",

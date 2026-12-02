@@ -67,7 +67,11 @@ class VoiceViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val engineDao: EngineDao,
     private val time: TimeProvider,
+    private val voice: ir.alita.app.service.AlitaVoice,
 ) : ViewModel() {
+    fun promptEnroll() = voice.say(ir.alita.assistant.UiPhrase.NEXT_ENROLL)
+    fun promptWake() = voice.say(ir.alita.assistant.UiPhrase.NEXT_WAKE)
+
     val level = MutableStateFlow(0f)
     private val _enroll = MutableStateFlow(EnrollState())
     val enroll: StateFlow<EnrollState> = _enroll.asStateFlow()

@@ -25,6 +25,8 @@ class AlitaApplication : Application() {
     @Inject lateinit var learningDao: LearningDao
     @Inject lateinit var executionDao: ExecutionDao
     @Inject lateinit var nlp: PersianNlpEngine
+    @Inject lateinit var bootstrap: ir.alita.engines.models.ModelBootstrap
+    @Inject lateinit var announcer: ir.alita.app.service.SetupAnnouncer
     @Inject @AppScope lateinit var scope: CoroutineScope
 
     override fun onCreate() {
@@ -32,8 +34,11 @@ class AlitaApplication : Application() {
         Notifications.createChannels(this)
         // Sensitive actions: biometric/device credential via a consent activity.
         gateway.device = { title, description -> consent.deviceAuth(title, description) }
+        announcer.start(scope)
         scope.launch {
             runCatching { engines.reload() }
+            // Download the required models by itself (and keep them up to date); nothing is asked of the user.
+            bootstrap.start(scope)
             // Re-train the intent classifier with examples confirmed by this user.
             runCatching {
                 learningDao.aliases().forEach { a -> Intent.entries.firstOrNull { it.name == a.intent }?.let { nlp.learnExample(a.phrase, it) } }

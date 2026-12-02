@@ -22,7 +22,10 @@ class OnboardingViewModel @Inject constructor(
     private val permissions: PermissionStatusProvider,
     private val checker: DeviceCapabilityChecker,
     private val settings: SettingsRepository,
+    private val voice: ir.alita.app.service.AlitaVoice,
 ) : ViewModel() {
+    fun speakWelcome() = voice.say(ir.alita.assistant.UiPhrase.WELCOME)
+
 
     private val _grants = MutableStateFlow(permissions.all())
     val grants: StateFlow<Map<AlitaPermission, GrantState>> = _grants.asStateFlow()

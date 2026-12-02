@@ -47,6 +47,7 @@ import ir.alita.core.domain.assistant.AssistantState
 fun VoiceSetupScreen(onBack: () -> Unit, onOpenModels: () -> Unit, vm: VoiceViewModel = hiltViewModel()) {
     val s by vm.enroll.collectAsStateWithLifecycle()
     val level by vm.level.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (vm.speakerModelReady && !vm.hasProfile) vm.promptEnroll() }
     Scaffold(topBar = { AlitaTopBar("ثبت صدا", onBack = onBack) }) { pad ->
         Column(
             Modifier.fillMaxSize().padding(pad).padding(horizontal = 16.dp).verticalScroll(rememberScrollState()),

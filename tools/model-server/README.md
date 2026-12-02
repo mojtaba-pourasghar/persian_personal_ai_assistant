@@ -1,17 +1,27 @@
 # سرور مدل‌های آلیتا
 
-آلیتا مدل‌ها را **یک بار** و از سرور **شما** دریافت می‌کند و بعد از آن کاملاً آفلاین کار می‌کند. هر میزبان استاتیک HTTPS کافی است (Nginx، MinIO/S3، CDN).
+مدل‌ها **خودکار** دریافت می‌شوند: برنامه در اولین اجرا (و هر بار که باز می‌شود) خودش سرور را بررسی می‌کند و مدل‌های ضروری را در پس‌زمینه می‌گیرد؛ کاربر هیچ آدرسی وارد نمی‌کند و هیچ دکمه‌ای نمی‌زند. اگر اینترنت قطع باشد، منتظر می‌ماند و با وصل شدن ادامه می‌دهد؛ دانلود نیمه‌کاره از همان نقطه ادامه پیدا می‌کند. بعد از نصب، همه‌چیز بدون اینترنت کار می‌کند.
+
+آدرس سرور و کلید عمومی امضا داخل خود پروژه (`gradle.properties`) است:
+
+```properties
+alita.modelServerUrl=https://mp-apdl.ir/alita
+alita.modelPublicKey=<کلید عمومی>
+```
+
+## چه چیزی کجا باشد
+
+فقط همین فایل‌ها را داخل پوشه‌ی `alita` روی هاست بگذار تا این آدرس‌ها کار کنند:
 
 ```text
-https://models.example.com/alita/
-├── manifest.json          فهرست مدل‌ها (نسخه، sha256، حجم)
-├── manifest.json.sig      امضای ECDSA P-256 فهرست
-├── vosk-model-small-fa.zip
-├── speaker-embedding.onnx
-├── silero_vad.onnx
-├── alita-fa-female.zip     (model.onnx + model.onnx.json)
-└── fa-lexicon.tsv.gz      (اختیاری)
+https://mp-apdl.ir/alita/manifest.json
+https://mp-apdl.ir/alita/manifest.json.sig
+https://mp-apdl.ir/alita/vosk-model-small-fa-0.42.zip     (۵۱ مگابایت)  ضروری
+https://mp-apdl.ir/alita/speaker-embedding.onnx            (۲۵ مگابایت)  ضروری
+https://mp-apdl.ir/alita/silero_vad.onnx                   (۲ مگابایت)   اختیاری
 ```
+
+در هاست یعنی `public_html/alita/` (مثل پوشه‌ی `public_html/goshyar`). فقط HTTPS پذیرفته می‌شود. بررسی سریع بعد از بارگذاری: باز کردن `https://mp-apdl.ir/alita/manifest.json` در مرورگر باید فهرست را نشان بدهد.
 
 ## امنیت
 - فهرست مدل‌ها با کلید خصوصی شما امضا می‌شود. کلید عمومی هنگام build داخل برنامه قرار می‌گیرد.
