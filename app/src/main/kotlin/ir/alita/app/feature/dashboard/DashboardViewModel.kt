@@ -92,8 +92,6 @@ class DashboardViewModel @Inject constructor(
                 SetupStep("دریافت اطلاعات اولیه", "در حال دریافت خودکار…", false, progress = boot.fraction)
             boot is ir.alita.engines.models.BootstrapState.WaitingForNetwork ->
                 SetupStep("دریافت اطلاعات اولیه", "منتظر اینترنت هستم؛ وصل که شد خودم ادامه می‌دهم.", false)
-            boot is ir.alita.engines.models.BootstrapState.NoServer ->
-                SetupStep("دریافت اطلاعات اولیه", "آدرس سرور تنظیم نشده است.", false)
             boot is ir.alita.engines.models.BootstrapState.Failed ->
                 SetupStep("دریافت اطلاعات اولیه", "${boot.message} (خودکار دوباره تلاش می‌کنم)", false, action = SetupAction.RETRY, actionLabel = "تلاش دوباره")
             else -> SetupStep("دریافت اطلاعات اولیه", "در حال بررسی سرور…", false)

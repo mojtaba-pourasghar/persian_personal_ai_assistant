@@ -38,6 +38,16 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.alita.app.util.fa
 import ir.alita.core.designsystem.component.AlitaCard
+import ir.alita.core.designsystem.component.GlassChip
+import ir.alita.core.designsystem.component.GradientButton
+import ir.alita.core.designsystem.component.IconWell
+import ir.alita.core.designsystem.component.glass
+import ir.alita.core.designsystem.theme.AlitaPalette
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.ui.graphics.Color
 import ir.alita.core.designsystem.component.AlitaTopBar
 import ir.alita.core.designsystem.component.EmptyState
 import ir.alita.core.designsystem.component.RiskBadge
@@ -53,7 +63,7 @@ fun CommandsScreen(onBack: () -> Unit, onNew: () -> Unit, onEdit: (Long) -> Unit
     Scaffold(
         topBar = { AlitaTopBar("فرمان‌های من", onBack = onBack) },
         floatingActionButton = {
-            ExtendedFloatingActionButton(onClick = onNew, icon = { Icon(Icons.Outlined.Add, null) }, text = { Text("فرمان جدید") })
+            GradientButton("فرمان جدید", onClick = onNew, icon = Icons.Outlined.Add, modifier = Modifier.width(190.dp), height = 52.dp)
         },
     ) { pad ->
         LazyColumn(
@@ -63,14 +73,15 @@ fun CommandsScreen(onBack: () -> Unit, onNew: () -> Unit, onEdit: (Long) -> Unit
             item {
                 OutlinedTextField(
                     value = query, onValueChange = { vm.query.value = it },
-                    modifier = Modifier.fillMaxWidth(), singleLine = true,
+                    modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(18.dp)), singleLine = true,
                     placeholder = { Text("جستجوی فرمان") },
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                    shape = MaterialTheme.shapes.medium,
+                    shape = RoundedCornerShape(18.dp),
+                    colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Color.Transparent, focusedBorderColor = AlitaPalette.Violet),
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                     CommandFilter.entries.forEach { f ->
-                        FilterChip(selected = filter == f, onClick = { vm.filter.value = f }, label = { Text(f.label) })
+                        GlassChip(f.label, selected = filter == f, onClick = { vm.filter.value = f })
                     }
                 }
             }
@@ -88,18 +99,23 @@ fun CommandsScreen(onBack: () -> Unit, onNew: () -> Unit, onEdit: (Long) -> Unit
                     val c = item.command
                     AlitaCard(onClick = { onEdit(c.id) }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Outlined.Bolt, null, tint = MaterialTheme.colorScheme.primary)
-                            Spacer(Modifier.width(10.dp))
+                            IconWell(Icons.Outlined.Bolt, tint = AlitaPalette.Aqua)
+                            Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(c.name, style = MaterialTheme.typography.titleMedium)
                                 if (c.description.isNotBlank()) {
                                     Text(c.description, style = MaterialTheme.typography.bodySmall, color = AlitaTheme.colors.textSecondary)
                                 }
                             }
-                            Switch(checked = c.enabled, onCheckedChange = { vm.setEnabled(c.id, it) })
+                            Switch(
+                                checked = c.enabled, onCheckedChange = { vm.setEnabled(c.id, it) },
+                                colors = SwitchDefaults.colors(checkedTrackColor = AlitaPalette.Violet, checkedThumbColor = Color.White, checkedBorderColor = Color.Transparent),
+                            )
                         }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            c.triggers.forEach { AssistChip(onClick = {}, label = { Text("«$it»") }) }
+                            c.triggers.forEach {
+                                Text("«$it»", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp).glass(CircleShape, strong = true).padding(horizontal = 12.dp, vertical = 6.dp))
+                            }
                         }
                         Spacer(Modifier.height(4.dp))
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

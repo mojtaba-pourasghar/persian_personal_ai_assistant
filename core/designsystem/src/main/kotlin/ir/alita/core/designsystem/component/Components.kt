@@ -85,18 +85,19 @@ fun AlitaCard(
     containerColor: Color = MaterialTheme.colorScheme.surface,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = MaterialTheme.shapes.medium
-    Surface(
-        modifier = modifier
+    val shape = RoundedCornerShape(18.dp)
+    val custom = borderColor != AlitaTheme.colors.cardBorder || containerColor != MaterialTheme.colorScheme.surface
+    Column(
+        modifier
             .fillMaxWidth()
-            .clip(shape)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-        shape = shape,
-        color = containerColor,
-        border = BorderStroke(1.dp, borderColor),
-    ) {
-        Column(Modifier.padding(16.dp), content = content)
-    }
+            .then(
+                if (custom) Modifier.clip(shape).background(containerColor, shape).border(1.dp, borderColor, shape)
+                else Modifier.glass(shape),
+            )
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(16.dp),
+        content = content,
+    )
 }
 
 @Composable
@@ -119,9 +120,7 @@ fun SectionHeader(title: String, icon: ImageVector? = null, subtitle: String? = 
 fun StatusChip(text: String, dotColor: Color? = null, icon: ImageVector? = null, modifier: Modifier = Modifier) {
     Row(
         modifier
-            .clip(CircleShape)
-            .border(1.dp, AlitaTheme.colors.cardBorder, CircleShape)
-            .background(MaterialTheme.colorScheme.surface)
+            .glass(CircleShape)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -163,18 +162,7 @@ fun RiskBadge(risk: RiskLevel, modifier: Modifier = Modifier) {
 
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.fillMaxWidth().height(54.dp),
-        shape = RoundedCornerShape(18.dp),
-    ) {
-        if (icon != null) {
-            Icon(icon, null, Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(text, style = MaterialTheme.typography.titleMedium)
-    }
+    GradientButton(text, onClick, modifier, enabled, icon)
 }
 
 @Composable
@@ -217,7 +205,13 @@ fun SwitchRow(
             checked = checked,
             onCheckedChange = onCheckedChange,
             enabled = enabled,
-            colors = SwitchDefaults.colors(checkedTrackColor = MaterialTheme.colorScheme.primary),
+            colors = SwitchDefaults.colors(
+                checkedTrackColor = MaterialTheme.colorScheme.primary,
+                checkedThumbColor = Color.White,
+                checkedBorderColor = Color.Transparent,
+                uncheckedTrackColor = Color(0xFF23264A),
+                uncheckedBorderColor = AlitaTheme.colors.cardBorder,
+            ),
         )
     }
 }
@@ -245,9 +239,7 @@ fun PrivacyFooter(text: String = "همه‌چیز روی گوشی شما می‌
     Row(
         modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
-            .border(1.dp, AlitaTheme.colors.cardBorder, MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surface)
+            .glass(RoundedCornerShape(18.dp))
             .padding(14.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,

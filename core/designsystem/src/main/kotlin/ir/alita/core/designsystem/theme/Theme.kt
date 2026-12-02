@@ -1,6 +1,5 @@
 package ir.alita.core.designsystem.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -23,7 +22,8 @@ private val DarkScheme = darkColorScheme(
     tertiary = AlitaPalette.Amber,
     error = AlitaPalette.Coral,
     onError = Color.White,
-    background = AlitaPalette.Night,
+    // Transparent so every Scaffold shows the shared AlitaBackdrop (night gradient + horizon).
+    background = Color.Transparent,
     onBackground = AlitaPalette.InkHigh,
     surface = AlitaPalette.NightSurface,
     onSurface = AlitaPalette.InkHigh,
@@ -68,9 +68,12 @@ val AlitaShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp),
 )
 
-/** Alita theme. The whole app is forced RTL because all content is Persian. */
+/**
+ * Alita theme. The brand is night-only (every Canva design is dark), so dark is the default
+ * whatever the system setting is. The whole app is forced RTL because all content is Persian.
+ */
 @Composable
-fun AlitaTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun AlitaTheme(darkTheme: Boolean = true, content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalAriaColors provides if (darkTheme) DarkExtended else LightExtended,

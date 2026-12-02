@@ -80,8 +80,8 @@ class ModelManager @Inject constructor(
     /** Release builds refuse unsigned manifests; debug builds allow them for testing. */
     val requireSignature: Boolean get() = verifier.isConfigured || !BuildConfig.DEBUG
 
-    suspend fun serverUrl(): String =
-        settings.settings.first().modelServerUrl.ifBlank { BuildConfig.MODEL_SERVER_URL }.trimEnd('/')
+    /** The model server is fixed in the app at build time; the user is never asked for it. */
+    fun serverUrl(): String = BuildConfig.MODEL_SERVER_URL.trimEnd('/')
 
     suspend fun loadInstalled() {
         val installed = dao.installed().filter { File(it.path).exists() }.associateBy { it.id }

@@ -1,6 +1,18 @@
 package ir.alita.app.feature.dashboard
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import ir.alita.core.designsystem.component.Glass
+import ir.alita.core.designsystem.component.GlassIconButton
+import ir.alita.core.designsystem.component.GlowProgress
+import ir.alita.core.designsystem.component.PillAction
+import ir.alita.core.designsystem.component.glass
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -80,11 +92,7 @@ fun DashboardScreen(
         // Header
         Box(Modifier.fillMaxWidth().padding(top = 8.dp)) {
             Text("آلیتا", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.align(Alignment.Center))
-            IconButton(
-                onClick = onOpenHub,
-                modifier = Modifier.align(Alignment.CenterStart)
-                    .border(1.dp, AlitaTheme.colors.cardBorder, MaterialTheme.shapes.small),
-            ) { Icon(Icons.Outlined.Settings, contentDescription = "تنظیمات") }
+            GlassIconButton(Icons.Outlined.Settings, "تنظیمات", onOpenHub, Modifier.align(AbsoluteAlignment.CenterLeft))
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -99,7 +107,7 @@ fun DashboardScreen(
 
         // Orb + real state
         VoiceOrb(ui.state, Modifier.size(260.dp).padding(top = 8.dp), audioLevel = level)
-        Text(ui.state.label, style = MaterialTheme.typography.headlineSmall)
+        Text(ui.state.label, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
         val detail = when (val s = ui.state) {
             is AssistantState.Disabled -> s.reason.message
             is AssistantState.Listening -> s.partialText
@@ -158,51 +166,42 @@ fun DashboardScreen(
 @Composable
 private fun Bubble(caption: String, text: String, user: Boolean) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        if (user) Avatar(Icons.Outlined.Person)
-        Spacer(Modifier.width(8.dp))
+        if (user) {
+            Box(Modifier.size(42.dp).glass(CircleShape, strong = true), contentAlignment = Alignment.Center) {
+                Icon(Icons.Outlined.Person, null, tint = Color(0xFFB9A8FF))
+            }
+            Spacer(Modifier.width(10.dp))
+        }
         Column(
-            Modifier
-                .weight(1f)
-                .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, AlitaTheme.colors.cardBorder, MaterialTheme.shapes.medium)
-                .padding(12.dp),
+            Modifier.weight(1f).glass(RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
             Text(
                 caption, style = MaterialTheme.typography.labelSmall,
-                color = if (user) AlitaTheme.colors.textSecondary else AlitaTheme.colors.accent,
+                color = if (user) AlitaTheme.colors.textSecondary else AlitaPalette.Aqua,
             )
             Text(text, style = MaterialTheme.typography.bodyMedium)
         }
-        Spacer(Modifier.width(8.dp))
-        if (!user) Avatar(Icons.Outlined.Mic)
+        if (!user) {
+            Spacer(Modifier.width(10.dp))
+            VoiceOrb(AssistantState.Idle, Modifier.size(46.dp))
+        }
     }
-}
-
-@Composable
-private fun Avatar(icon: ImageVector) {
-    Box(
-        Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),
-        contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, tint = AlitaTheme.colors.textSecondary) }
 }
 
 @Composable
 private fun QuickAction(icon: ImageVector, label: String, onClick: () -> Unit) {
     Column(
         Modifier
-            .size(width = 80.dp, height = 76.dp)
-            .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, AlitaTheme.colors.cardBorder, MaterialTheme.shapes.medium)
+            .size(width = 78.dp, height = 78.dp)
+            .glass(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
-            .padding(8.dp),
+            .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(icon, null)
-        Spacer(Modifier.height(4.dp))
-        Text(label, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+        Icon(icon, null, tint = AlitaPalette.InkHigh)
+        Spacer(Modifier.height(6.dp))
+        Text(label, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 1)
     }
 }
 
@@ -210,20 +209,20 @@ private fun QuickAction(icon: ImageVector, label: String, onClick: () -> Unit) {
 private fun MicButton(onClick: () -> Unit) {
     Box(
         Modifier
-            .size(88.dp)
+            .size(96.dp)
+            .drawBehind { drawCircle(Brush.radialGradient(listOf(AlitaPalette.Violet.copy(alpha = 0.55f), Color.Transparent)), size.minDimension * 0.8f) }
             .clip(CircleShape)
-            .background(Brush.linearGradient(listOf(AlitaPalette.Violet, AlitaPalette.VioletDeep)))
+            .background(Brush.linearGradient(listOf(Color(0xFF9B7FFF), AlitaPalette.Violet, AlitaPalette.VioletDeep)))
+            .border(1.dp, Color.White.copy(alpha = 0.25f), CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(Icons.Outlined.Mic, contentDescription = "صحبت کن", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(36.dp)) }
+    ) { Icon(Icons.Filled.Mic, contentDescription = "صحبت کن", tint = Color.White, modifier = Modifier.size(40.dp)) }
 }
 
 @Composable
 private fun SetupCard(steps: List<SetupStep>, onAction: (SetupAction) -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, SetupBorder(), MaterialTheme.shapes.medium).padding(14.dp),
+        Modifier.fillMaxWidth().glass(RoundedCornerShape(18.dp), edge = Glass.violetEdge).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text("مراحل آماده‌سازی", style = MaterialTheme.typography.titleMedium)
@@ -231,24 +230,21 @@ private fun SetupCard(steps: List<SetupStep>, onAction: (SetupAction) -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        if (st.done) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked, null,
-                        tint = if (st.done) AlitaTheme.colors.success else AlitaTheme.colors.textSecondary,
+                        if (st.done) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked, null,
+                        tint = if (st.done) AlitaPalette.Green else AlitaTheme.colors.textSecondary,
                     )
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(st.title, style = MaterialTheme.typography.titleSmall)
                         Text(st.detail, style = MaterialTheme.typography.bodySmall, color = AlitaTheme.colors.textSecondary)
                     }
-                    st.action?.let { act -> TextButton(onClick = { onAction(act) }) { Text(st.actionLabel) } }
+                    st.action?.let { act -> PillAction(st.actionLabel, onClick = { onAction(act) }) }
                 }
                 st.progress?.let { f ->
-                    androidx.compose.material3.LinearProgressIndicator(progress = { f }, modifier = Modifier.fillMaxWidth())
+                    GlowProgress(f)
                     Text("${(f * 100).toInt().fa()}٪", style = MaterialTheme.typography.labelSmall, color = AlitaTheme.colors.textSecondary)
                 }
             }
         }
     }
 }
-
-@Composable
-private fun SetupBorder() = AlitaTheme.colors.cardBorder

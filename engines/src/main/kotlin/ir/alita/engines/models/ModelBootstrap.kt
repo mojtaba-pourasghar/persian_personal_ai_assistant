@@ -20,8 +20,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 sealed interface BootstrapState {
-    /** No server address was compiled in or entered. */
-    data object NoServer : BootstrapState
     data object WaitingForNetwork : BootstrapState
     data object Checking : BootstrapState
     data class Downloading(val fraction: Float, val label: String) : BootstrapState
@@ -54,7 +52,7 @@ class ModelBootstrap @Inject constructor(
         job = scope.launch { loop() }
     }
 
-    /** Called when the user changes the server address or taps «تلاش دوباره». */
+    /** Called when the user taps «تلاش دوباره». */
     fun kick(scope: CoroutineScope) {
         job?.cancel()
         job = scope.launch { loop() }
@@ -63,10 +61,6 @@ class ModelBootstrap @Inject constructor(
     private suspend fun loop() {
         var backoff = FIRST_RETRY_MS
         while (true) {
-            if (models.serverUrl().isBlank()) {
-                _state.value = BootstrapState.NoServer
-                delay(60_000); continue
-            }
             if (!online()) {
                 _state.value = BootstrapState.WaitingForNetwork
                 awaitNetwork(); continue

@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -35,12 +36,20 @@ class AlitaVoice @Inject constructor(
                     else -> true
                 }
                 if (busy) return@launch
-                val tts = engines.engines().tts ?: return@launch
+                // On first launch the voice engine is still loading: wait for it instead of
+                // dropping the sentence, so Alita talks from the very first screen.
+                val tts = engines.live.value.tts
+                    ?: withTimeoutOrNull(TTS_WAIT_MS) { engines.live.first { it.tts != null } }?.tts
+                    ?: return@launch
                 val s = settings.settings.first()
                 tts.speak(phrase.text, SpeechOptions(s.ttsRate, s.ttsVolume))
             } finally {
                 gate.unlock()
             }
         }
+    }
+
+    private companion object {
+        const val TTS_WAIT_MS = 15_000L
     }
 }

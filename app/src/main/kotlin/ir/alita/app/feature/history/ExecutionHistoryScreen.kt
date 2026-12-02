@@ -36,6 +36,18 @@ import ir.alita.core.data.dao.ExecutionWithSteps
 import ir.alita.core.data.entity.ExecutionStatus
 import ir.alita.core.data.repository.ExecutionRepository
 import ir.alita.core.designsystem.component.AlitaCard
+import ir.alita.core.designsystem.component.StatusBadge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import ir.alita.core.designsystem.component.AlitaTopBar
 import ir.alita.core.designsystem.component.EmptyState
 import ir.alita.core.designsystem.theme.AlitaTheme
@@ -61,10 +73,18 @@ private fun statusVisual(status: String): Pair<androidx.compose.ui.graphics.vect
         ExecutionStatus.RUNNING, null -> Icons.Outlined.HourglassTop to AlitaTheme.colors.textSecondary
     }
 
+private fun statusLabel(status: String): String = when (ExecutionStatus.entries.firstOrNull { it.name == status }) {
+    ExecutionStatus.SUCCESS -> "موفق"
+    ExecutionStatus.FAILED -> "ناموفق"
+    ExecutionStatus.CANCELLED -> "متوقف‌شده"
+    ExecutionStatus.REJECTED -> "رد شد"
+    ExecutionStatus.RUNNING, null -> "در حال اجرا"
+}
+
 @Composable
 fun ExecutionHistoryScreen(onBack: () -> Unit, vm: ExecutionHistoryViewModel = hiltViewModel()) {
     val items by vm.items.collectAsStateWithLifecycle()
-    Scaffold(topBar = { AlitaTopBar("سابقه اجرا", onBack = onBack) }) { pad ->
+    Scaffold(topBar = { AlitaTopBar("تاریخچه اجراها", "اجراهای قبلی فرمان‌ها و نتیجه هر مرحله", onBack = onBack) }) { pad ->
         LazyColumn(
             Modifier.fillMaxSize().padding(pad).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -81,24 +101,40 @@ fun ExecutionHistoryScreen(onBack: () -> Unit, vm: ExecutionHistoryViewModel = h
                 val (icon, color) = statusVisual(e.execution.status)
                 AlitaCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(icon, null, tint = color)
-                        Spacer(Modifier.width(10.dp))
                         androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
                             Text(e.execution.title, style = MaterialTheme.typography.titleSmall)
                             Text("«${e.execution.utterance}»", style = MaterialTheme.typography.bodySmall, color = AlitaTheme.colors.textSecondary)
+                            Text(e.execution.startedAt.toJalaliDateTime(), style = MaterialTheme.typography.labelSmall, color = AlitaTheme.colors.textSecondary)
                         }
-                        Text(e.execution.startedAt.toJalaliDateTime(), style = MaterialTheme.typography.labelSmall, color = AlitaTheme.colors.textSecondary)
+                        StatusBadge(statusLabel(e.execution.status), color, icon)
                     }
-                    e.steps.sortedBy { it.position }.forEach { st ->
-                        val (si, sc) = statusVisual(st.status)
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 12.dp, top = 4.dp)) {
-                            Icon(si, null, tint = sc, modifier = Modifier.padding(end = 6.dp))
-                            Text(
-                                "${(st.position + 1).fa()}. " + (ActionType.fromName(st.action)?.label ?: st.action) +
-                                    (st.message?.let { " — $it" } ?: ""),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
+                    // Timeline of the real steps: done (tick), failed (cross), paused, pending.
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 14.dp),
+                        verticalAlignment = Alignment.Top,
+                    ) {
+                        val steps = e.steps.sortedBy { it.position }
+                        steps.forEachIndexed { i, st ->
+                            val (si, sc) = statusVisual(st.status)
+                            androidx.compose.foundation.layout.Column(Modifier.width(84.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Box(Modifier.weight(1f).height(2.dp).background(if (i == 0) Color.Transparent else sc.copy(alpha = 0.6f)))
+                                    Box(
+                                        Modifier.size(30.dp).clip(CircleShape).background(sc.copy(alpha = 0.12f)).border(2.dp, sc, CircleShape),
+                                        contentAlignment = Alignment.Center,
+                                    ) { Icon(si, null, tint = sc, modifier = Modifier.size(18.dp)) }
+                                    Box(Modifier.weight(1f).height(2.dp).background(if (i == steps.lastIndex) Color.Transparent else sc.copy(alpha = 0.6f)))
+                                }
+                                Text(
+                                    ActionType.fromName(st.action)?.label ?: st.action,
+                                    style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center,
+                                    modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
+                                )
+                            }
                         }
+                    }
+                    e.steps.filter { !it.message.isNullOrBlank() && it.status != ExecutionStatus.SUCCESS.name }.forEach { st ->
+                        Text("${(st.position + 1).fa()}. ${st.message}", style = MaterialTheme.typography.bodySmall, color = AlitaTheme.colors.textSecondary)
                     }
                     e.execution.error?.let { Text(it, color = AlitaTheme.colors.danger, style = MaterialTheme.typography.bodySmall) }
                 }
