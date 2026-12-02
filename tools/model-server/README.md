@@ -5,7 +5,7 @@
 آدرس سرور و کلید عمومی امضا داخل خود پروژه (`gradle.properties`) است:
 
 ```properties
-alita.modelServerUrl=https://mp-apdl.ir/alita
+alita.modelServerUrl=https://brandimo.ir/alita
 alita.modelPublicKey=<کلید عمومی>
 ```
 
@@ -14,14 +14,20 @@ alita.modelPublicKey=<کلید عمومی>
 فقط همین فایل‌ها را داخل پوشه‌ی `alita` روی هاست بگذار تا این آدرس‌ها کار کنند:
 
 ```text
-https://mp-apdl.ir/alita/manifest.json
-https://mp-apdl.ir/alita/manifest.json.sig
-https://mp-apdl.ir/alita/vosk-model-small-fa-0.42.zip     (۵۱ مگابایت)  ضروری
-https://mp-apdl.ir/alita/speaker-embedding.onnx            (۲۵ مگابایت)  ضروری
-https://mp-apdl.ir/alita/silero_vad.onnx                   (۲ مگابایت)   اختیاری
+https://brandimo.ir/alita/manifest.json
+https://brandimo.ir/alita/manifest.json.sig
+https://brandimo.ir/alita/vosk-model-small-fa-0.42.zip     (۵۱ مگابایت)  ضروری
+https://brandimo.ir/alita/speaker-embedding.onnx            (۲۵ مگابایت)  ضروری
+https://brandimo.ir/alita/silero_vad.onnx                   (۲ مگابایت)   اختیاری
 ```
 
-در هاست یعنی `public_html/alita/` (مثل پوشه‌ی `public_html/goshyar`). فقط HTTPS پذیرفته می‌شود. بررسی سریع بعد از بارگذاری: باز کردن `https://mp-apdl.ir/alita/manifest.json` در مرورگر باید فهرست را نشان بدهد.
+در هاست یعنی `public_html/alita/` (مثل پوشه‌ی `public_html/goshyar`). فقط HTTPS پذیرفته می‌شود. بررسی بعد از بارگذاری (پیش از کامپایل). مقدار دوم، همان `alita.modelPublicKey` داخل `gradle.properties` است:
+
+```bash
+python3 tools/model-server/alita_models.py check-url https://brandimo.ir/alita "<alita.modelPublicKey>"
+```
+
+خروجی باید در پایان `SERVER OK` باشد: امضا با کلید داخل برنامه جور است، اندازه‌ی همه‌ی فایل‌ها درست است و دانلود از وسط (Range) کار می‌کند. (اگر Range هشدار داد، دانلود کار می‌کند ولی دانلود قطع‌شده از صفر شروع می‌شود.)
 
 ## امنیت
 - فهرست مدل‌ها با کلید خصوصی شما امضا می‌شود. کلید عمومی هنگام build داخل برنامه قرار می‌گیرد.

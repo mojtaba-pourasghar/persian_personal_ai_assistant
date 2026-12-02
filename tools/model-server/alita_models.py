@@ -8,6 +8,9 @@ Alita model-server tool.
                                       <dir>/manifest.json and sign it to <dir>/manifest.json.sig
   package  <dir> <out.zip>            offline package (manifest + sig + files) for «نصب از فایل»
   verify   <dir> <public_key_b64>     check signature and hashes like the app does
+  check-url <base_url> <public_key_b64>
+                                      check a LIVE server like the app will: manifest, signature,
+                                      every file reachable with the right size (and Range support)
 
 Requires: pip install cryptography
 """
@@ -91,8 +94,55 @@ def verify(models_dir, pub_b64):
     print("OK: signature and all hashes valid")
 
 
+def check_url(base, pub_b64):
+    import urllib.request, urllib.error
+    base = base.rstrip("/")
+    ok = True
+
+    def get(url, method="GET", headers=None):
+        req = urllib.request.Request(url, method=method, headers={"User-Agent": "alita-check/1", **(headers or {})})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, r.read() if method == "GET" else b"", dict(r.headers)
+
+    def line(good, msg):
+        nonlocal ok
+        ok = ok and good
+        print(("  OK    " if good else "  FAIL  ") + msg)
+
+    try:
+        _, data, _ = get(base + "/manifest.json")
+        _, sig, _ = get(base + "/manifest.json.sig")
+    except Exception as e:
+        sys.exit(f"FAIL  cannot read {base}/manifest.json(.sig): {e}")
+    try:
+        key = serialization.load_der_public_key(base64.b64decode(pub_b64))
+        key.verify(base64.b64decode(sig.strip()), data, ec.ECDSA(hashes.SHA256()))
+        line(True, "manifest signature is valid for this public key")
+    except Exception as e:
+        line(False, f"manifest signature does NOT match the public key in gradle.properties ({type(e).__name__})")
+    models = json.loads(data)["models"]
+    for m in models:
+        url = f"{base}/{m['file']}"
+        try:
+            _, _, h = get(url, "HEAD")
+            size = int(h.get("Content-Length", -1))
+            line(size == m["size"], f"{m['id']:<10} {m['file']}  size {size} (expected {m['size']}){'  [required]' if m.get('required') else ''}")
+            try:
+                st, part, _ = get(url, "GET", {"Range": "bytes=0-9"})
+                print(("  OK    " if st == 206 else "  WARN  ") + f"{m['id']:<10} resumable downloads (HTTP Range) -> status {st}"
+                      + ("" if st == 206 else " (works, but an interrupted download restarts from zero)"))
+            except Exception as e:
+                print(f"  WARN  {m['id']}: range test failed: {e}")
+        except urllib.error.HTTPError as e:
+            line(False, f"{m['id']:<10} {m['file']}  HTTP {e.code}")
+        except Exception as e:
+            line(False, f"{m['id']:<10} {m['file']}  {e}")
+    print("\nSERVER OK" if ok else "\nSERVER HAS PROBLEMS (see FAIL lines)")
+    sys.exit(0 if ok else 1)
+
+
 if __name__ == "__main__":
-    cmds = {"keygen": (keygen, 1), "build": (build, 3), "package": (package, 2), "verify": (verify, 2)}
+    cmds = {"keygen": (keygen, 1), "build": (build, 3), "package": (package, 2), "verify": (verify, 2), "check-url": (check_url, 2)}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds or len(sys.argv) - 2 != cmds[sys.argv[1]][1]:
         print(__doc__)
         sys.exit(2)
