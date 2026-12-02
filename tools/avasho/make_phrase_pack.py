@@ -13,7 +13,8 @@ Needs: ffmpeg on PATH. Token: AVASHO_TOKEN or tools/avasho/avasho.config.json.
 
     python3 tools/avasho/make_phrase_pack.py [--speaker sara] [--speed 0.95] [--force]
 """
-import argparse, hashlib, json, re, subprocess, sys, tempfile, time
+import argparse, hashlib, json, re, sys, tempfile, threading, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -43,14 +44,6 @@ def match_key(text: str) -> str:
     return re.sub(r"[ \t\r\n]+", " ", t).strip()
 
 
-def to_mp3(src: Path, dst: Path):
-    # mono, trimmed silence, slight padding, loudness-matched (same recipe as the Goshyar studio)
-    flt = ("silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=1:stop_threshold=-50dB:stop_duration=0.4,"
-           "adelay=60,apad=pad_dur=0.1,loudnorm=I=-16:TP=-1.5:LRA=11")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "24000", "-af", flt,
-                    "-c:a", "libmp3lame", "-b:a", "64k", str(dst)], check=True)
-
-
 def entries(cfg):
     for p in cfg["phrases"]:
         yield p["text"], p["spoken"]
@@ -61,44 +54,57 @@ def entries(cfg):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--speaker", default="sara", choices=av.FEMALE_VOICES)
-    ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--speaker", default=av.DEFAULT_SPEAKER, choices=av.FEMALE_VOICES)
+    ap.add_argument("--speed", type=float, default=av.DEFAULT_SPEED)
     ap.add_argument("--force", action="store_true", help="regenerate existing clips")
-    ap.add_argument("--delay", type=float, default=0.4)
+    ap.add_argument("--delay", type=float, default=av.DEFAULT_DELAY)
+    ap.add_argument("--concurrency", type=int, default=av.DEFAULT_CONCURRENCY)
+    ap.add_argument("--retries", type=int, default=av.DEFAULT_RETRIES)
     a = ap.parse_args()
     token = av.load_token()
     OUT.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((HERE / "phrases.json").read_text(encoding="utf-8"))
-    index = {}
     items = list(entries(cfg))
-    for n, (text, spoken) in enumerate(items, 1):
+    index, failed, lock = {}, [], threading.Lock()
+
+    def work(n, text, spoken):
         key = match_key(text)
         name = hashlib.sha1((a.speaker + key).encode()).hexdigest()[:12] + ".mp3"
         dst = OUT / name
-        index[key] = name
+        with lock:
+            index[key] = name
         if dst.exists() and not a.force:
             print(f"[{n}/{len(items)}] skip  {text}")
-            continue
-        for attempt in range(1, 5):
+            return
+        for attempt in range(1, a.retries + 2):
             try:
                 data, ext = av.speak(spoken, a.speaker, a.speed, token)
                 break
             except av.RateLimited:
                 print("rate limited, waiting 20 s"); time.sleep(20)
             except Exception as e:
-                if attempt == 4:
-                    sys.exit(f"failed: {text}: {e}")
+                if attempt > a.retries:
+                    print(f"FAILED {text}: {e}"); failed.append(text); return
                 time.sleep(2 * attempt)
+        else:
+            failed.append(text); return
         with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as f:
             f.write(data); tmp = Path(f.name)
         try:
-            to_mp3(tmp, dst)
+            av.to_mp3(tmp, dst)
         finally:
             tmp.unlink(missing_ok=True)
         print(f"[{n}/{len(items)}] ok    {text}")
         time.sleep(a.delay)
+
+    with ThreadPoolExecutor(max_workers=max(1, a.concurrency)) as ex:
+        for n, (text, spoken) in enumerate(items, 1):
+            ex.submit(work, n, text, spoken)
+    # only clips that really exist go into the index
+    index = {k: v for k, v in index.items() if (OUT / v).exists()}
     (OUT / "index.tsv").write_text("".join(f"{k}\t{v}\n" for k, v in sorted(index.items())), encoding="utf-8")
-    print(f"\n{len(index)} phrases → {OUT}\nRebuild the app (./gradlew assembleDebug) to include them.")
+    print(f"\n{len(index)} phrases → {OUT}" + (f"\n{len(failed)} failed (run again to retry): {failed[:5]}" if failed else ""))
+    print("Rebuild the app (./gradlew assembleDebug) to include them.")
 
 
 if __name__ == "__main__":

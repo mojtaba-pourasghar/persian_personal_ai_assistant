@@ -15,7 +15,7 @@ are skipped. Run it where Avasho is reachable.
     python3 tools/avasho/make_dataset.py ~/alita-tts/dataset --text goshyar_lines.txt --count 6000
     # vowelling table (optional, 3500 words): --vowels <goshyar_game>/tools/legacy_android
 """
-import argparse, hashlib, itertools, json, random, re, subprocess, sys, tempfile, time
+import argparse, hashlib, json, random, re, sys, tempfile, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -73,20 +73,13 @@ def vowel(text, table):
     return re.sub(r"[؀-ۿ‌]+", sub, text)
 
 
-def to_wav(src: Path, dst: Path):
-    flt = ("silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=1:stop_threshold=-50dB:stop_duration=0.4,"
-           "adelay=80,apad=pad_dur=0.15,loudnorm=I=-20:TP=-2:LRA=11")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "22050", "-af", flt,
-                    "-c:a", "pcm_s16le", str(dst)], check=True)
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("out"); ap.add_argument("--speaker", default="sara", choices=av.FEMALE_VOICES)
-    ap.add_argument("--speed", type=float, default=1.0); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("out"); ap.add_argument("--speaker", default=av.DEFAULT_SPEAKER, choices=av.FEMALE_VOICES)
+    ap.add_argument("--speed", type=float, default=av.DEFAULT_SPEED); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--count", type=int, default=0, help="stop after this many utterances in total")
     ap.add_argument("--text", action="append", default=[]); ap.add_argument("--vowels", default="")
-    ap.add_argument("--delay", type=float, default=0.4)
+    ap.add_argument("--delay", type=float, default=av.DEFAULT_DELAY)
     a = ap.parse_args()
     out = Path(a.out); (out / "wav").mkdir(parents=True, exist_ok=True)
     token = av.load_token(); table = load_vowels(a.vowels); rng = random.Random(7)
@@ -114,7 +107,7 @@ def main():
             if not data: continue
             with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as t:
                 t.write(data); tmp = Path(t.name)
-            try: to_wav(tmp, out / "wav" / f"{uid}.wav")
+            try: av.to_wav(tmp, out / "wav" / f"{uid}.wav")
             finally: tmp.unlink(missing_ok=True)
             mf.write(f"{uid}|{spoken.replace('|', ' ')}\n"); mf.flush(); made += 1
             print(f"[{i}/{len(texts)}] {text}")
