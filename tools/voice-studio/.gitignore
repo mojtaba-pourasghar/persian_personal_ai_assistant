@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# the token and your local paths live here — never commit it
+voice-studio.config.json
+samples/
+# پیش‌نویس خبرها و فایل امضاشده‌ی آخر (server/notices.js)؛ کلید خصوصی در voice-studio.config.json است
+notices.json

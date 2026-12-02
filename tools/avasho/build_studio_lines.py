@@ -22,9 +22,9 @@ for n, (text, spoken) in enumerate(entries(cfg), 1):
     seen.add(key)
     name = "p_" + hashlib.sha1(key.encode()).hexdigest()[:12]
     lines.append({
-        "id": f"alita.phrase.{n:03d}", "text": text, "spoken": spoken,
+        "id": (f"alita.phrase.{n:03d}" if n <= fixed else f"alita.app.{n:03d}"), "text": text, "spoken": spoken,
         "event": "assistant.reply", "screen": "assistant", "file": f"voice/{name}.mp3",
-        "group": "alita.phrase" if n <= fixed else "alita.phrase.app",
+        "group": "alita.phrase" if n <= fixed else "alita.app",
     })
 doc = {
     "version": 1, "language": "fa-IR",
