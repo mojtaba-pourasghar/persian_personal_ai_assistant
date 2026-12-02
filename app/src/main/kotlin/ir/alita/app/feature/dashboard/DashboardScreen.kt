@@ -1,6 +1,7 @@
 package ir.alita.app.feature.dashboard
 
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Mic
@@ -80,6 +81,8 @@ fun DashboardScreen(
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     val level by vm.audioLevel.collectAsStateWithLifecycle()
+    val transcript by vm.transcript.collectAsStateWithLifecycle()
+    val showTranscript by vm.showTranscript.collectAsStateWithLifecycle()
     LifecycleResumeEffect(Unit) {
         vm.refresh()
         onPauseOrDispose { }
@@ -120,6 +123,11 @@ fun DashboardScreen(
             Text(detail, style = MaterialTheme.typography.bodyMedium, color = AlitaTheme.colors.textSecondary, textAlign = TextAlign.Center)
         }
         Spacer(Modifier.height(16.dp))
+
+        if (showTranscript) {
+            TranscriptCard(transcript)
+            Spacer(Modifier.height(12.dp))
+        }
 
         if (ui.setup.any { !it.done }) {
             SetupCard(ui.setup, onAction = { a ->
@@ -245,6 +253,28 @@ private fun SetupCard(steps: List<SetupStep>, onAction: (SetupAction) -> Unit) {
                     Text("${(f * 100).toInt().fa()}٪", style = MaterialTheme.typography.labelSmall, color = AlitaTheme.colors.textSecondary)
                 }
             }
+        }
+    }
+}
+
+/** «شنیدم: …» — the raw recognizer output, so the owner can see whether Alita understands. */
+@Composable
+private fun TranscriptCard(t: ir.alita.assistant.Transcript?) {
+    Column(
+        Modifier.fillMaxWidth().glass(RoundedCornerShape(18.dp), edge = Brush.horizontalGradient(listOf(AlitaPalette.Aqua.copy(alpha = 0.6f), AlitaPalette.Violet.copy(alpha = 0.4f))))
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.GraphicEq, null, tint = AlitaPalette.Aqua, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("متن تشخیص‌داده‌شده", style = MaterialTheme.typography.labelMedium, color = AlitaPalette.Aqua)
+        }
+        Spacer(Modifier.height(6.dp))
+        if (t == null) {
+            Text("هنوز چیزی نشنیده‌ام. یک جمله بگو تا متنش اینجا نوشته شود.", style = MaterialTheme.typography.bodyMedium, color = AlitaTheme.colors.textSecondary)
+        } else {
+            Text("«${t.text}»", style = MaterialTheme.typography.titleMedium)
+            Text(t.note, style = MaterialTheme.typography.bodySmall, color = AlitaTheme.colors.textSecondary)
         }
     }
 }

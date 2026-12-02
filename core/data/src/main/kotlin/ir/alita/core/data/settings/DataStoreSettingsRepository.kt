@@ -46,6 +46,8 @@ class DataStoreSettingsRepository @Inject constructor(
         val agc = booleanPreferencesKey("auto_gain")
         val unknown = stringPreferencesKey("unknown_speaker")
         val wakeSensitivity = floatPreferencesKey("wake_sensitivity")
+        val micSensitivity = floatPreferencesKey("mic_sensitivity")
+        val showTranscript = booleanPreferencesKey("show_transcript")
         val speakerThreshold = floatPreferencesKey("speaker_threshold")
         val mediumSpoken = booleanPreferencesKey("medium_spoken_confirm")
     }
@@ -71,6 +73,8 @@ class DataStoreSettingsRepository @Inject constructor(
             prefs[K.agc] = s.autoGain
             prefs[K.unknown] = s.unknownSpeakerBehavior.name
             prefs[K.wakeSensitivity] = s.wakeSensitivity
+            prefs[K.micSensitivity] = s.micSensitivity
+            prefs[K.showTranscript] = s.showTranscript
             prefs[K.speakerThreshold] = s.speakerThreshold
             prefs[K.mediumSpoken] = s.mediumRiskNeedsSpokenConfirm
         }
@@ -101,6 +105,8 @@ class DataStoreSettingsRepository @Inject constructor(
             autoGain = this[K.agc] ?: d.autoGain,
             unknownSpeakerBehavior = enumOr(this[K.unknown], d.unknownSpeakerBehavior),
             wakeSensitivity = this[K.wakeSensitivity] ?: d.wakeSensitivity,
+            micSensitivity = this[K.micSensitivity] ?: d.micSensitivity,
+            showTranscript = this[K.showTranscript] ?: d.showTranscript,
             speakerThreshold = this[K.speakerThreshold] ?: d.speakerThreshold,
             mediumRiskNeedsSpokenConfirm = this[K.mediumSpoken] ?: d.mediumRiskNeedsSpokenConfirm,
         )

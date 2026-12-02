@@ -142,8 +142,10 @@ class EngineRegistry @Inject constructor(
     /** Software DSP only where the hardware path is unavailable or the user chose software. */
     private fun preprocessor(s: AssistantSettings): AudioPreprocessor? {
         val stages = mutableListOf<AudioPreprocessor>()
-        if (s.noiseSuppression && (s.noiseEngine == NoiseEngine.SOFTWARE || !NoiseSuppressor.isAvailable())) stages += SpectralNoiseSuppressor()
-        if (s.autoGain && !AutomaticGainControl.isAvailable()) stages += DigitalAgc()
+        // Phone noise suppressors are often weak or absent, so Alita's own spectral suppressor
+        // always runs when noise removal is on. Level control is done afterwards by the
+        // runtime's speech-following boost (it adapts to the owner's loud or quiet voice).
+        if (s.noiseSuppression) stages += SpectralNoiseSuppressor()
         return if (stages.isEmpty()) null else PreprocessorChain(stages)
     }
 

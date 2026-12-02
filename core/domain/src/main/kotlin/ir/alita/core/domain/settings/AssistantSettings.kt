@@ -41,6 +41,10 @@ data class AssistantSettings(
     val speakerThreshold: Float = 0.5f,
     val mediumRiskNeedsSpokenConfirm: Boolean = true,
     val wakePhrase: String = DEFAULT_WAKE_PHRASE,
+    /** 0 = only clear, close speech; 1 = also quiet, distant speech (digital boost + lower VAD thresholds). */
+    val micSensitivity: Float = 0.8f,
+    /** Transcribe every speech segment and show the recognized text on the dashboard (testing aid). */
+    val showTranscript: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_WAKE_PHRASE = "سلام آلیتا"

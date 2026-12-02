@@ -100,7 +100,10 @@ fun AssistantSettingsScreen(onBack: () -> Unit, vm: AssistantSettingsViewModel =
 
             SectionHeader("پردازش صوت", Icons.Outlined.GraphicEq)
             AlitaCard {
-                SwitchRow("حذف نویز", settings.noiseSuppression, { v -> vm.update { it.copy(noiseSuppression = v) } })
+                SwitchRow(
+                    "حذف خودکار نویز", settings.noiseSuppression, { v -> vm.update { it.copy(noiseSuppression = v) } },
+                    subtitle = "نویز ثابت محیط (پنکه، کولر، خیابان) را خودکار یاد می‌گیرم و حذف می‌کنم.",
+                )
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     Text("موتور پردازش", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     SingleChoiceSegmentedButtonRow {
@@ -115,7 +118,16 @@ fun AssistantSettingsScreen(onBack: () -> Unit, vm: AssistantSettingsViewModel =
                     }
                 }
                 SwitchRow("حذف اکو", settings.echoCancellation, { v -> vm.update { it.copy(echoCancellation = v) } })
-                SwitchRow("تقویت خودکار صدا", settings.autoGain, { v -> vm.update { it.copy(autoGain = v) } })
+                SwitchRow(
+                    "تنظیم خودکار بلندی صدا", settings.autoGain, { v -> vm.update { it.copy(autoGain = v) } },
+                    subtitle = "خودم بلندی صدای تو را دنبال می‌کنم: صدای آهسته را تقویت می‌کنم و صدای بلند را دست نمی‌زنم.",
+                )
+                SwitchRow(
+                    "نمایش متن تشخیص‌داده‌شده",
+                    settings.showTranscript,
+                    { v -> vm.update { it.copy(showTranscript = v) } },
+                    subtitle = "هر جمله‌ای که می‌شنوم را در صفحه اصلی می‌نویسم تا ببینی درست فهمیده‌ام یا نه.",
+                )
             }
 
             SectionHeader("رفتار با صدای ناشناس", Icons.Outlined.PeopleOutline)

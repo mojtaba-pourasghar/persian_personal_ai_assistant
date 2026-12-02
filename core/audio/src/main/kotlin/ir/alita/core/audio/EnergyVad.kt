@@ -14,10 +14,16 @@ import kotlin.math.min
  * Cost: one RMS per 10 ms frame — this is the stage that runs 95%+ of the time in standby.
  */
 class EnergyVad(
-    private val thresholdDb: Double = 9.0,
+    private var thresholdDb: Double = 9.0,
     private val hangoverFrames: Int = 25,
-    private val minAbsoluteDbfs: Double = -55.0,
+    private var minAbsoluteDbfs: Double = -55.0,
 ) : VoiceActivityDetector {
+    override fun setSensitivity(value: Float) {
+        val s = value.coerceIn(0f, 1f)
+        thresholdDb = 10.0 - 5.0 * s        // 10 dB above the noise floor … 5 dB
+        minAbsoluteDbfs = -50.0 - 20.0 * s  // −50 dBFS … −70 dBFS
+    }
+
     private var noiseFloorDb = -60.0
     private var hangover = 0
     private var initialized = false

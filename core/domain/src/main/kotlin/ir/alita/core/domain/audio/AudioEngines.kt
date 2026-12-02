@@ -24,6 +24,8 @@ data class VadDecision(val isSpeech: Boolean, val probability: Float)
 interface VoiceActivityDetector {
     fun process(frame: AudioFrame): VadDecision
     fun reset()
+    /** 0..1: higher = also accept quiet speech (lower decision thresholds). */
+    fun setSensitivity(value: Float) {}
 }
 
 data class WakeScore(val score: Float, val detected: Boolean, val distance: Double = Double.NaN)

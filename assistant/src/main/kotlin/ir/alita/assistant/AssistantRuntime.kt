@@ -1,6 +1,7 @@
 package ir.alita.assistant
 
 import ir.alita.core.audio.PcmMath
+import ir.alita.core.audio.QuietSpeechBoost
 import ir.alita.core.audio.SpeechSegmenter
 import ir.alita.core.domain.assistant.AssistantEvent
 import ir.alita.core.domain.audio.AudioClip
@@ -60,6 +61,7 @@ class AssistantRuntime @Inject constructor(
     private var pendingAnswer: CompletableDeferred<AudioClip>? = null
     private lateinit var settingsProvider: suspend () -> AssistantSettings
     private lateinit var scope: CoroutineScope
+    private val boost = QuietSpeechBoost()
 
     val isRunning: Boolean get() = job?.isActive == true
 
@@ -75,6 +77,8 @@ class AssistantRuntime @Inject constructor(
         val capture = engines.capture ?: return manager.dispatch(AssistantEvent.Failure("دریافت صدا در دسترس نیست."))
         val segments = Channel<AudioClip>(capacity = 4)
         job = scope.launch {
+            boost.reset()
+            applySensitivity(settings())
             launch { for (clip in segments) safely { onSegment(clip) } }
             val segmenter = SpeechSegmenter(endSilenceMs = 700)
             capture.start()
@@ -82,7 +86,8 @@ class AssistantRuntime @Inject constructor(
             try {
                 capture.frames().collect { raw ->
                     if (capture.status.value is CaptureStatus.Silenced) return@collect
-                    val frame = engines.preprocessor?.process(raw) ?: raw
+                    // Quiet/distant speech is boosted before the VAD so it is noticed at all.
+                    val frame = boost.process(engines.preprocessor?.process(raw) ?: raw)
                     manager.audioLevel.value = levelOf(frame)
                     val vad = engines.vad!!.process(frame)
                     when (val ev = segmenter.process(frame, vad)) {
@@ -129,10 +134,25 @@ class AssistantRuntime @Inject constructor(
         }
     }
 
-    private suspend fun onSegment(clip: AudioClip) {
+    private fun applySensitivity(settings: AssistantSettings) {
+        // Automatic level: the boost follows the speaker's own loudness (quiet voices are raised,
+        // loud ones untouched). Turning off «تنظیم خودکار بلندی صدا» disables it.
+        boost.setSensitivity(if (settings.autoGain) settings.micSensitivity else 0f)
+        manager.engines.vad?.setSensitivity(settings.micSensitivity)
+    }
+
+    /** Shows what the recognizer understood (and what happened with it) on the dashboard. */
+    private fun publish(text: String?, note: String) {
+        manager.transcript.value = Transcript(text?.takeIf { it.isNotBlank() } ?: "(متنی تشخیص داده نشد)", note, System.currentTimeMillis())
+    }
+
+    private suspend fun onSegment(raw: AudioClip) {
         if (paused) return
         val engines = manager.engines
         val settings = settingsProvider()
+        applySensitivity(settings)
+        // Raise quiet utterances to a level the wake matcher and the recognizer handle well.
+        val clip = AudioClip(QuietSpeechBoost.normalizeUtterance(raw.samples, maxGainDb = 6.0 + 18.0 * settings.micSensitivity), raw.sampleRate)
 
         if (speaking) {
             // Barge-in: only the verified owner saying the wake phrase interrupts the TTS.
@@ -151,7 +171,10 @@ class AssistantRuntime @Inject constructor(
 
         if (mode == Mode.COMMAND && System.currentTimeMillis() <= commandDeadline) {
             val verified = commandVerified || engines.speaker?.verify(clip) is VerificationResult.Accepted
-            if (!verified) return // someone else talking during the window: ignore
+            if (!verified) { // someone else talking during the window: ignore
+                if (settings.showTranscript) publish(recognize(clip, RecognitionMode.DICTATION)?.text, "صدا با پروفایل صوتی شما مطابقت نداشت")
+                return
+            }
             handleCommand(clip, verified, settings, stripWake = false)
             return
         }
@@ -161,13 +184,26 @@ class AssistantRuntime @Inject constructor(
         }
 
         // ---- wake word stage ----
-        val wake = engines.wakeWord ?: return
-        if (!wake.detect(clip).detected) return
+        val wake = engines.wakeWord
+        val wakeHit = wake?.detect(clip)?.detected == true
+        var heard: Utterance? = null
+        if (!wakeHit) {
+            if (!settings.showTranscript || engines.stt == null) return
+            // Transcript mode: show what was understood. A clearly recognized «آلیتا» also
+            // wakes the assistant when the personal matcher missed a quiet voice.
+            heard = recognize(clip, RecognitionMode.DICTATION)
+            val named = heard != null && (containsWakeName(heard.text) || heard.alternatives.any(::containsWakeName))
+            if (!named) {
+                publish(heard?.text, if (wake == null) "عبارت بیدارباش هنوز آموزش داده نشده است" else "«سلام آلیتا» شنیده نشد")
+                return
+            }
+        }
         manager.dispatch(AssistantEvent.WakeWordDetected)
 
         // Stage 2: the recognizer must also hear «آلیتا» (cuts DTW false alarms).
-        val heard = recognize(clip, RecognitionMode.DICTATION)
+        if (heard == null) heard = recognize(clip, RecognitionMode.DICTATION)
         if (heard != null && heard.text.isNotBlank() && !containsWakeName(heard.text) && heard.alternatives.none(::containsWakeName)) {
+            if (settings.showTranscript) publish(heard.text, "شبیه «سلام آلیتا» بود ولی نام آلیتا شنیده نشد")
             manager.dispatch(AssistantEvent.Cancel)
             return
         }
@@ -177,6 +213,7 @@ class AssistantRuntime @Inject constructor(
         when (engines.speaker?.verify(clip)) {
             is VerificationResult.Accepted -> manager.dispatch(AssistantEvent.SpeakerAccepted)
             else -> {
+                if (settings.showTranscript) publish(heard?.text, "صدا با پروفایل صوتی شما مطابقت نداشت")
                 manager.dispatch(AssistantEvent.SpeakerRejected)
                 if (settings.unknownSpeakerBehavior == UnknownSpeakerBehavior.SHORT_REPLY) say(ResponseComposer.UNKNOWN_SPEAKER, settings)
                 return
@@ -185,6 +222,7 @@ class AssistantRuntime @Inject constructor(
 
         // «سلام آلیتا، تلگرام رو باز کن» in one breath
         val rest = heard?.let { stripWakeName(it.text) }.orEmpty()
+        if (settings.showTranscript) publish(heard?.text, if (rest.isNotBlank()) "بیدار شدم و دستور را اجرا می‌کنم" else "بیدار شدم؛ منتظر دستور")
         if (rest.isNotBlank()) {
             process(Utterance(rest, heard!!.alternatives.map(::stripWakeName)), verified = true, settings = settings)
         } else {
@@ -202,6 +240,7 @@ class AssistantRuntime @Inject constructor(
 
     private suspend fun handleCommand(clip: AudioClip, verified: Boolean, settings: AssistantSettings, stripWake: Boolean) {
         val utterance = recognize(clip, RecognitionMode.DICTATION)
+        if (settings.showTranscript) publish(utterance?.text, "دستور")
         if (utterance == null || utterance.text.isBlank()) {
             say("چیزی نشنیدم.", settings)
             mode = Mode.WAKE

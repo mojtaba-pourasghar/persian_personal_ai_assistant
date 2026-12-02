@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -60,6 +61,10 @@ class DashboardViewModel @Inject constructor(
     @ir.alita.app.di.AppScope private val appScope: kotlinx.coroutines.CoroutineScope,
     conversation: ConversationRepository,
 ) : ViewModel() {
+    /** What the recognizer understood last (shown while «نمایش متن تشخیص‌داده‌شده» is on). */
+    val transcript: StateFlow<ir.alita.assistant.Transcript?> = manager.transcript
+    val showTranscript: StateFlow<Boolean> = settings.settings.map { it.showTranscript }.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
 
     val audioLevel: StateFlow<Float> = manager.audioLevel
 

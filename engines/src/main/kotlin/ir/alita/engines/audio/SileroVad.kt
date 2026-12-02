@@ -28,6 +28,14 @@ class SileroVad(model: File) : VoiceActivityDetector, AutoCloseable {
     private var speech = false
     private var hangover = 0
     private var lastProb = 0f
+    private var startProb = 0.5f
+    private var stopProb = 0.35f
+
+    override fun setSensitivity(value: Float) {
+        val s = value.coerceIn(0f, 1f)
+        startProb = 0.6f - 0.35f * s  // 0.6 … 0.25
+        stopProb = (startProb - 0.15f).coerceAtLeast(0.1f)
+    }
 
     override fun process(frame: AudioFrame): VadDecision {
         for (s in frame.samples) {
@@ -35,8 +43,8 @@ class SileroVad(model: File) : VoiceActivityDetector, AutoCloseable {
             if (filled == window.size) {
                 lastProb = infer()
                 filled = 0
-                if (lastProb > 0.5f) { speech = true; hangover = 8 }
-                else if (lastProb < 0.35f) { if (hangover > 0) hangover-- else speech = false }
+                if (lastProb > startProb) { speech = true; hangover = 8 }
+                else if (lastProb < stopProb) { if (hangover > 0) hangover-- else speech = false }
             }
         }
         return VadDecision(speech, lastProb)
