@@ -1,0 +1,1260 @@
+{
+  "version": 1,
+  "language": "fa-IR",
+  "speaker": "آلیتا — صدای زنانه (سارا)",
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 96,
+    "loudnessLufs": -16,
+    "silenceMs": {
+      "head": 80,
+      "tail": 150
+    }
+  },
+  "lines": [
+    {
+      "id": "alita.phrase.001",
+      "text": "بله، گوش می‌کنم.",
+      "spoken": "بَلِه، گوش می‌کُنَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_cff1aae53be9.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.002",
+      "text": "متوجه نشدم. می‌شه دوباره بگی؟",
+      "spoken": "مُتَوَجِّه نَشُدَم. می‌شه دوباره بِگی؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_ab45800d3d86.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.003",
+      "text": "باشه.",
+      "spoken": "باشِه.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_626cc599b2bc.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.004",
+      "text": "یاد گرفتم.",
+      "spoken": "یاد گِرِفتَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_9d83fefd054d.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.005",
+      "text": "باشه، ذخیره نکردم.",
+      "spoken": "باشِه، ذَخیره نَکَردَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_f9959fe6be92.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.006",
+      "text": "چیزی برای تأیید نیست.",
+      "spoken": "چیزی بَرایِ تَأیید نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_d078779fd99a.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.007",
+      "text": "شما را نمی‌شناسم.",
+      "spoken": "شُما را نمی‌شِناسَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_c361090968ed.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.008",
+      "text": "انجام شد.",
+      "spoken": "اَنجام شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_92c111cb9aa3.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.009",
+      "text": "کاری برای انجام نبود.",
+      "spoken": "کاری بَرایِ اَنجام نَبود.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_b3b402cefea5.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.010",
+      "text": "چیزی نشنیدم.",
+      "spoken": "چیزی نَشنیدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_8b5a3879276e.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.011",
+      "text": "پیام‌ها رو بخونم؟",
+      "spoken": "پیام‌ها رو بِخونَم؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1b3908258225.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.012",
+      "text": "پس منظورت کیست؟",
+      "spoken": "پَس مَنظورَت کیست؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_f70310470a48.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.013",
+      "text": "به چه کسی بفرستم؟",
+      "spoken": "به چِه کَسی بِفِرِستَم؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_9096f5d3ae2b.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.014",
+      "text": "چه پیامی بفرستم؟",
+      "spoken": "چِه پیامی بِفِرِستَم؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_6fda9d4f66ac.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.015",
+      "text": "به چه کسی؟",
+      "spoken": "به چِه کَسی؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1c8d1a621470.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.016",
+      "text": "کدام برنامه؟",
+      "spoken": "کُدام بَرنامه؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_71426ca83b30.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.017",
+      "text": "کدام برنامه را ببندم؟",
+      "spoken": "کُدام بَرنامه را بِبَندَم؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0fec9b800c72.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.018",
+      "text": "دنبال چه چیزی بگردم؟",
+      "spoken": "دُنبالِ چِه چیزی بِگَردَم؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_de269016532c.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.019",
+      "text": "منظورت کدام است؟",
+      "spoken": "مَنظورَت کُدام اَست؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_928ba0b4848a.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.020",
+      "text": "به چه کسی زنگ بزنم؟",
+      "spoken": "به چِه کَسی زَنگ بِزَنَم؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_75364e735737.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.021",
+      "text": "چت چه کسی را باز کنم؟",
+      "spoken": "چَتِ چِه کَسی را باز کُنَم؟",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_a41b862197e2.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.022",
+      "text": "باشه، انجام نمی‌دم.",
+      "spoken": "باشِه، اَنجام نمی‌دَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_6a8f903e91b9.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.023",
+      "text": "فقط صاحب گوشی می‌تواند به من چیزی یاد بدهد.",
+      "spoken": "فَقَط صاحِبِ گوشی می‌تَوانَد به مَن چیزی یاد بِدِهَد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0c338fa063e8.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.024",
+      "text": "برگشتم.",
+      "spoken": "بَرگَشتَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_a30d9ee9c35f.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.025",
+      "text": "به صفحه اصلی رفتم.",
+      "spoken": "به صَفحه‌یِ اَصلی رَفتَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_dc6debebee48.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.026",
+      "text": "پخش متوقف شد.",
+      "spoken": "پَخش مُتَوَقِّف شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_ec4d299ca9b5.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.027",
+      "text": "پخش شروع شد.",
+      "spoken": "پَخش شُروع شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_c9d5d09b9616.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.028",
+      "text": "گوشی بی‌صدا شد.",
+      "spoken": "گوشی بی‌صِدا شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_d26a3387021b.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.029",
+      "text": "گوشی روی ویبره رفت.",
+      "spoken": "گوشی روی ویبره رَفت.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_70e8193141d1.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.030",
+      "text": "حالت مزاحم نشوید روشن شد.",
+      "spoken": "حالَتِ مُزاحِم نَشَوید روشَن شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_b4db3b49bd01.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.031",
+      "text": "حالت مزاحم نشوید خاموش شد.",
+      "spoken": "حالَتِ مُزاحِم نَشَوید خاموش شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_bc561c3dfd09.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.032",
+      "text": "تقویم باز شد.",
+      "spoken": "تَقویم باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0fc626c969eb.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.033",
+      "text": "پیام جدیدی نداری.",
+      "spoken": "پیامِ جَدیدی نَداری.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_8e20504e9d7e.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.034",
+      "text": "پیامی پیدا نکردم.",
+      "spoken": "پیامی پیدا نَکَردَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_24ac5e62ccaa.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.035",
+      "text": "فایلی پیدا نکردم.",
+      "spoken": "فایلی پیدا نَکَردَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_de4f81709ef4.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.036",
+      "text": "دستور برگشت اجرا نشد.",
+      "spoken": "دَستورِ بَرگَشت اِجرا نَشُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_52ed3c684c93.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.037",
+      "text": "هنوز چیزی نشنیدم.",
+      "spoken": "هَنوز چیزی نَشنیدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_c145dbf03e90.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.038",
+      "text": "این عملیات نیاز به تأیید تو داره.",
+      "spoken": "این عَمَلیات نیاز به تَأییدِ تو داره.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_73081cf8a80c.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.039",
+      "text": "این عملیات نیاز به تأیید تو داره و تأیید نشد.",
+      "spoken": "این عَمَلیات نیاز به تَأییدِ تو داره و تَأیید نَشُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_62621bf0aace.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.040",
+      "text": "این کار به دلایل امنیتی هرگز انجام نمی‌شود.",
+      "spoken": "این کار به دَلایلِ اَمنیّتی هَرگِز اَنجام نمی‌شَوَد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_f473626ab553.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.041",
+      "text": "هویت گوینده تأیید نشد.",
+      "spoken": "هُوِیَّتِ گویَنَده تَأیید نَشُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_030603bcc06a.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.042",
+      "text": "پاسخی دریافت نشد.",
+      "spoken": "پاسُخی دِریافت نَشُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_a38f49911806.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.043",
+      "text": "لغو شد.",
+      "spoken": "لَغو شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_b1f3d7d38ae0.mp3",
+      "group": "alita.phrase"
+    },
+    {
+      "id": "alita.phrase.044",
+      "text": "تلگرام باز شد.",
+      "spoken": "تلگرام باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_f8d3267c43a3.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.045",
+      "text": "از تلگرام خارج شدم.",
+      "spoken": "اَز تلگرام خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_2c9c426fc1c8.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.046",
+      "text": "تلگرام روی این گوشی نصب نیست.",
+      "spoken": "تلگرام روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_dc32127acfd6.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.047",
+      "text": "واتس‌اپ باز شد.",
+      "spoken": "واتس‌اپ باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_365631b547d2.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.048",
+      "text": "از واتس‌اپ خارج شدم.",
+      "spoken": "اَز واتس‌اپ خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_36a1b51b1fe4.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.049",
+      "text": "واتس‌اپ روی این گوشی نصب نیست.",
+      "spoken": "واتس‌اپ روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_391692f4ac88.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.050",
+      "text": "اینستاگرام باز شد.",
+      "spoken": "اینستاگرام باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_2e701853b647.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.051",
+      "text": "از اینستاگرام خارج شدم.",
+      "spoken": "اَز اینستاگرام خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_cc0baeb23b61.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.052",
+      "text": "اینستاگرام روی این گوشی نصب نیست.",
+      "spoken": "اینستاگرام روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1f96cd65ec4c.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.053",
+      "text": "کروم باز شد.",
+      "spoken": "کروم باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_600dc70a552f.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.054",
+      "text": "از کروم خارج شدم.",
+      "spoken": "اَز کروم خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1f878ec37faa.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.055",
+      "text": "کروم روی این گوشی نصب نیست.",
+      "spoken": "کروم روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_8a6ef78c59e7.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.056",
+      "text": "فایرفاکس باز شد.",
+      "spoken": "فایرفاکس باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_9b42127b5ac8.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.057",
+      "text": "از فایرفاکس خارج شدم.",
+      "spoken": "اَز فایرفاکس خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_b5ca0e2338ec.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.058",
+      "text": "فایرفاکس روی این گوشی نصب نیست.",
+      "spoken": "فایرفاکس روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_31f21c27c920.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.059",
+      "text": "یوتیوب باز شد.",
+      "spoken": "یوتیوب باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_4e385eabfd73.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.060",
+      "text": "از یوتیوب خارج شدم.",
+      "spoken": "اَز یوتیوب خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1fb4c26df7e0.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.061",
+      "text": "یوتیوب روی این گوشی نصب نیست.",
+      "spoken": "یوتیوب روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0f4cf5f0364e.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.062",
+      "text": "جیمیل باز شد.",
+      "spoken": "جیمیل باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_98f3ba84367c.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.063",
+      "text": "از جیمیل خارج شدم.",
+      "spoken": "اَز جیمیل خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_a437204e9d3b.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.064",
+      "text": "جیمیل روی این گوشی نصب نیست.",
+      "spoken": "جیمیل روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_6b01a5f70870.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.065",
+      "text": "نقشه باز شد.",
+      "spoken": "نقشه باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0d91fa62acf7.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.066",
+      "text": "از نقشه خارج شدم.",
+      "spoken": "اَز نقشه خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_b96f2833ed44.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.067",
+      "text": "نقشه روی این گوشی نصب نیست.",
+      "spoken": "نقشه روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_23598ed8b107.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.068",
+      "text": "دوربین باز شد.",
+      "spoken": "دوربین باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_90f64f182965.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.069",
+      "text": "از دوربین خارج شدم.",
+      "spoken": "اَز دوربین خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_829475edd2ac.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.070",
+      "text": "دوربین روی این گوشی نصب نیست.",
+      "spoken": "دوربین روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_509618ea1857.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.071",
+      "text": "گالری باز شد.",
+      "spoken": "گالری باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_b800161ed26f.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.072",
+      "text": "از گالری خارج شدم.",
+      "spoken": "اَز گالری خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_4b128c867406.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.073",
+      "text": "گالری روی این گوشی نصب نیست.",
+      "spoken": "گالری روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_20d8598966ab.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.074",
+      "text": "تنظیمات باز شد.",
+      "spoken": "تنظیمات باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_d4ea3713efbd.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.075",
+      "text": "از تنظیمات خارج شدم.",
+      "spoken": "اَز تنظیمات خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_79f00d3824ce.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.076",
+      "text": "تنظیمات روی این گوشی نصب نیست.",
+      "spoken": "تنظیمات روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_567ab83af6c5.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.077",
+      "text": "ماشین‌حساب باز شد.",
+      "spoken": "ماشین‌حساب باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_582f32c1067b.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.078",
+      "text": "از ماشین‌حساب خارج شدم.",
+      "spoken": "اَز ماشین‌حساب خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_98f09057afb4.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.079",
+      "text": "ماشین‌حساب روی این گوشی نصب نیست.",
+      "spoken": "ماشین‌حساب روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_88fff37f2f5c.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.080",
+      "text": "ساعت باز شد.",
+      "spoken": "ساعت باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_37a7aefcdd64.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.081",
+      "text": "از ساعت خارج شدم.",
+      "spoken": "اَز ساعت خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_7130bf90c9cf.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.082",
+      "text": "ساعت روی این گوشی نصب نیست.",
+      "spoken": "ساعت روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_f3a6b4736463.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.084",
+      "text": "از تقویم خارج شدم.",
+      "spoken": "اَز تقویم خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_80c1cebbae57.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.085",
+      "text": "تقویم روی این گوشی نصب نیست.",
+      "spoken": "تقویم روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e24115639cd9.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.086",
+      "text": "مخاطبین باز شد.",
+      "spoken": "مخاطبین باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e91bdd93bc56.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.087",
+      "text": "از مخاطبین خارج شدم.",
+      "spoken": "اَز مخاطبین خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_a1206456e49f.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.088",
+      "text": "مخاطبین روی این گوشی نصب نیست.",
+      "spoken": "مخاطبین روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_9d3e0afe3ede.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.089",
+      "text": "تلفن باز شد.",
+      "spoken": "تلفن باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_d75d648d26d2.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.090",
+      "text": "از تلفن خارج شدم.",
+      "spoken": "اَز تلفن خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_50b45adb8bce.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.091",
+      "text": "تلفن روی این گوشی نصب نیست.",
+      "spoken": "تلفن روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_33298acea740.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.092",
+      "text": "پیامک باز شد.",
+      "spoken": "پیامک باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_6a20bcc7a835.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.093",
+      "text": "از پیامک خارج شدم.",
+      "spoken": "اَز پیامک خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_76d057e512dd.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.094",
+      "text": "پیامک روی این گوشی نصب نیست.",
+      "spoken": "پیامک روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_b9a4d85f3cbb.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.095",
+      "text": "فایل‌ها باز شد.",
+      "spoken": "فایل‌ها باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_67573d86e2f1.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.096",
+      "text": "از فایل‌ها خارج شدم.",
+      "spoken": "اَز فایل‌ها خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_17384e9088d5.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.097",
+      "text": "فایل‌ها روی این گوشی نصب نیست.",
+      "spoken": "فایل‌ها روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_c04c537b9c11.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.098",
+      "text": "ایتا باز شد.",
+      "spoken": "ایتا باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_489b14398d96.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.099",
+      "text": "از ایتا خارج شدم.",
+      "spoken": "اَز ایتا خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_44558fc089d6.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.100",
+      "text": "ایتا روی این گوشی نصب نیست.",
+      "spoken": "ایتا روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e0a7c9853df0.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.101",
+      "text": "بله باز شد.",
+      "spoken": "بله باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_141ee6832b05.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.102",
+      "text": "از بله خارج شدم.",
+      "spoken": "اَز بله خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e7d7b237e52a.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.103",
+      "text": "بله روی این گوشی نصب نیست.",
+      "spoken": "بله روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_98fbbf9d6c4c.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.104",
+      "text": "روبیکا باز شد.",
+      "spoken": "روبیکا باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0f44c98a71fa.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.105",
+      "text": "از روبیکا خارج شدم.",
+      "spoken": "اَز روبیکا خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_149b88ae2518.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.106",
+      "text": "روبیکا روی این گوشی نصب نیست.",
+      "spoken": "روبیکا روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_52c1d42e5e39.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.107",
+      "text": "دیجی‌کالا باز شد.",
+      "spoken": "دیجی‌کالا باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e257686ade46.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.108",
+      "text": "از دیجی‌کالا خارج شدم.",
+      "spoken": "اَز دیجی‌کالا خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_81a341ca8671.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.109",
+      "text": "دیجی‌کالا روی این گوشی نصب نیست.",
+      "spoken": "دیجی‌کالا روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_ae0e0415ac57.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.110",
+      "text": "اسنپ باز شد.",
+      "spoken": "اسنپ باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_8c6bbfc4ae29.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.111",
+      "text": "از اسنپ خارج شدم.",
+      "spoken": "اَز اسنپ خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e105829bc5a7.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.112",
+      "text": "اسنپ روی این گوشی نصب نیست.",
+      "spoken": "اسنپ روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0a06a3ed75c2.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.113",
+      "text": "تپسی باز شد.",
+      "spoken": "تپسی باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_21d5c4a4a812.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.114",
+      "text": "از تپسی خارج شدم.",
+      "spoken": "اَز تپسی خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_fb931440790a.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.115",
+      "text": "تپسی روی این گوشی نصب نیست.",
+      "spoken": "تپسی روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_4ce6b33f4b77.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.116",
+      "text": "دیوار باز شد.",
+      "spoken": "دیوار باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_c3f624d5d67b.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.117",
+      "text": "از دیوار خارج شدم.",
+      "spoken": "اَز دیوار خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_f57fb6c4766c.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.118",
+      "text": "دیوار روی این گوشی نصب نیست.",
+      "spoken": "دیوار روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_86fe97b8222f.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.119",
+      "text": "بازار باز شد.",
+      "spoken": "بازار باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_a307318de51b.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.120",
+      "text": "از بازار خارج شدم.",
+      "spoken": "اَز بازار خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_4991c6b94c6d.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.121",
+      "text": "بازار روی این گوشی نصب نیست.",
+      "spoken": "بازار روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_62fcb8d077ec.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.122",
+      "text": "مایکت باز شد.",
+      "spoken": "مایکت باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_d7641b30f91a.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.123",
+      "text": "از مایکت خارج شدم.",
+      "spoken": "اَز مایکت خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_fb2fcc84ab82.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.124",
+      "text": "مایکت روی این گوشی نصب نیست.",
+      "spoken": "مایکت روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_5f3e24b6c5aa.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.125",
+      "text": "اسپاتیفای باز شد.",
+      "spoken": "اسپاتیفای باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_13f96ab0ff5d.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.126",
+      "text": "از اسپاتیفای خارج شدم.",
+      "spoken": "اَز اسپاتیفای خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_972d332d8df3.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.127",
+      "text": "اسپاتیفای روی این گوشی نصب نیست.",
+      "spoken": "اسپاتیفای روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1a0b9307edba.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.128",
+      "text": "ضبط صدا باز شد.",
+      "spoken": "ضبط صدا باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_a6289b60795f.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.129",
+      "text": "از ضبط صدا خارج شدم.",
+      "spoken": "اَز ضبط صدا خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_9b302e19bb45.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.130",
+      "text": "ضبط صدا روی این گوشی نصب نیست.",
+      "spoken": "ضبط صدا روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_0f21ba8afb22.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.131",
+      "text": "یادداشت باز شد.",
+      "spoken": "یادداشت باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_4ca881ddaebf.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.132",
+      "text": "از یادداشت خارج شدم.",
+      "spoken": "اَز یادداشت خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_4399b277e57c.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.133",
+      "text": "یادداشت روی این گوشی نصب نیست.",
+      "spoken": "یادداشت روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_9f2aa4d5bd95.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.134",
+      "text": "موزیک باز شد.",
+      "spoken": "موزیک باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_42affc286dcc.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.135",
+      "text": "از موزیک خارج شدم.",
+      "spoken": "اَز موزیک خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e702d4a89236.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.136",
+      "text": "موزیک روی این گوشی نصب نیست.",
+      "spoken": "موزیک روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_1ad639d62d4c.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.137",
+      "text": "مرورگر باز شد.",
+      "spoken": "مرورگر باز شُد.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_4c2f2d3c8db7.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.138",
+      "text": "از مرورگر خارج شدم.",
+      "spoken": "اَز مرورگر خارِج شُدَم.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_15961e2c84df.mp3",
+      "group": "alita.phrase.app"
+    },
+    {
+      "id": "alita.phrase.139",
+      "text": "مرورگر روی این گوشی نصب نیست.",
+      "spoken": "مرورگر روی این گوشی نَصب نیست.",
+      "event": "assistant.reply",
+      "screen": "assistant",
+      "file": "voice/p_e9163c473eaf.mp3",
+      "group": "alita.phrase.app"
+    }
+  ]
+}
