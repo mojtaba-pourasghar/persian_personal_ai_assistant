@@ -25,6 +25,7 @@ import ir.alita.engines.models.ModelManager
 import ir.alita.engines.speaker.OnnxSpeakerVerifier
 import ir.alita.engines.stt.VoskSpeechRecognizer
 import ir.alita.engines.tts.PiperSynthesizer
+import ir.alita.engines.tts.PrerecordedSynthesizer
 import ir.alita.engines.tts.SystemSynthesizer
 import ir.alita.engines.wake.PersonalWakeWordDetector
 import kotlinx.coroutines.Dispatchers
@@ -114,8 +115,11 @@ class EngineRegistry @Inject constructor(
             val ttsDir = models.installedPath(ModelKind.TTS)
             if (ttsDir?.absolutePath != ttsPath || tts == null) {
                 (tts as? AutoCloseable)?.close()
-                tts = ttsDir?.let { d -> attempt(ModelKind.TTS) { PiperSynthesizer(d, { lexicon }, ::personalPronunciations) } }
+                val live = ttsDir?.let { d -> attempt(ModelKind.TTS) { PiperSynthesizer(d, { lexicon }, ::personalPronunciations) } }
                     ?: SystemSynthesizer.create(context)
+                // Pre-recorded female voice for fixed sentences, live engine for the rest.
+                val pack = PrerecordedSynthesizer.loadIndex(context)
+                tts = if (pack.isEmpty) live else PrerecordedSynthesizer(context, pack, live)
                 ttsPath = ttsDir?.absolutePath
             }
 

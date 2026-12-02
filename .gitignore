@@ -15,3 +15,7 @@ build/
 # signing keys for model manifests
 *.pem
 alita-keys/
+
+# Avasho API token (never commit)
+tools/avasho/avasho.config.json
+tools/avasho/out/

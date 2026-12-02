@@ -61,10 +61,17 @@ class AppSkill(context: Context) : BaseSkill(context) {
     private suspend fun openApp(step: PlannedStep): StepResult {
         val pkg = (if (step.target == Lexicon.BROWSER) resolveBrowser() else step.target)
             ?: return StepResult.Failed("مرورگری روی گوشی پیدا نشد.")
-        val label = step.targetLabel?.takeIf { it != Lexicon.BROWSER } ?: "برنامه"
+        val label = persianName(pkg, step.targetLabel) ?: "برنامه"
         val intent = context.packageManager.getLaunchIntentForPackage(pkg)
             ?: return StepResult.Failed("$label روی این گوشی نصب نیست.")
         return launchAndVerify(intent, pkg, "$label باز شد.", "درخواست باز شدن $label ارسال شد.")
+    }
+
+    /** «Telegram» → «تلگرام»: spoken replies use the Persian name (also matches the recorded clips). */
+    private fun persianName(pkg: String, label: String?): String? {
+        if (label == Lexicon.BROWSER) return null
+        val hay = (pkg + " " + (label ?: "")).lowercase()
+        return Lexicon.APP_NAMES.entries.firstOrNull { (_, latin) -> latin.any { it in hay } }?.key ?: label
     }
 
     /** Android does not let one app kill another; we leave it and return home, and say so. */
