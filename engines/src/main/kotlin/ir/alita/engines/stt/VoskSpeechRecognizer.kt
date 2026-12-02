@@ -6,6 +6,7 @@ import ir.alita.core.domain.speech.RecognitionHypothesis
 import ir.alita.core.domain.speech.RecognitionMode
 import ir.alita.core.domain.speech.SpeechRecognizer
 import ir.alita.core.domain.speech.Vocabulary
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -46,6 +47,9 @@ class VoskSpeechRecognizer(modelDir: File) : SpeechRecognizer, AutoCloseable {
                 }
             }
             emit(RecognitionEvent.Final(parse(rec.finalResult)))
+        } catch (e: CancellationException) {
+            // Includes the collector stopping early (first(), take()): never emit after that.
+            throw e
         } catch (e: Exception) {
             emit(RecognitionEvent.Error(e.message ?: "خطای تشخیص گفتار"))
         } finally {

@@ -27,6 +27,7 @@ class AlitaApplication : Application() {
     @Inject lateinit var nlp: PersianNlpEngine
     @Inject lateinit var bootstrap: ir.alita.engines.models.ModelBootstrap
     @Inject lateinit var announcer: ir.alita.app.service.SetupAnnouncer
+    @Inject lateinit var commands: ir.alita.core.data.repository.CommandRepository
     @Inject @AppScope lateinit var scope: CoroutineScope
 
     override fun onCreate() {
@@ -37,6 +38,11 @@ class AlitaApplication : Application() {
         announcer.start(scope)
         scope.launch {
             runCatching { engines.reload() }
+            // Ready-made routines, once (deleting one later never brings it back).
+            val prefs = getSharedPreferences("alita_setup", MODE_PRIVATE)
+            if (!prefs.getBoolean(KEY_DEFAULT_COMMANDS, false)) {
+                runCatching { commands.installDefaults() }.onSuccess { prefs.edit().putBoolean(KEY_DEFAULT_COMMANDS, true).apply() }
+            }
             // Download the required models by itself (and keep them up to date); nothing is asked of the user.
             bootstrap.start(scope)
             // Re-train the intent classifier with examples confirmed by this user.
@@ -45,5 +51,9 @@ class AlitaApplication : Application() {
             }
             runCatching { learning.mineSuggestions(executionDao) }
         }
+    }
+
+    private companion object {
+        const val KEY_DEFAULT_COMMANDS = "default_commands_v1"
     }
 }

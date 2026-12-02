@@ -30,6 +30,10 @@ class CommandRepository @Inject constructor(
 
     suspend fun delete(id: Long) = dao.delete(id)
 
+    /** Installs [DefaultCommands]; a routine whose phrase is already taken is skipped. */
+    suspend fun installDefaults(): Int =
+        DefaultCommands.all.count { save(it) is SaveCommandResult.Saved }
+
     /**
      * Validates and stores a command. Forbidden actions are rejected here as a second line of
      * defence (the UI never offers them).
