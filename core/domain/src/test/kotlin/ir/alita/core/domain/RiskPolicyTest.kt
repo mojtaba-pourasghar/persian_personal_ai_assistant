@@ -21,6 +21,9 @@ class RiskPolicyTest {
     @Test fun voiceAloneNeverAuthorizesSensitiveAction() {
         assertFalse(policy.isAllowed(RiskLevel.HIGH, setOf(Confirmation.VOICE, Confirmation.VOICE_AND_SPOKEN)))
         assertTrue(policy.isAllowed(RiskLevel.HIGH, setOf(Confirmation.DEVICE_AUTH)))
+        // Unlocked phone alone, or spoken yes alone, is not enough; both together are.
+        assertFalse(policy.isAllowed(RiskLevel.HIGH, setOf(Confirmation.VOICE, Confirmation.DEVICE_UNLOCKED)))
+        assertTrue(policy.isAllowed(RiskLevel.HIGH, setOf(Confirmation.VOICE, Confirmation.VOICE_AND_SPOKEN, Confirmation.DEVICE_UNLOCKED)))
     }
 
     @Test fun forbiddenIsNeverAllowed() {

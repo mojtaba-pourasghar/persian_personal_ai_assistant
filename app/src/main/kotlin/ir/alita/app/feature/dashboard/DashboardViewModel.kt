@@ -102,13 +102,10 @@ class DashboardViewModel @Inject constructor(
             else -> SetupStep("دریافت اطلاعات اولیه", "در حال بررسی سرور…", false)
         }
         val profile = e.speaker?.hasProfile == true
-        val wake = e.wakeWord?.isReady == true
         return listOf(
             modelsStep,
             SetupStep("ثبت صدای شما", if (profile) "انجام شد" else if (modelsDone) "چند جمله بخوانید تا فقط صدای شما را بشناسم." else "پس از دریافت اطلاعات اولیه",
                 profile, action = if (!profile && modelsDone) SetupAction.VOICE_SETUP else null, actionLabel = "ثبت صدا"),
-            SetupStep("عبارت «سلام آلیتا»", if (wake) "انجام شد" else if (profile) "عبارت را چند بار بگویید." else "پس از ثبت صدا",
-                wake, action = if (!wake && profile) SetupAction.VOICE_TRAINING else null, actionLabel = "ضبط عبارت"),
         )
     }
 

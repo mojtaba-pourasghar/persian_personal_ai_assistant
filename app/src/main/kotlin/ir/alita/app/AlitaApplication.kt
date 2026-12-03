@@ -35,6 +35,8 @@ class AlitaApplication : Application() {
         Notifications.createChannels(this)
         // Sensitive actions: biometric/device credential via a consent activity.
         gateway.device = { title, description -> consent.deviceAuth(title, description) }
+        val keyguard = getSystemService(android.app.KeyguardManager::class.java)
+        gateway.unlocked = { !keyguard.isDeviceLocked }
         announcer.start(scope)
         scope.launch {
             runCatching { engines.reload() }

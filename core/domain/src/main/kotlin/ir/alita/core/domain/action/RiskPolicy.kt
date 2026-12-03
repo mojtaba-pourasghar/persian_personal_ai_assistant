@@ -28,7 +28,9 @@ data class PlannedStep(
 
 /**
  * Single source of truth for "what confirmation does this need?". Rules (non-negotiable):
- *  1. Voice verification alone never authorizes a HIGH action.
+ *  1. Voice verification alone never authorizes a HIGH action: it also needs a spoken «بله» to
+ *     a question that names the exact action, and either an unlocked phone (the owner already
+ *     passed the screen lock) or a fresh fingerprint / screen-lock check.
  *  2. A workflow is as risky as its riskiest step; learning cannot lower risk.
  *  3. FORBIDDEN actions are never executed, regardless of confirmation.
  */
@@ -52,8 +54,10 @@ class RiskPolicy @Inject constructor() {
         Confirmation.VOICE -> Confirmation.VOICE in given
         Confirmation.VOICE_AND_SPOKEN ->
             Confirmation.VOICE in given && Confirmation.VOICE_AND_SPOKEN in given
-        Confirmation.DEVICE_AUTH -> Confirmation.DEVICE_AUTH in given
-        Confirmation.NEVER -> false
+        Confirmation.DEVICE_AUTH -> Confirmation.DEVICE_AUTH in given ||
+            (Confirmation.VOICE_AND_SPOKEN in given && Confirmation.DEVICE_UNLOCKED in given)
+        // Never a requirement by itself; only counts together with a spoken «بله» for HIGH.
+        Confirmation.DEVICE_UNLOCKED, Confirmation.NEVER -> false
     }
 
     /** Example actions per level, shown in the security screen. */

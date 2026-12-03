@@ -43,10 +43,9 @@ class SetupAnnouncer @Inject constructor(
                 // Guide the user through the remaining personal steps, once each.
                 val hasModels = e.stt != null && e.speaker != null
                 val hasProfile = e.speaker?.hasProfile == true
-                val hasWake = e.wakeWord?.isReady == true
                 if (hasModels && !hasProfile && once(KEY_ENROLL)) voice.say(UiPhrase.NEXT_ENROLL)
-                else if (hasModels && hasProfile && !hasWake && once(KEY_WAKE)) voice.say(UiPhrase.NEXT_WAKE)
-                else if (hasModels && hasProfile && hasWake && once(KEY_ALL)) voice.say(UiPhrase.ALL_READY)
+                // Saying «آلیتا» is enough, so no wake-phrase recording step is needed.
+                else if (hasModels && hasProfile && once(KEY_ALL)) voice.say(UiPhrase.ALL_READY)
             }
         }
     }

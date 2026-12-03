@@ -45,6 +45,8 @@ interface ConfirmationGateway {
     suspend fun askSpoken(question: String): Boolean?
     /** Android BiometricPrompt / device credential. Voice is never enough for HIGH risk. */
     suspend fun deviceAuth(title: String, description: String): Boolean
+    /** True while the phone is unlocked (the owner already passed the screen lock). */
+    suspend fun deviceUnlocked(): Boolean = false
 }
 
 interface PermissionChecker {

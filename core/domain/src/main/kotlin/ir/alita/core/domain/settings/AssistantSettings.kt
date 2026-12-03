@@ -47,7 +47,7 @@ data class AssistantSettings(
     val showTranscript: Boolean = true,
 ) {
     companion object {
-        const val DEFAULT_WAKE_PHRASE = "سلام آلیتا"
+        const val DEFAULT_WAKE_PHRASE = "آلیتا"
     }
 }
 

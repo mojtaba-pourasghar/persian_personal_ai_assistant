@@ -98,7 +98,7 @@ class AssistantRuntime @Inject constructor(
                             val endedAt = System.currentTimeMillis()
                             val startedAt = endedAt - ev.clip.durationMillis
                             when {
-                                // While talking, only a barge-in («سلام آلیتا» by the verified owner) matters.
+                                // While talking, only a barge-in («آلیتا» by the verified owner) matters.
                                 speaking -> segments.trySend(ev.clip to endedAt)
                                 // Speech that began while Alita was talking is her own echo, not the user.
                                 startedAt < speakingUntil + ECHO_GUARD_MS -> Unit
@@ -168,7 +168,7 @@ class AssistantRuntime @Inject constructor(
         if (speaking) {
             // Barge-in: only the verified owner saying the wake phrase interrupts the TTS.
             // (The assistant's own voice never passes speaker verification.)
-            if (engines.wakeWord?.detect(clip)?.detected == true &&
+            if ((engines.wakeWord?.detect(clip)?.detected == true || recognize(clip, RecognitionMode.DICTATION)?.let { containsWakeName(it.text) } == true) &&
                 engines.speaker?.verify(clip) is VerificationResult.Accepted
             ) {
                 engines.tts?.stop()
@@ -194,30 +194,20 @@ class AssistantRuntime @Inject constructor(
             manager.dispatch(AssistantEvent.Cancel)
         }
 
-        // ---- wake word stage ----
-        val wake = engines.wakeWord
-        val wakeHit = wake?.detect(clip)?.detected == true
-        var heard: Utterance? = null
-        if (!wakeHit) {
-            if (!settings.showTranscript || engines.stt == null) return
-            // Transcript mode: show what was understood. A clearly recognized «آلیتا» also
-            // wakes the assistant when the personal matcher missed a quiet voice.
-            heard = recognize(clip, RecognitionMode.DICTATION)
-            val named = heard != null && (containsWakeName(heard.text) || heard.alternatives.any(::containsWakeName))
-            if (!named) {
-                publish(heard?.text, if (wake == null) "عبارت بیدارباش هنوز آموزش داده نشده است" else "«سلام آلیتا» شنیده نشد")
-                return
-            }
-        }
-        manager.dispatch(AssistantEvent.WakeWordDetected)
-
-        // Stage 2: the recognizer must also hear «آلیتا» (cuts DTW false alarms).
-        if (heard == null) heard = recognize(clip, RecognitionMode.DICTATION)
-        if (heard != null && heard.text.isNotBlank() && !containsWakeName(heard.text) && heard.alternatives.none(::containsWakeName)) {
-            if (settings.showTranscript) publish(heard.text, "شبیه «سلام آلیتا» بود ولی نام آلیتا شنیده نشد")
-            manager.dispatch(AssistantEvent.Cancel)
+        // ---- wake stage ----
+        // Saying the name is enough: «آلیتا»، «آلیتا تلگرام رو باز کن»، «سلام آلیتا، …».
+        // Every speech segment is transcribed and the name is looked for in the first words.
+        // The optional personal matcher (if recorded) only helps when the recognizer missed
+        // the name in a recording it heard as silence.
+        if (engines.stt == null) return
+        val heard = recognize(clip, RecognitionMode.DICTATION)
+        val named = heard != null && (containsWakeName(heard.text) || heard.alternatives.any(::containsWakeName))
+        val personalHit = !named && heard?.text.isNullOrBlank() && engines.wakeWord?.detect(clip)?.detected == true
+        if (!named && !personalHit) {
+            if (settings.showTranscript) publish(heard?.text, "نام «آلیتا» شنیده نشد")
             return
         }
+        manager.dispatch(AssistantEvent.WakeWordDetected)
 
         // Stage 3: speaker verification on the same audio.
         manager.dispatch(AssistantEvent.VerificationStarted)
@@ -231,7 +221,7 @@ class AssistantRuntime @Inject constructor(
             }
         }
 
-        // «سلام آلیتا، تلگرام رو باز کن» in one breath
+        // «آلیتا، تلگرام رو باز کن» in one breath
         val rest = heard?.let { stripWakeName(it.text) }.orEmpty()
         if (settings.showTranscript) publish(heard?.text, if (rest.isNotBlank()) "بیدار شدم و دستور را اجرا می‌کنم" else "بیدار شدم؛ منتظر دستور")
         if (rest.isNotBlank()) {
@@ -269,7 +259,7 @@ class AssistantRuntime @Inject constructor(
         }
         say(turn.reply, settings)
         // Conversation mode: after every answer Alita keeps listening for a while, so the owner
-        // can simply continue talking without saying «سلام آلیتا» again. Follow-ups are still
+        // can simply continue talking without saying «آلیتا» again. Follow-ups are still
         // checked against the owner's voice profile.
         startCommandWindow(verified = false, ms = if (turn.expectsReply) FOLLOW_UP_MS else CONVERSATION_MS)
         manager.dispatch(AssistantEvent.PushToTalk)

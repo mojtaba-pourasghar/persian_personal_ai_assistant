@@ -23,7 +23,7 @@ data class EngineSet(
     val tts: SpeechSynthesizer? = null,
 ) {
     val canListen: Boolean
-        get() = capture != null && vad != null && wakeWord?.isReady == true && speaker?.hasProfile == true && stt != null
+        get() = capture != null && vad != null && speaker?.hasProfile == true && stt != null
 
     fun missing(): List<String> = buildList {
         if (capture == null) add("دریافت صدا")
@@ -31,7 +31,6 @@ data class EngineSet(
         if (stt == null) add("مدل تبدیل گفتار به متن (دانلود مدل‌ها)")
         if (speaker == null) add("مدل تشخیص هویت (دانلود مدل‌ها)")
         else if (!speaker.hasProfile) add("ثبت صدای صاحب گوشی")
-        if (wakeWord?.isReady != true) add("ضبط عبارت بیدارباش «سلام آلیتا»")
         if (tts == null) add("صحبت فارسی (TTS)")
     }
 }

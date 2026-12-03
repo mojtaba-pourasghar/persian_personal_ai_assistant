@@ -84,16 +84,24 @@ class ExecutionManager @Inject constructor(
             Confirmation.VOICE -> Unit
             Confirmation.VOICE_AND_SPOKEN -> {
                 val ok = gateway.askSpoken(spokenQuestion(step))
-                if (ok != true) return StepOutcome(step, StepStatus.CANCELLED, if (ok == null) "پاسخی دریافت نشد." else "انجام نشد.")
+                if (ok != true) return StepOutcome(step, StepStatus.CANCELLED, if (ok == null) "جوابی نشنیدم، پس انجامش ندادم." else "باشه، انجامش نمی‌دم.")
                 given += Confirmation.VOICE_AND_SPOKEN
             }
             Confirmation.DEVICE_AUTH -> {
-                if (!gateway.deviceAuth("تأیید عملیات حساس", describe(step))) {
-                    return StepOutcome(step, StepStatus.REJECTED, "این عملیات نیاز به تأیید تو داره و تأیید نشد.")
+                // Talk first: «پیام «…» رو برای الهام بفرستم؟» → «آره».
+                val ok = gateway.askSpoken(spokenQuestion(step))
+                if (ok != true) return StepOutcome(step, StepStatus.CANCELLED, if (ok == null) "جوابی نشنیدم، پس انجامش ندادم." else "باشه، انجامش نمی‌دم.")
+                given += Confirmation.VOICE_AND_SPOKEN
+                if (gateway.deviceUnlocked()) {
+                    given += Confirmation.DEVICE_UNLOCKED
+                } else if (gateway.deviceAuth("تأیید عملیات حساس", describe(step))) {
+                    // Phone locked: a fingerprint / screen-lock check is still required.
+                    given += Confirmation.DEVICE_AUTH
+                } else {
+                    return StepOutcome(step, StepStatus.REJECTED, "گوشی قفل بود و تأیید اثر انگشت انجام نشد.")
                 }
-                given += Confirmation.DEVICE_AUTH
             }
-            Confirmation.NEVER -> return StepOutcome(step, StepStatus.REJECTED, "این کار مجاز نیست.")
+            Confirmation.DEVICE_UNLOCKED, Confirmation.NEVER -> return StepOutcome(step, StepStatus.REJECTED, "این کار مجاز نیست.")
         }
         if (!policy.isAllowed(risk, given, mediumSpoken)) return StepOutcome(step, StepStatus.REJECTED, "تأیید کافی نبود.")
 
@@ -127,7 +135,10 @@ class ExecutionManager @Inject constructor(
 
     private fun spokenQuestion(step: PlannedStep): String = when (step.action) {
         ir.alita.core.domain.action.ActionType.READ_MESSAGES, ir.alita.core.domain.action.ActionType.READ_NOTIFICATIONS -> "پیام‌ها رو بخونم؟"
-        ir.alita.core.domain.action.ActionType.DIAL_CONTACT -> "شماره ${step.targetLabel ?: ""} رو بگیرم؟"
+        ir.alita.core.domain.action.ActionType.DIAL_CONTACT -> "به ${step.targetLabel ?: ""} زنگ بزنم؟"
+        ir.alita.core.domain.action.ActionType.SEND_MESSAGE ->
+            "پیام «${step.value ?: ""}» رو برای ${step.targetLabel ?: ""}" + (step.params[PlannedStep.P_APP_LABEL]?.let { " توی $it" } ?: "") + " بفرستم؟"
+        ir.alita.core.domain.action.ActionType.DELETE_FILE -> "فایل «${step.value ?: ""}» رو پاک کنم؟"
         else -> "${describe(step)}؛ انجام بدم؟"
     }
 
