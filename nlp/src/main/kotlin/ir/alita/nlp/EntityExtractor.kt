@@ -123,6 +123,14 @@ class EntityExtractor(private val kb: KnowledgeSnapshot) {
             if (learned != null) return ContactResolution.Resolved(learned.toEntity(phrase, 0.9f))
             return ContactResolution.Ambiguous(phrase, partial.take(4).map { it.toEntity(phrase, 0.9f) })
         }
+        // Same sound, different spelling or script: «الهام» ↔ «Elham», «الحام» ↔ «الهام».
+        val sounds = kb.contacts.filter { c ->
+            val words = c.name.split(Regex("\\s+")).filter { it.isNotBlank() }
+            Translit.sameName(key.replace(" ", ""), c.name.replace(" ", "")) ||
+                (!key.contains(' ') && words.any { Translit.sameName(key, it) })
+        }
+        if (sounds.size == 1) return ContactResolution.Resolved(sounds[0].toEntity(phrase, 0.9f))
+        if (sounds.size in 2..4) return ContactResolution.Ambiguous(phrase, sounds.map { it.toEntity(phrase, 0.85f) })
         if (key.length >= 3) {
             val fuzzy = Fuzzy.best(key, kb.contacts, 0.75f) { c -> listOf(Text.key(c.name)) + Text.tokens(Text.key(c.name)) }
             val top = fuzzy.firstOrNull() ?: return ContactResolution.None

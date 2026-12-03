@@ -94,6 +94,8 @@ data class TriggerEntry(val commandId: Long, val commandName: String, val key: S
 data class KnowledgeSnapshot(
     val apps: List<AppEntry> = emptyList(),
     val contacts: List<ContactEntry> = emptyList(),
+    /** False when the contacts permission is missing (so «not found» would be misleading). */
+    val contactsReadable: Boolean = true,
     val aliases: List<AliasEntry> = emptyList(),
     val corrections: List<CorrectionEntry> = emptyList(),
     val triggers: List<TriggerEntry> = emptyList(),

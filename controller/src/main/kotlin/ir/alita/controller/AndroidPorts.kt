@@ -76,13 +76,16 @@ class AndroidKnowledgeProvider @Inject constructor(
 
     override suspend fun snapshot(): KnowledgeSnapshot = withContext(Dispatchers.IO) {
         val now = time.nowMillis()
-        if (now - loadedAt > 5 * 60_000) {
+        // Reload every few minutes, and at once while the list is still empty (e.g. the contacts
+        // permission was granted after the first load).
+        if (now - loadedAt > 5 * 60_000 || contacts.isEmpty() || apps.isEmpty()) {
             apps = loadApps(); contacts = loadContacts(); loadedAt = now
         }
         val enabledIds = commands.observeAllOnce()
         KnowledgeSnapshot(
             apps = apps,
             contacts = contacts,
+            contactsReadable = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED,
             aliases = learning.words().mapNotNull { w ->
                 LearnedTargetType.entries.firstOrNull { it.name == w.targetType }?.let { AliasEntry(w.matchKey, it, w.targetValue, w.targetLabel) }
             },

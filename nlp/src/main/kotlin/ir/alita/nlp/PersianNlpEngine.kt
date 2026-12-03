@@ -259,7 +259,7 @@ class PersianNlpEngine @Inject constructor() : NlpEngine {
                 is EntityExtractor.ContactResolution.Uncertain -> ClauseResult.Clarify(
                     Intent.SEND, "منظورت ${contact.candidate.label} هست؟", MissingSlot.CONTACT, listOf(step), options = listOf(contact.candidate),
                 )
-                EntityExtractor.ContactResolution.None -> ClauseResult.Clarify(Intent.SEND, "به چه کسی بفرستم؟", MissingSlot.CONTACT, listOf(step))
+                EntityExtractor.ContactResolution.None -> ClauseResult.Clarify(Intent.SEND, if (kb.contactsReadable) "به چه کسی بفرستم؟" else NO_CONTACTS, MissingSlot.CONTACT, listOf(step))
             }
         }
 
@@ -273,7 +273,7 @@ class PersianNlpEngine @Inject constructor() : NlpEngine {
                 )
                 is EntityExtractor.ContactResolution.Ambiguous -> clarifyContact(Intent.CALL, contact.options, step)
                 is EntityExtractor.ContactResolution.Uncertain -> ClauseResult.Clarify(Intent.CALL, "منظورت ${contact.candidate.label} هست؟", MissingSlot.CONTACT, listOf(step), options = listOf(contact.candidate))
-                EntityExtractor.ContactResolution.None -> ClauseResult.Clarify(Intent.CALL, "به چه کسی زنگ بزنم؟", MissingSlot.CONTACT, listOf(step))
+                EntityExtractor.ContactResolution.None -> ClauseResult.Clarify(Intent.CALL, if (kb.contactsReadable) "به چه کسی زنگ بزنم؟" else NO_CONTACTS, MissingSlot.CONTACT, listOf(step))
             }
         }
 
@@ -319,7 +319,7 @@ class PersianNlpEngine @Inject constructor() : NlpEngine {
                 )
                 is EntityExtractor.ContactResolution.Ambiguous -> clarifyContact(Intent.NAVIGATE, contact.options, step)
                 is EntityExtractor.ContactResolution.Uncertain -> ClauseResult.Clarify(Intent.NAVIGATE, "منظورت ${contact.candidate.label} هست؟", MissingSlot.CONTACT, listOf(step), options = listOf(contact.candidate))
-                EntityExtractor.ContactResolution.None -> ClauseResult.Clarify(Intent.NAVIGATE, "چت چه کسی را باز کنم؟", MissingSlot.CONTACT, listOf(step))
+                EntityExtractor.ContactResolution.None -> ClauseResult.Clarify(Intent.NAVIGATE, if (kb.contactsReadable) "چت چه کسی را باز کنم؟" else NO_CONTACTS, MissingSlot.CONTACT, listOf(step))
             }
         }
 
@@ -408,6 +408,7 @@ class PersianNlpEngine @Inject constructor() : NlpEngine {
         pairs.mapNotNull { (k, v) -> v?.let { k to it } }.toMap()
 
     companion object {
+        private const val NO_CONTACTS = "به مخاطبین دسترسی ندارم. از تنظیمات اجازه‌ی مخاطبین را بده، بعد اسمش را بگو."
         val ZONE: ZoneId = ZoneId.systemDefault()
     }
 }

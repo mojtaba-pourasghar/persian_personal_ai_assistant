@@ -58,6 +58,8 @@ class AssistantRuntime @Inject constructor(
     private var commandDeadline = 0L
     private var commandVerified = false
     @Volatile private var speaking = false
+    /** When Alita last finished talking: speech that started before this is her own echo. */
+    @Volatile private var speakingUntil = 0L
     private var pendingAnswer: CompletableDeferred<AudioClip>? = null
     private lateinit var settingsProvider: suspend () -> AssistantSettings
     private lateinit var scope: CoroutineScope
@@ -75,11 +77,11 @@ class AssistantRuntime @Inject constructor(
         gateway.spoken = ::askSpoken
         val engines = manager.engines
         val capture = engines.capture ?: return manager.dispatch(AssistantEvent.Failure("دریافت صدا در دسترس نیست."))
-        val segments = Channel<AudioClip>(capacity = 4)
+        val segments = Channel<Pair<AudioClip, Long>>(capacity = 4)
         job = scope.launch {
             boost.reset()
             applySensitivity(settings())
-            launch { for (clip in segments) safely { onSegment(clip) } }
+            launch { for ((clip, endedAt) in segments) safely { onSegment(clip, endedAt) } }
             val segmenter = SpeechSegmenter(endSilenceMs = 700)
             capture.start()
             manager.dispatch(AssistantEvent.EnginesReady)
@@ -93,7 +95,16 @@ class AssistantRuntime @Inject constructor(
                     when (val ev = segmenter.process(frame, vad)) {
                         is SpeechSegmenter.Event.SegmentEnded -> {
                             val waiter = pendingAnswer
-                            if (waiter != null) waiter.complete(ev.clip) else segments.trySend(ev.clip)
+                            val endedAt = System.currentTimeMillis()
+                            val startedAt = endedAt - ev.clip.durationMillis
+                            when {
+                                // While talking, only a barge-in («سلام آلیتا» by the verified owner) matters.
+                                speaking -> segments.trySend(ev.clip to endedAt)
+                                // Speech that began while Alita was talking is her own echo, not the user.
+                                startedAt < speakingUntil + ECHO_GUARD_MS -> Unit
+                                waiter != null -> waiter.complete(ev.clip)
+                                else -> segments.trySend(ev.clip to endedAt)
+                            }
                         }
                         else -> Unit
                     }
@@ -146,7 +157,7 @@ class AssistantRuntime @Inject constructor(
         manager.transcript.value = Transcript(text?.takeIf { it.isNotBlank() } ?: "(متنی تشخیص داده نشد)", note, System.currentTimeMillis())
     }
 
-    private suspend fun onSegment(raw: AudioClip) {
+    private suspend fun onSegment(raw: AudioClip, endedAt: Long = System.currentTimeMillis()) {
         if (paused) return
         val engines = manager.engines
         val settings = settingsProvider()
@@ -232,10 +243,10 @@ class AssistantRuntime @Inject constructor(
         }
     }
 
-    private fun startCommandWindow(verified: Boolean) {
+    private fun startCommandWindow(verified: Boolean, ms: Long = FOLLOW_UP_MS) {
         mode = Mode.COMMAND
         commandVerified = verified
-        commandDeadline = System.currentTimeMillis() + FOLLOW_UP_MS
+        commandDeadline = System.currentTimeMillis() + ms
     }
 
     private suspend fun handleCommand(clip: AudioClip, verified: Boolean, settings: AssistantSettings, stripWake: Boolean) {
@@ -257,10 +268,11 @@ class AssistantRuntime @Inject constructor(
             manager.dispatch(AssistantEvent.StepStarted(step.action.label + (step.targetLabel?.let { " — $it" } ?: ""), i + 1, count))
         }
         say(turn.reply, settings)
-        if (turn.expectsReply || turn.intent == Intent.LISTEN) {
-            startCommandWindow(verified)
-            manager.dispatch(AssistantEvent.PushToTalk)
-        }
+        // Conversation mode: after every answer Alita keeps listening for a while, so the owner
+        // can simply continue talking without saying «سلام آلیتا» again. Follow-ups are still
+        // checked against the owner's voice profile.
+        startCommandWindow(verified = false, ms = if (turn.expectsReply) FOLLOW_UP_MS else CONVERSATION_MS)
+        manager.dispatch(AssistantEvent.PushToTalk)
     }
 
     private suspend fun say(text: String, settings: AssistantSettings) {
@@ -272,6 +284,7 @@ class AssistantRuntime @Inject constructor(
                 tts.speak(text, SpeechOptions(settings.ttsRate, settings.ttsVolume))
             } finally {
                 speaking = false
+                speakingUntil = System.currentTimeMillis()
             }
         }
         manager.dispatch(AssistantEvent.SpeechFinished)
@@ -317,7 +330,11 @@ class AssistantRuntime @Inject constructor(
     }
 
     companion object {
-        const val FOLLOW_UP_MS = 8_000L
+        const val FOLLOW_UP_MS = 12_000L
+        /** How long the conversation stays open after an answer. */
+        const val CONVERSATION_MS = 25_000L
+        /** Speech that began within this time after Alita stopped talking is treated as echo. */
+        const val ECHO_GUARD_MS = 250L
         /**
          * «آلیتا» is rare, so a general Persian STT model may not have it in its vocabulary and
          * splits it into known words («الی تا»، «عالی تا»، «علیتا»). Matching therefore compares
