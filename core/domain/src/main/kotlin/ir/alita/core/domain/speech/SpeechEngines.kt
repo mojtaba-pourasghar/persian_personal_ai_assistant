@@ -4,6 +4,8 @@ import ir.alita.core.domain.audio.AudioFrame
 import kotlinx.coroutines.flow.Flow
 
 enum class RecognitionMode {
+    /** Quick, light pass that only needs to find the name «آلیتا» (runs on every speech segment). */
+    WAKE,
     /** Constrained grammar: commands, app names, contacts, learned words. */
     COMMAND,
     /** Free dictation, e.g. message text. */

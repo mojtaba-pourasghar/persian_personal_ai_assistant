@@ -24,7 +24,7 @@ import zipfile
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-KINDS = {"stt", "speaker", "vad", "tts", "lexicon"}
+KINDS = {"stt", "whisper", "speaker", "vad", "tts", "lexicon"}
 FORMATS = {"zip", "gz", "file"}
 
 

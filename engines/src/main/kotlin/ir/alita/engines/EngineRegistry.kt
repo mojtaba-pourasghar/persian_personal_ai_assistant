@@ -23,7 +23,9 @@ import ir.alita.engines.audio.SileroVad
 import ir.alita.engines.models.ModelKind
 import ir.alita.engines.models.ModelManager
 import ir.alita.engines.speaker.OnnxSpeakerVerifier
+import ir.alita.engines.stt.HybridSpeechRecognizer
 import ir.alita.engines.stt.VoskSpeechRecognizer
+import ir.alita.engines.stt.WhisperSpeechRecognizer
 import ir.alita.engines.tts.PiperSynthesizer
 import ir.alita.engines.tts.PrerecordedSynthesizer
 import ir.alita.engines.tts.SystemSynthesizer
@@ -62,6 +64,8 @@ class EngineRegistry @Inject constructor(
 
     private var sttDir: String? = null
     private var stt: VoskSpeechRecognizer? = null
+    private var whisperDir: String? = null
+    private var whisper: WhisperSpeechRecognizer? = null
     private var speakerPath: String? = null
     private var speaker: OnnxSpeakerVerifier? = null
     private var ttsPath: String? = null
@@ -98,6 +102,12 @@ class EngineRegistry @Inject constructor(
                 stt = sttPath?.let { attempt(ModelKind.STT) { VoskSpeechRecognizer(it) } }
                 sttDir = sttPath?.absolutePath
             }
+            val whisperPath = models.installedPath(ModelKind.WHISPER)
+            if (whisperPath?.absolutePath != whisperDir) {
+                whisper?.close(); whisper = null
+                whisper = whisperPath?.let { attempt(ModelKind.WHISPER) { WhisperSpeechRecognizer(it) } }
+                whisperDir = whisperPath?.absolutePath
+            }
 
             val spk = models.installedPath(ModelKind.SPEAKER)
             if (spk?.absolutePath != speakerPath) {
@@ -133,7 +143,7 @@ class EngineRegistry @Inject constructor(
                 vad = vad,
                 wakeWord = wake,
                 speaker = speaker,
-                stt = stt,
+                stt = stt?.let { HybridSpeechRecognizer(it, whisper) },
                 tts = tts,
             )
         }

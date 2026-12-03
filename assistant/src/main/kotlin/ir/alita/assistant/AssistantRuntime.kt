@@ -169,7 +169,7 @@ class AssistantRuntime @Inject constructor(
         if (speaking) {
             // Barge-in: only the verified owner saying the wake phrase interrupts the TTS.
             // (The assistant's own voice never passes speaker verification.)
-            if ((engines.wakeWord?.detect(clip)?.detected == true || recognize(clip, RecognitionMode.DICTATION)?.let { containsWakeName(it.text) } == true) &&
+            if ((engines.wakeWord?.detect(clip)?.detected == true || recognize(clip, RecognitionMode.WAKE)?.let { containsWakeName(it.text) } == true) &&
                 engines.speaker?.verify(clip) is VerificationResult.Accepted
             ) {
                 engines.tts?.stop()
@@ -184,7 +184,7 @@ class AssistantRuntime @Inject constructor(
         if (mode == Mode.COMMAND && System.currentTimeMillis() <= commandDeadline) {
             val verified = commandVerified || engines.speaker?.verify(clip) is VerificationResult.Accepted
             if (!verified) { // someone else talking during the window: ignore
-                if (settings.showTranscript) publish(recognize(clip, RecognitionMode.DICTATION)?.text, "صدا با پروفایل صوتی شما مطابقت نداشت")
+                if (settings.showTranscript) publish(recognize(clip, RecognitionMode.WAKE)?.text, "صدا با پروفایل صوتی شما مطابقت نداشت")
                 return
             }
             handleCommand(clip, verified, settings, stripWake = false)
@@ -201,7 +201,7 @@ class AssistantRuntime @Inject constructor(
         // The optional personal matcher (if recorded) only helps when the recognizer missed
         // the name in a recording it heard as silence.
         if (engines.stt == null) return
-        val heard = recognize(clip, RecognitionMode.DICTATION)
+        val heard = recognize(clip, RecognitionMode.WAKE)
         val named = heard != null && (containsWakeName(heard.text) || heard.alternatives.any(::containsWakeName))
         val personalHit = !named && heard?.text.isNullOrBlank() && engines.wakeWord?.detect(clip)?.detected == true
         if (!named && !personalHit) {
@@ -222,11 +222,16 @@ class AssistantRuntime @Inject constructor(
             }
         }
 
-        // «آلیتا، تلگرام رو باز کن» in one breath
+        // «آلیتا، تلگرام رو باز کن» in one breath: the quick pass found the name, now the
+        // command itself is recognized with both engines (Whisper copes with background noise).
         val rest = heard?.let { stripWakeName(it.text) }.orEmpty()
-        if (settings.showTranscript) publish(heard?.text, if (rest.isNotBlank()) "بیدار شدم و دستور را اجرا می‌کنم" else "بیدار شدم؛ منتظر دستور")
         if (rest.isNotBlank()) {
-            process(Utterance(rest, heard!!.alternatives.map(::stripWakeName)), verified = true, settings = settings)
+            val full = recognize(clip, RecognitionMode.DICTATION)
+            val texts = (listOfNotNull(full?.text) + full?.alternatives.orEmpty())
+                .filter { containsWakeName(it) }.map(::stripWakeName).filter { it.isNotBlank() }
+            val command = (texts + rest + heard!!.alternatives.map(::stripWakeName)).filter { it.isNotBlank() }.distinct()
+            if (settings.showTranscript) publish(full?.text ?: heard.text, "بیدار شدم و دستور را اجرا می‌کنم")
+            process(Utterance(command.first(), command.drop(1)), verified = true, settings = settings)
         } else {
             startCommandWindow(verified = true)
             say(ResponseComposer.LISTENING, settings)

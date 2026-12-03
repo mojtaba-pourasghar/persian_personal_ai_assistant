@@ -17,6 +17,7 @@ alita.modelPublicKey=<کلید عمومی>
 https://brandimo.ir/alita/manifest.json
 https://brandimo.ir/alita/manifest.json.sig
 https://brandimo.ir/alita/vosk-model-small-fa-0.42.zip     (۵۱ مگابایت)  ضروری
+https://brandimo.ir/alita/whisper-base-fa-1.zip             (۶۶ مگابایت)  ضروری
 https://brandimo.ir/alita/speaker-embedding.onnx            (۲۵ مگابایت)  ضروری
 https://brandimo.ir/alita/silero_vad.onnx                   (۲ مگابایت)   اختیاری
 ```
@@ -48,6 +49,7 @@ tools/model-server/fetch_models.sh ~/alita-models ~/alita-keys/alita-models-sign
 | شناسه | حجم | منبع | مجوز | یادداشت |
 |---|---|---|---|---|
 | `stt-fa` | ۵۱ مگابایت | [Vosk small-fa-0.42](https://alphacephei.com/vosk/models) | Apache-2.0 | نسخه موبایل. خطای واژه حدود ۲۳٫۴٪ روی Common Voice و ۱۴٫۰٪ روی Fleurs (آمار سازنده). نسخه `small-fa-0.5` دقت کمتری دارد. نسخه `fa-0.5` حدود ۱٫۱ گیگابایت است و برای گوشی مناسب نیست |
+| `whisper-fa` | ۶۶ مگابایت | [C1Tech/whisper_base_persian](https://huggingface.co/C1Tech/whisper_base_persian)، تبدیل‌شده با `export_whisper.py` | Apache-2.0 | گوش دوم برای محیط شلوغ. روی ۶۰ جمله‌ی Fleurs: در سکوت خطای واژه ۲۱٪ در برابر ۱۴٪ Vosk، با صدای همهمه در ۱۰ دسی‌بل ۳۵٪ در برابر ۵۴٪، در ۵ دسی‌بل ۵۵٪ در برابر ۷۹٪. برای همین در سکوت Vosk و در شلوغی Whisper اول است |
 | `speaker` | ۲۵ مگابایت | [WeSpeaker ResNet34](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34) | Apache-2.0 | ورودی `[B, T, 80]` (نام `feats`)، خروجی `[B, 256]`. مدل روی VoxCeleb آموزش دیده؛ برای انتشار تجاری، شرایط آن داده را هم خودتان بررسی کنید |
 | `vad` | ۲ مگابایت | [Silero VAD 6.3](https://github.com/snakers4/silero-vad) | MIT | اختیاری؛ بدون آن، VAD انرژی داخلی استفاده می‌شود |
 | `tts-fa-female` | — | آموزش با [`tools/tts-training`](../tts-training/README.md) | CC-0 (داده) | هنوز آماده نیست؛ نیاز به GPU دارد |

@@ -11,6 +11,16 @@
       "license": "Apache-2.0"
     },
     {
+      "id": "whisper-fa",
+      "kind": "whisper",
+      "name": "تشخیص گفتار در محیط شلوغ (Whisper base فارسی)",
+      "version": "1",
+      "file": "whisper-base-fa-1.zip",
+      "format": "zip",
+      "required": true,
+      "license": "Apache-2.0"
+    },
+    {
       "id": "speaker",
       "kind": "speaker",
       "name": "تشخیص هویت گوینده (WeSpeaker ResNet34)",
@@ -19,7 +29,10 @@
       "format": "file",
       "required": true,
       "license": "Apache-2.0",
-      "options": { "melBins": "80", "input": "feats" }
+      "options": {
+        "melBins": "80",
+        "input": "feats"
+      }
     },
     {
       "id": "vad",

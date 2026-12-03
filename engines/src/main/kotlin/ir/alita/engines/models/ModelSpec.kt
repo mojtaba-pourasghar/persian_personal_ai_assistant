@@ -4,6 +4,7 @@ import org.json.JSONObject
 
 enum class ModelKind(val label: String) {
     STT("تشخیص گفتار فارسی"),
+    WHISPER("تشخیص گفتار در محیط شلوغ (Whisper)"),
     SPEAKER("تشخیص هویت گوینده"),
     VAD("تشخیص گفتار (VAD)"),
     TTS("صدای فارسی"),
