@@ -1,5 +1,11 @@
 package ir.alita.assistant
 
+import ir.alita.assistant.brain.BrainAction
+import ir.alita.assistant.brain.BrainAnswer
+import ir.alita.assistant.brain.BrainRequest
+import ir.alita.assistant.brain.BrainResult
+import ir.alita.assistant.brain.CloudBrain
+import ir.alita.assistant.brain.InMemoryBrainMemory
 import ir.alita.core.common.TimeProvider
 import ir.alita.core.domain.action.ActionType
 import ir.alita.core.domain.action.PlannedStep
@@ -65,6 +71,9 @@ class DialogueFlowTest {
         override suspend fun recordCorrection(heardKey: String, type: EntityType, wrongValue: String, correctValue: String) { corrections += Triple(heardKey, wrongValue, correctValue) }
         override suspend fun recordExample(text: String, intent: Intent) {}
     }
+    private val brainCalls = mutableListOf<BrainRequest>()
+    private var brainResult: BrainResult = BrainResult.Unavailable
+    private val brainMemory = InMemoryBrainMemory()
     private val time = object : TimeProvider { override fun nowMillis() = 1_000_000L }
     private val commands = object : CommandStore {
         override suspend fun workflow(commandId: Long) = if (commandId == 7L) StoredWorkflow(7, "شروع کار", listOf(PlanStep(PlannedStep(ActionType.OPEN_CALENDAR)), PlanStep(PlannedStep(ActionType.READ_REMINDERS)))) else null
@@ -82,6 +91,10 @@ class DialogueFlowTest {
             recorder, time,
         ),
         learning, recorder, time,
+        brain = object : CloudBrain {
+            override suspend fun ask(request: BrainRequest): BrainResult { brainCalls += request; return brainResult }
+        },
+        memory = brainMemory,
     )
 
     private suspend fun say(text: String, verified: Boolean = true) = dm.handle(Utterance(text), verified, shortReplies = false, mediumNeedsSpokenConfirm = false)
@@ -158,5 +171,56 @@ class DialogueFlowTest {
         assertEquals("تلگرام رو باز کن", AssistantRuntime.stripWakeName("سلام الی تا تلگرام رو باز کن"))
         assertFalse(AssistantRuntime.containsWakeName("سلام عالیه امروز"))
         assertFalse(AssistantRuntime.containsWakeName("سلام علی"))
+    }
+
+    /* ---------------- hybrid brain ---------------- */
+
+    @Test fun unknownRequestGoesToServerThenRunsOfflineFromMemory() = runTest {
+        brainResult = BrainResult.Answer(
+            BrainAnswer("باشه، تلگرام رو برات باز می‌کنم.", listOf(BrainAction(ActionType.OPEN_APP, target = "تلگرام"))),
+        )
+        val first = say("یه سر به تلگرام بزنیم ببینیم چه خبره")
+        assertEquals(1, brainCalls.size)
+        assertEquals("org.telegram.messenger", executed.single().target)
+        assertEquals("Telegram باز شد.", first.reply)
+
+        brainResult = BrainResult.Offline
+        executed.clear()
+        say("یه سر به تلگرام بزنیم ببینیم چه خبره")
+        assertEquals("remembered answers need no server", 1, brainCalls.size)
+        assertEquals("org.telegram.messenger", executed.single().target)
+    }
+
+    @Test fun chatAnswerIsSpokenAndHistoryIsSent() = runTest {
+        brainResult = BrainResult.Answer(BrainAnswer("پایتخت ژاپن توکیوئه.", ask = false))
+        assertEquals("پایتخت ژاپن توکیوئه.", say("پایتخت ژاپن کجاست").reply)
+        brainResult = BrainResult.Answer(BrainAnswer("حدود چهارده میلیون نفر."))
+        say("جمعیتش چقدره")
+        assertEquals("پایتخت ژاپن کجاست", brainCalls.last().history.single().user)
+        assertTrue(executed.isEmpty())
+    }
+
+    @Test fun serverMessageGoesThroughLocalContactsAndConfirmation() = runTest {
+        brainResult = BrainResult.Answer(
+            BrainAnswer("", listOf(BrainAction(ActionType.SEND_MESSAGE, target = "سارا", text = "تولدت مبارک"))),
+        )
+        say("یادت باشه تولد سارا رو تبریک بگی")
+        assertEquals(1, deviceAuthAsked)
+        assertEquals("5", executed.single().target)
+        assertEquals("تولدت مبارک", executed.single().value)
+    }
+
+    @Test fun ambiguousServerContactAsksLocally() = runTest {
+        brainResult = BrainResult.Answer(BrainAnswer("", listOf(BrainAction(ActionType.DIAL_CONTACT, target = "علی"))))
+        val q = say("یه زنگ به علی بزن ببین کجاست")
+        assertTrue(q.expectsReply)
+        assertTrue(q.reply, q.reply.contains("علی احمدی"))
+        say("علی رضایی")
+        assertEquals("2", executed.single().target)
+    }
+
+    @Test fun offlineSaysSo() = runTest {
+        brainResult = BrainResult.Offline
+        assertEquals(ResponseComposer.OFFLINE, say("یه شعر از حافظ برام بخون").reply)
     }
 }

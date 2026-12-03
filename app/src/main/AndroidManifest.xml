@@ -3,9 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        All processing is on-device. INTERNET (merged from :engines) is used ONLY by the model
-        manager to download the models once from the configured server; no other component
-        opens network connections.
+        Audio, wake word, speaker check and speech recognition stay on-device. INTERNET (merged
+        from :engines) is used by the model manager to download the models, and, when the owner
+        leaves «کمک گرفتن از سرور هوش مصنوعی» on, to send a sentence the phone did not
+        understand (text only) to the owner's own LLM server.
     -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />

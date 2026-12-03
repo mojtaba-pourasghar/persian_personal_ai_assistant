@@ -45,6 +45,8 @@ data class AssistantSettings(
     val micSensitivity: Float = 0.8f,
     /** Transcribe every speech segment and show the recognized text on the dashboard (testing aid). */
     val showTranscript: Boolean = true,
+    /** Send sentences the phone does not understand to the owner's LLM server. */
+    val cloudBrain: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_WAKE_PHRASE = "آلیتا"

@@ -48,6 +48,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val wakeSensitivity = floatPreferencesKey("wake_sensitivity")
         val micSensitivity = floatPreferencesKey("mic_sensitivity")
         val showTranscript = booleanPreferencesKey("show_transcript")
+        val cloudBrain = booleanPreferencesKey("cloud_brain")
         val speakerThreshold = floatPreferencesKey("speaker_threshold")
         val mediumSpoken = booleanPreferencesKey("medium_spoken_confirm")
     }
@@ -75,6 +76,7 @@ class DataStoreSettingsRepository @Inject constructor(
             prefs[K.wakeSensitivity] = s.wakeSensitivity
             prefs[K.micSensitivity] = s.micSensitivity
             prefs[K.showTranscript] = s.showTranscript
+            prefs[K.cloudBrain] = s.cloudBrain
             prefs[K.speakerThreshold] = s.speakerThreshold
             prefs[K.mediumSpoken] = s.mediumRiskNeedsSpokenConfirm
         }
@@ -107,6 +109,7 @@ class DataStoreSettingsRepository @Inject constructor(
             wakeSensitivity = this[K.wakeSensitivity] ?: d.wakeSensitivity,
             micSensitivity = this[K.micSensitivity] ?: d.micSensitivity,
             showTranscript = this[K.showTranscript] ?: d.showTranscript,
+            cloudBrain = this[K.cloudBrain] ?: d.cloudBrain,
             speakerThreshold = this[K.speakerThreshold] ?: d.speakerThreshold,
             mediumRiskNeedsSpokenConfirm = this[K.mediumSpoken] ?: d.mediumRiskNeedsSpokenConfirm,
         )

@@ -128,6 +128,12 @@ fun AssistantSettingsScreen(onBack: () -> Unit, vm: AssistantSettingsViewModel =
                     { v -> vm.update { it.copy(showTranscript = v) } },
                     subtitle = "هر جمله‌ای که می‌شنوم را در صفحه اصلی می‌نویسم تا ببینی درست فهمیده‌ام یا نه.",
                 )
+                SwitchRow(
+                    "کمک گرفتن از سرور هوش مصنوعی",
+                    settings.cloudBrain,
+                    { v -> vm.update { it.copy(cloudBrain = v) } },
+                    subtitle = "اگر جمله‌ای را خودم نفهمم، فقط همان جمله را به سرور شخصی تو می‌فرستم و جواب درست را یاد می‌گیرم تا دفعه‌ی بعد بدون اینترنت انجامش بدهم. مخاطبین و صدای تو هیچ‌وقت از گوشی خارج نمی‌شوند.",
+                )
             }
 
             SectionHeader("رفتار با صدای ناشناس", Icons.Outlined.PeopleOutline)

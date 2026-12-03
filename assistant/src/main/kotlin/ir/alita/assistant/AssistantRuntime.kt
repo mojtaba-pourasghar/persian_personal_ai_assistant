@@ -23,6 +23,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import ir.alita.core.domain.action.PlannedStep
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.filterIsInstance
@@ -254,9 +255,19 @@ class AssistantRuntime @Inject constructor(
     private suspend fun process(utterance: Utterance, verified: Boolean, settings: AssistantSettings) {
         mode = Mode.WAKE
         manager.dispatch(AssistantEvent.FinalTranscript(utterance.text))
-        val turn = dialogue.handle(utterance, verified, settings.shortReplies, settings.mediumRiskNeedsSpokenConfirm) { i, count, step ->
-            manager.dispatch(AssistantEvent.StepStarted(step.action.label + (step.targetLabel?.let { " — $it" } ?: ""), i + 1, count))
+        var filler: Job? = null
+        val observer = object : ExecutionObserver {
+            override fun onStep(index: Int, count: Int, step: PlannedStep) {
+                manager.dispatch(AssistantEvent.StepStarted(step.action.label + (step.targetLabel?.let { " — $it" } ?: ""), index + 1, count))
+            }
+
+            // The LLM server on a CPU needs a few seconds: say so instead of going silent.
+            override fun onThinking() {
+                filler = scope.launch { say(THINKING, settings) }
+            }
         }
+        val turn = dialogue.handle(utterance, verified, settings.shortReplies, settings.mediumRiskNeedsSpokenConfirm, observer)
+        filler?.join()
         say(turn.reply, settings)
         // Conversation mode: after every answer Alita keeps listening for a while, so the owner
         // can simply continue talking without saying «آلیتا» again. Follow-ups are still
@@ -320,6 +331,7 @@ class AssistantRuntime @Inject constructor(
     }
 
     companion object {
+        const val THINKING = "یه لحظه فکر کنم."
         const val FOLLOW_UP_MS = 12_000L
         /** How long the conversation stays open after an answer. */
         const val CONVERSATION_MS = 25_000L

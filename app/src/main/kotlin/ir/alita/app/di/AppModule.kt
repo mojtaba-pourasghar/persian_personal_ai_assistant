@@ -14,6 +14,8 @@ import ir.alita.assistant.KnowledgeProvider
 import ir.alita.assistant.LearningStore
 import ir.alita.assistant.PermissionChecker
 import ir.alita.assistant.RuntimeConfirmationGateway
+import ir.alita.assistant.brain.BrainMemory
+import ir.alita.assistant.brain.CloudBrain
 import ir.alita.controller.AndroidKnowledgeProvider
 import ir.alita.controller.AndroidSkillRegistry
 import ir.alita.controller.RoomCommandStore
@@ -25,6 +27,8 @@ import ir.alita.core.domain.action.RiskPolicy
 import ir.alita.core.domain.action.SkillRegistry
 import ir.alita.core.domain.nlp.NlpEngine
 import ir.alita.engines.EngineRegistry
+import ir.alita.engines.brain.EncryptedBrainMemory
+import ir.alita.engines.brain.LlamaCloudBrain
 import ir.alita.nlp.PersianNlpEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +53,8 @@ abstract class AppModule {
     @Binds abstract fun gateway(impl: RuntimeConfirmationGateway): ConfirmationGateway
     @Binds abstract fun nlp(impl: PersianNlpEngine): NlpEngine
     @Binds abstract fun consent(impl: ConsentCoordinator): SystemConsent
+    @Binds abstract fun cloudBrain(impl: LlamaCloudBrain): CloudBrain
+    @Binds abstract fun brainMemory(impl: EncryptedBrainMemory): BrainMemory
 
     companion object {
         @Provides @Singleton @AppScope

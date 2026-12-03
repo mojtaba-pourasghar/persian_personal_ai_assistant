@@ -1,5 +1,15 @@
 package ir.alita.assistant
 
+import ir.alita.assistant.brain.BrainAnswer
+import ir.alita.assistant.brain.BrainMemory
+import ir.alita.assistant.brain.BrainPlanner
+import ir.alita.assistant.brain.BrainProtocol
+import ir.alita.assistant.brain.BrainRequest
+import ir.alita.assistant.brain.BrainResult
+import ir.alita.assistant.brain.BrainTurn
+import ir.alita.assistant.brain.CloudBrain
+import ir.alita.assistant.brain.InMemoryBrainMemory
+import ir.alita.assistant.brain.NoCloudBrain
 import ir.alita.core.common.TimeProvider
 import ir.alita.core.domain.action.ActionType
 import ir.alita.core.domain.action.PlannedStep
@@ -32,6 +42,9 @@ data class Turn(
 /** Events the runtime surfaces to the state machine/UI while a plan runs. */
 fun interface ExecutionObserver {
     fun onStep(index: Int, count: Int, step: PlannedStep)
+
+    /** The request went to the LLM server; a reply may take a few seconds. */
+    fun onThinking() {}
 }
 
 /**
@@ -47,7 +60,13 @@ class DialogueManager @Inject constructor(
     private val learning: LearningStore,
     private val recorder: ExecutionRecorder,
     private val time: TimeProvider,
+    private val brain: CloudBrain = NoCloudBrain,
+    private val memory: BrainMemory = InMemoryBrainMemory(),
 ) {
+    private val brainPlanner = BrainPlanner(nlp)
+    private val history = ArrayDeque<BrainTurn>()
+    private var historyAt = 0L
+
     private sealed interface Pending {
         data class Clarification(
             val question: String,
@@ -71,6 +90,7 @@ class DialogueManager @Inject constructor(
     fun reset() {
         pending = null
         context = DialogueContext()
+        history.clear()
     }
 
     suspend fun handle(
@@ -82,6 +102,8 @@ class DialogueManager @Inject constructor(
     ): Turn = mutex.withLock {
         val now = time.nowMillis()
         if (!context.isFresh(now)) context = DialogueContext()
+        if (now - historyAt > HISTORY_TTL_MS) history.clear()
+        historyAt = now
         recorder.conversation("USER", utterance.text, null)
         val kb = knowledge.snapshot()
         val parsed = nlp.parse(utterance, context, kb)
@@ -92,6 +114,8 @@ class DialogueManager @Inject constructor(
             null -> onNew(parsed, utterance, voiceVerified, shortReplies, mediumNeedsSpokenConfirm, observer)
         }
         recorder.conversation("ASSISTANT", turn.reply, turn.intent)
+        history.addLast(BrainTurn(utterance.text, turn.reply))
+        while (history.size > 6) history.removeFirst()
         turn
     }
 
@@ -115,7 +139,59 @@ class DialogueManager @Inject constructor(
             Intent.CANCEL -> Turn(ResponseComposer.OK, intent = Intent.CANCEL)
             else -> Turn(ResponseComposer.NOTHING_TO_CONFIRM, intent = parsed.intent)
         }
-        is ParseResult.NotUnderstood -> Turn(ResponseComposer.NOT_UNDERSTOOD, expectsReply = true, intent = Intent.UNKNOWN)
+        is ParseResult.NotUnderstood -> askBrain(utterance, verified, short, mediumSpoken, observer)
+    }
+
+    /**
+     * The phone did not understand: use a remembered server answer (works offline), else ask the
+     * owner's LLM server, then remember what worked so the phone needs the server less over time.
+     */
+    private suspend fun askBrain(
+        utterance: Utterance, verified: Boolean, short: Boolean, mediumSpoken: Boolean, observer: ExecutionObserver,
+    ): Turn {
+        val key = Text.key(utterance.text)
+        val remembered = memory.recall(key)?.let(BrainProtocol::parseAnswer)
+        val answer: BrainAnswer = remembered ?: run {
+            observer.onThinking()
+            val request = BrainRequest(
+                utterance = utterance.text,
+                history = history.toList(),
+                nowText = nowText(),
+                activeApp = context.activeAppLabel,
+                lastContact = context.lastContactLabel,
+            )
+            when (val r = brain.ask(request)) {
+                is BrainResult.Answer -> r.answer
+                BrainResult.Offline -> return Turn(ResponseComposer.OFFLINE, expectsReply = true, intent = Intent.UNKNOWN)
+                BrainResult.Unavailable -> return Turn(ResponseComposer.NOT_UNDERSTOOD, expectsReply = true, intent = Intent.UNKNOWN)
+            }
+        }
+        if (answer.actions.isEmpty()) {
+            return Turn(answer.reply.ifBlank { ResponseComposer.NOT_UNDERSTOOD }, expectsReply = answer.ask, intent = Intent.UNKNOWN)
+        }
+        val kb = knowledge.snapshot()
+        return when (val p = brainPlanner.plan(answer, context, kb)) {
+            is BrainPlanner.Result.Clarify -> {
+                val q = p.question
+                pending = Pending.Clarification(q.question, q.partial, q.slot, q.options, q.options.firstOrNull()?.raw?.let(Text::key), utterance.text)
+                Turn(q.question, expectsReply = true, intent = q.partial.intent)
+            }
+            BrainPlanner.Result.Nothing -> Turn(answer.reply.ifBlank { ResponseComposer.NOT_UNDERSTOOD }, expectsReply = answer.ask, intent = Intent.UNKNOWN)
+            is BrainPlanner.Result.Steps -> {
+                val command = StructuredCommand(p.intent, emptyList(), 0.8f, p.steps, key)
+                val turn = run(command, utterance.text, verified, short, mediumSpoken, observer)
+                val report = turn.report
+                if (report != null && report.succeeded && remembered == null) memory.remember(key, BrainProtocol.encode(answer))
+                // Prefer what the steps reported (battery level, reminders…); otherwise speak the model's own words.
+                val silent = report?.outcomes?.all { it.message.isNullOrBlank() } == true
+                if (report != null && report.succeeded && silent && answer.reply.isNotBlank()) turn.copy(reply = answer.reply) else turn
+            }
+        }
+    }
+
+    private fun nowText(): String {
+        val t = java.time.Instant.ofEpochMilli(time.nowMillis()).atZone(java.time.ZoneId.systemDefault())
+        return t.toLocalDateTime().withSecond(0).withNano(0).toString().replace('T', ' ') + " " + t.dayOfWeek
     }
 
     private suspend fun onClarification(
@@ -212,5 +288,9 @@ class DialogueManager @Inject constructor(
             }
         }
         context = c.copy(updatedAtMillis = time.nowMillis(), lastIntent = null)
+    }
+
+    private companion object {
+        const val HISTORY_TTL_MS = 5 * 60_000L
     }
 }

@@ -32,6 +32,7 @@ object ResponseComposer {
 
     const val LISTENING = "بله، گوش می‌کنم."
     const val NOT_UNDERSTOOD = "متوجه نشدم. می‌شه دوباره بگی؟"
+    const val OFFLINE = "این یکی رو خودم بلد نیستم و الان به سرورم وصل نیستم. وقتی اینترنت وصل شد دوباره بگو."
     const val OK = "باشه."
     const val LEARNED = "یاد گرفتم."
     const val NOT_SAVED = "باشه، ذخیره نکردم."
